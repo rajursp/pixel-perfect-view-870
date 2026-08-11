@@ -42,7 +42,7 @@ export function Section({
 }: {
   children: ReactNode;
   className?: string;
-  tone?: "default" | "surface";
+  tone?: "default" | "surface" | "ink";
   id?: string;
   labelledBy?: string;
 }) {
@@ -50,9 +50,60 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("py-16 md:py-20", tone === "surface" && "bg-surface", className)}
+      className={cn(
+        "py-20 md:py-28",
+        tone === "surface" && "bg-surface",
+        tone === "ink" && "ink-panel",
+        className,
+      )}
     >
       <div className="container-duri">{children}</div>
+    </section>
+  );
+}
+
+/** Full-bleed contrast band with a background photograph, Apple-keynote style. */
+export function ImageBand({
+  image,
+  alt,
+  children,
+  className,
+  id,
+  labelledBy,
+  align = "center",
+}: {
+  image: string;
+  alt: string;
+  children: ReactNode;
+  className?: string;
+  id?: string;
+  labelledBy?: string;
+  align?: "center" | "left";
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cn("relative isolate overflow-hidden bg-footer", className)}
+    >
+      <img
+        src={image}
+        alt={alt}
+        loading="lazy"
+        className="absolute inset-0 size-full object-cover opacity-70 slow-zoom"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-b from-footer/85 via-footer/55 to-footer/90"
+      />
+      <div
+        className={cn(
+          "container-duri relative py-24 text-footer-foreground md:py-36",
+          align === "center" && "text-center",
+        )}
+      >
+        <div className={cn(align === "center" && "mx-auto max-w-3xl")}>{children}</div>
+      </div>
     </section>
   );
 }
@@ -75,10 +126,12 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
       {eyebrow ? <FlowChip flow={flow}>{eyebrow}</FlowChip> : null}
-      <h2 id={id} className="mt-4 text-3xl font-bold md:text-4xl">
+      <h2 id={id} className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
         {title}
       </h2>
-      {description ? <p className="mt-3 text-base text-muted-foreground">{description}</p> : null}
+      {description ? (
+        <p className="mt-4 text-lg text-muted-foreground md:text-xl">{description}</p>
+      ) : null}
     </div>
   );
 }

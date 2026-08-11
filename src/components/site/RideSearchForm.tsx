@@ -6,7 +6,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
-export function RideSearchForm({ layout = "row" }: { layout?: "row" | "stack" }) {
+const fieldClass =
+  "mt-2 h-12 rounded-xl border-border bg-surface text-base transition-all duration-300 focus-visible:bg-card focus-visible:ring-4 focus-visible:ring-host/15";
+
+export function RideSearchForm({
+  layout = "row",
+  tone = "card",
+}: {
+  layout?: "row" | "stack";
+  tone?: "card" | "glass";
+}) {
   const navigate = useNavigate();
   const [pickup, setPickup] = useState("Hyderabad");
   const [drop, setDrop] = useState("Vijayawada");
@@ -19,7 +28,12 @@ export function RideSearchForm({ layout = "row" }: { layout?: "row" | "stack" })
         e.preventDefault();
         void navigate({ to: "/rides", search: { from: pickup, to: drop, date, seats } });
       }}
-      className="rounded-2xl border border-border bg-card p-5 shadow-raised"
+      className={cn(
+        "rounded-3xl p-6 transition-shadow duration-500 md:p-7",
+        tone === "glass"
+          ? "glass-panel shadow-raised"
+          : "border border-border bg-card shadow-card hover:shadow-raised",
+      )}
       aria-label="Search rides"
     >
       <div
@@ -29,7 +43,9 @@ export function RideSearchForm({ layout = "row" }: { layout?: "row" | "stack" })
         )}
       >
         <div>
-          <Label htmlFor="pickup">Pickup</Label>
+          <Label htmlFor="pickup" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Pickup
+          </Label>
           <Input
             id="pickup"
             value={pickup}
@@ -37,11 +53,13 @@ export function RideSearchForm({ layout = "row" }: { layout?: "row" | "stack" })
             placeholder="City or area"
             autoComplete="off"
             required
-            className="mt-1.5 h-11"
+            className={fieldClass}
           />
         </div>
         <div>
-          <Label htmlFor="drop">Drop</Label>
+          <Label htmlFor="drop" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Drop
+          </Label>
           <Input
             id="drop"
             value={drop}
@@ -49,21 +67,25 @@ export function RideSearchForm({ layout = "row" }: { layout?: "row" | "stack" })
             placeholder="City or area"
             autoComplete="off"
             required
-            className="mt-1.5 h-11"
+            className={fieldClass}
           />
         </div>
         <div>
-          <Label htmlFor="date">Date</Label>
+          <Label htmlFor="date" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Date
+          </Label>
           <Input
             id="date"
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="mt-1.5 h-11"
+            className={fieldClass}
           />
         </div>
         <div>
-          <Label htmlFor="seats">Seats</Label>
+          <Label htmlFor="seats" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Seats
+          </Label>
           <Input
             id="seats"
             type="number"
@@ -71,21 +93,26 @@ export function RideSearchForm({ layout = "row" }: { layout?: "row" | "stack" })
             max={6}
             value={seats}
             onChange={(e) => setSeats(e.target.value)}
-            className="mt-1.5 h-11 w-full lg:w-24"
+            className={cn(fieldClass, "w-full lg:w-24")}
           />
         </div>
         <div className="flex items-end">
-          <Button type="submit" variant="guest" size="lg" className="w-full">
+          <Button
+            type="submit"
+            variant="guest"
+            size="lg"
+            className="h-12 w-full rounded-xl transition-transform duration-300 hover:-translate-y-0.5"
+          >
             <Search aria-hidden="true" /> Find a Ride
           </Button>
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
+      <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
         <button
           type="button"
           onClick={() => setPickup("Current location")}
-          className="inline-flex min-h-11 items-center gap-1.5 font-medium text-host hover:underline"
+          className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-host transition-colors hover:text-foreground"
         >
           <LocateFixed aria-hidden="true" className="size-4" /> Use current location
         </button>
