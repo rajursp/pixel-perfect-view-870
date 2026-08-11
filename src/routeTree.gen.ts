@@ -21,6 +21,10 @@ import { Route as MyRidesRouteImport } from './routes/my-rides'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as DailyCommuteIndexRouteImport } from './routes/daily-commute.index'
 import { Route as DailyCommuteCityRouteImport } from './routes/daily-commute.$city'
+import { Route as LegalIndexRouteImport } from './routes/legal.index'
+import { Route as LegalCancellationRouteImport } from './routes/legal.cancellation'
+import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
+import { Route as LegalTermsRouteImport } from './routes/legal.terms'
 import { Route as RidesIndexRouteImport } from './routes/rides.index'
 import { Route as RidesRideIdRouteImport } from './routes/rides.$rideId'
 import { Route as RideshareRouteRouteImport } from './routes/rideshare.$route'
@@ -85,6 +89,26 @@ const DailyCommuteCityRoute = DailyCommuteCityRouteImport.update({
   path: '/daily-commute/$city',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalIndexRoute = LegalIndexRouteImport.update({
+  id: '/legal/',
+  path: '/legal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalCancellationRoute = LegalCancellationRouteImport.update({
+  id: '/legal/cancellation',
+  path: '/legal/cancellation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
+  id: '/legal/privacy',
+  path: '/legal/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalTermsRoute = LegalTermsRouteImport.update({
+  id: '/legal/terms',
+  path: '/legal/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RidesIndexRoute = RidesIndexRouteImport.update({
   id: '/rides/',
   path: '/rides/',
@@ -113,9 +137,13 @@ export interface FileRoutesByFullPath {
   '/my-rides': typeof MyRidesRoute
   '/safety': typeof SafetyRoute
   '/daily-commute/$city': typeof DailyCommuteCityRoute
+  '/legal/cancellation': typeof LegalCancellationRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rideshare/$route': typeof RideshareRouteRoute
   '/daily-commute/': typeof DailyCommuteIndexRoute
+  '/legal/': typeof LegalIndexRoute
   '/rides/': typeof RidesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -130,9 +158,13 @@ export interface FileRoutesByTo {
   '/my-rides': typeof MyRidesRoute
   '/safety': typeof SafetyRoute
   '/daily-commute/$city': typeof DailyCommuteCityRoute
+  '/legal/cancellation': typeof LegalCancellationRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rideshare/$route': typeof RideshareRouteRoute
   '/daily-commute': typeof DailyCommuteIndexRoute
+  '/legal': typeof LegalIndexRoute
   '/rides': typeof RidesIndexRoute
 }
 export interface FileRoutesById {
@@ -148,9 +180,13 @@ export interface FileRoutesById {
   '/my-rides': typeof MyRidesRoute
   '/safety': typeof SafetyRoute
   '/daily-commute/$city': typeof DailyCommuteCityRoute
+  '/legal/cancellation': typeof LegalCancellationRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rideshare/$route': typeof RideshareRouteRoute
   '/daily-commute/': typeof DailyCommuteIndexRoute
+  '/legal/': typeof LegalIndexRoute
   '/rides/': typeof RidesIndexRoute
 }
 export interface FileRouteTypes {
@@ -167,9 +203,13 @@ export interface FileRouteTypes {
     | '/my-rides'
     | '/safety'
     | '/daily-commute/$city'
+    | '/legal/cancellation'
+    | '/legal/privacy'
+    | '/legal/terms'
     | '/rides/$rideId'
     | '/rideshare/$route'
     | '/daily-commute/'
+    | '/legal/'
     | '/rides/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -184,9 +224,13 @@ export interface FileRouteTypes {
     | '/my-rides'
     | '/safety'
     | '/daily-commute/$city'
+    | '/legal/cancellation'
+    | '/legal/privacy'
+    | '/legal/terms'
     | '/rides/$rideId'
     | '/rideshare/$route'
     | '/daily-commute'
+    | '/legal'
     | '/rides'
   id:
     | '__root__'
@@ -201,9 +245,13 @@ export interface FileRouteTypes {
     | '/my-rides'
     | '/safety'
     | '/daily-commute/$city'
+    | '/legal/cancellation'
+    | '/legal/privacy'
+    | '/legal/terms'
     | '/rides/$rideId'
     | '/rideshare/$route'
     | '/daily-commute/'
+    | '/legal/'
     | '/rides/'
   fileRoutesById: FileRoutesById
 }
@@ -219,9 +267,13 @@ export interface RootRouteChildren {
   MyRidesRoute: typeof MyRidesRoute
   SafetyRoute: typeof SafetyRoute
   DailyCommuteCityRoute: typeof DailyCommuteCityRoute
+  LegalCancellationRoute: typeof LegalCancellationRoute
+  LegalPrivacyRoute: typeof LegalPrivacyRoute
+  LegalTermsRoute: typeof LegalTermsRoute
   RidesRideIdRoute: typeof RidesRideIdRoute
   RideshareRouteRoute: typeof RideshareRouteRoute
   DailyCommuteIndexRoute: typeof DailyCommuteIndexRoute
+  LegalIndexRoute: typeof LegalIndexRoute
   RidesIndexRoute: typeof RidesIndexRoute
 }
 
@@ -311,6 +363,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DailyCommuteCityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal/': {
+      id: '/legal/'
+      path: '/legal'
+      fullPath: '/legal/'
+      preLoaderRoute: typeof LegalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/cancellation': {
+      id: '/legal/cancellation'
+      path: '/legal/cancellation'
+      fullPath: '/legal/cancellation'
+      preLoaderRoute: typeof LegalCancellationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/privacy': {
+      id: '/legal/privacy'
+      path: '/legal/privacy'
+      fullPath: '/legal/privacy'
+      preLoaderRoute: typeof LegalPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/terms': {
+      id: '/legal/terms'
+      path: '/legal/terms'
+      fullPath: '/legal/terms'
+      preLoaderRoute: typeof LegalTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rides/': {
       id: '/rides/'
       path: '/rides'
@@ -347,9 +427,13 @@ const rootRouteChildren: RootRouteChildren = {
   MyRidesRoute: MyRidesRoute,
   SafetyRoute: SafetyRoute,
   DailyCommuteCityRoute: DailyCommuteCityRoute,
+  LegalCancellationRoute: LegalCancellationRoute,
+  LegalPrivacyRoute: LegalPrivacyRoute,
+  LegalTermsRoute: LegalTermsRoute,
   RidesRideIdRoute: RidesRideIdRoute,
   RideshareRouteRoute: RideshareRouteRoute,
   DailyCommuteIndexRoute: DailyCommuteIndexRoute,
+  LegalIndexRoute: LegalIndexRoute,
   RidesIndexRoute: RidesIndexRoute,
 }
 export const routeTree = rootRouteImport
