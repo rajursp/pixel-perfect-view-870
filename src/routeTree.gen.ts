@@ -10,8 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CorporateCarpoolRouteImport } from './routes/corporate-carpool'
 import { Route as FindARideRouteImport } from './routes/find-a-ride'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as HostRouteImport } from './routes/host'
+import { Route as MyRidesRouteImport } from './routes/my-rides'
+import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as DailyCommuteIndexRouteImport } from './routes/daily-commute.index'
 import { Route as DailyCommuteCityRouteImport } from './routes/daily-commute.$city'
 import { Route as RidesIndexRouteImport } from './routes/rides.index'
@@ -23,14 +27,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CorporateCarpoolRoute = CorporateCarpoolRouteImport.update({
+  id: '/corporate-carpool',
+  path: '/corporate-carpool',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FindARideRoute = FindARideRouteImport.update({
   id: '/find-a-ride',
   path: '/find-a-ride',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HostRoute = HostRouteImport.update({
   id: '/host',
   path: '/host',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyRidesRoute = MyRidesRouteImport.update({
+  id: '/my-rides',
+  path: '/my-rides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyRoute = SafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DailyCommuteIndexRoute = DailyCommuteIndexRouteImport.update({
@@ -61,8 +85,12 @@ const RideshareRouteRoute = RideshareRouteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/corporate-carpool': typeof CorporateCarpoolRoute
   '/find-a-ride': typeof FindARideRoute
+  '/help': typeof HelpRoute
   '/host': typeof HostRoute
+  '/my-rides': typeof MyRidesRoute
+  '/safety': typeof SafetyRoute
   '/daily-commute/$city': typeof DailyCommuteCityRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rideshare/$route': typeof RideshareRouteRoute
@@ -71,8 +99,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/corporate-carpool': typeof CorporateCarpoolRoute
   '/find-a-ride': typeof FindARideRoute
+  '/help': typeof HelpRoute
   '/host': typeof HostRoute
+  '/my-rides': typeof MyRidesRoute
+  '/safety': typeof SafetyRoute
   '/daily-commute/$city': typeof DailyCommuteCityRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rideshare/$route': typeof RideshareRouteRoute
@@ -82,8 +114,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/corporate-carpool': typeof CorporateCarpoolRoute
   '/find-a-ride': typeof FindARideRoute
+  '/help': typeof HelpRoute
   '/host': typeof HostRoute
+  '/my-rides': typeof MyRidesRoute
+  '/safety': typeof SafetyRoute
   '/daily-commute/$city': typeof DailyCommuteCityRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rideshare/$route': typeof RideshareRouteRoute
@@ -94,8 +130,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/corporate-carpool'
     | '/find-a-ride'
+    | '/help'
     | '/host'
+    | '/my-rides'
+    | '/safety'
     | '/daily-commute/$city'
     | '/rides/$rideId'
     | '/rideshare/$route'
@@ -104,8 +144,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/corporate-carpool'
     | '/find-a-ride'
+    | '/help'
     | '/host'
+    | '/my-rides'
+    | '/safety'
     | '/daily-commute/$city'
     | '/rides/$rideId'
     | '/rideshare/$route'
@@ -114,8 +158,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/corporate-carpool'
     | '/find-a-ride'
+    | '/help'
     | '/host'
+    | '/my-rides'
+    | '/safety'
     | '/daily-commute/$city'
     | '/rides/$rideId'
     | '/rideshare/$route'
@@ -125,8 +173,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CorporateCarpoolRoute: typeof CorporateCarpoolRoute
   FindARideRoute: typeof FindARideRoute
+  HelpRoute: typeof HelpRoute
   HostRoute: typeof HostRoute
+  MyRidesRoute: typeof MyRidesRoute
+  SafetyRoute: typeof SafetyRoute
   DailyCommuteCityRoute: typeof DailyCommuteCityRoute
   RidesRideIdRoute: typeof RidesRideIdRoute
   RideshareRouteRoute: typeof RideshareRouteRoute
@@ -143,6 +195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/corporate-carpool': {
+      id: '/corporate-carpool'
+      path: '/corporate-carpool'
+      fullPath: '/corporate-carpool'
+      preLoaderRoute: typeof CorporateCarpoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/find-a-ride': {
       id: '/find-a-ride'
       path: '/find-a-ride'
@@ -150,11 +209,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FindARideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/host': {
       id: '/host'
       path: '/host'
       fullPath: '/host'
       preLoaderRoute: typeof HostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-rides': {
+      id: '/my-rides'
+      path: '/my-rides'
+      fullPath: '/my-rides'
+      preLoaderRoute: typeof MyRidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety': {
+      id: '/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof SafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/daily-commute/': {
@@ -197,8 +277,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CorporateCarpoolRoute: CorporateCarpoolRoute,
   FindARideRoute: FindARideRoute,
+  HelpRoute: HelpRoute,
   HostRoute: HostRoute,
+  MyRidesRoute: MyRidesRoute,
+  SafetyRoute: SafetyRoute,
   DailyCommuteCityRoute: DailyCommuteCityRoute,
   RidesRideIdRoute: RidesRideIdRoute,
   RideshareRouteRoute: RideshareRouteRoute,
@@ -208,13 +292,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
