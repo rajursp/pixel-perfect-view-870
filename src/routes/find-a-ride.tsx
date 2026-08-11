@@ -4,9 +4,11 @@ import {
   Breadcrumbs,
   Disclaimer,
   FaqSection,
+  FlowChip,
   Section,
   SectionHeading,
 } from "@/components/site/Bits";
+import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { AppWalkthrough, PhoneScreen, findRideSteps } from "@/components/site/AppWalkthrough";
 import { Button } from "@/components/ui/button";
