@@ -60,9 +60,14 @@
   --color-commute: var(--commute);
   --color-commute-foreground: var(--commute-foreground);
   --color-commute-soft: var(--commute-soft);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-border: var(--footer-border);
   --color-info: var(--info);
   --color-success: var(--success);
   --color-warning: var(--warning);
+
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
