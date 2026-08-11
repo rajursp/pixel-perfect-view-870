@@ -19,7 +19,8 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -179,7 +180,9 @@
   h2,
   h3,
   h4 {
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -196,6 +199,100 @@
   padding-inline: 1.25rem;
 }
 
+/* ---------- Contrast / depth surfaces ---------- */
+
+@utility ink-panel {
+  background:
+    radial-gradient(120% 120% at 15% 0%, oklch(0.3 0.03 200 / 55%) 0%, transparent 55%),
+    linear-gradient(160deg, oklch(0.17 0.01 250) 0%, oklch(0.11 0.008 250) 100%);
+  color: var(--color-footer-foreground);
+}
+
+@utility glass-panel {
+  background: color-mix(in oklab, var(--color-background) 72%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 10%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+@utility glass-panel-dark {
+  background: oklch(0.16 0.01 250 / 55%);
+  border: 1px solid oklch(1 0 0 / 14%);
+  backdrop-filter: blur(22px) saturate(140%);
+  color: var(--color-footer-foreground);
+}
+
+@utility image-mask-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+@utility hover-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+/* ---------- Scroll reveal + page transitions ---------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes duri-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility page-enter {
+  animation: duri-page-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes duri-slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@utility slow-zoom {
+  animation: duri-slow-zoom 14s ease-out both;
+}
+
+@keyframes duri-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility marquee-track {
+  animation: duri-marquee 38s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -203,4 +300,10 @@
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }
+

@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, Smartphone, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/site/Reveal";
 import {
   Accordion,
   AccordionContent,
@@ -39,20 +40,96 @@ export function Section({
   tone = "default",
   id,
   labelledBy,
+  image,
+  imageAlt = "",
+  reveal = true,
 }: {
   children: ReactNode;
   className?: string;
-  tone?: "default" | "surface";
+  tone?: "default" | "surface" | "ink";
   id?: string;
   labelledBy?: string;
+  /** Optional low-opacity backdrop photo that adds contrast and depth. */
+  image?: string;
+  imageAlt?: string;
+  reveal?: boolean;
+}) {
+  const body = reveal ? <Reveal>{children}</Reveal> : children;
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cn(
+        "relative isolate py-20 md:py-28",
+        tone === "surface" && "bg-surface",
+        tone === "ink" && "ink-panel",
+        image && "overflow-hidden bg-surface",
+        className,
+      )}
+    >
+      {image ? (
+        <>
+          <img
+            src={image}
+            alt={imageAlt}
+            aria-hidden={imageAlt ? undefined : true}
+            loading="lazy"
+            className="absolute inset-0 -z-10 size-full object-cover opacity-60 slow-zoom"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-background/20"
+          />
+        </>
+      ) : null}
+      <div className="container-duri">{body}</div>
+    </section>
+  );
+}
+
+/** Full-bleed contrast band with a background photograph, Apple-keynote style. */
+export function ImageBand({
+  image,
+  alt,
+  children,
+  className,
+  id,
+  labelledBy,
+  align = "center",
+}: {
+  image: string;
+  alt: string;
+  children: ReactNode;
+  className?: string;
+  id?: string;
+  labelledBy?: string;
+  align?: "center" | "left";
 }) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("py-16 md:py-20", tone === "surface" && "bg-surface", className)}
+      className={cn("relative isolate overflow-hidden bg-footer", className)}
     >
-      <div className="container-duri">{children}</div>
+      <img
+        src={image}
+        alt={alt}
+        loading="lazy"
+        className="absolute inset-0 size-full object-cover opacity-70 slow-zoom"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-b from-footer/85 via-footer/55 to-footer/90"
+      />
+      <div
+        className={cn(
+          "container-duri relative py-24 text-footer-foreground md:py-36",
+          align === "center" && "text-center",
+        )}
+      >
+        <div className={cn(align === "center" && "mx-auto max-w-3xl")}>{children}</div>
+      </div>
     </section>
   );
 }
@@ -75,10 +152,12 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
       {eyebrow ? <FlowChip flow={flow}>{eyebrow}</FlowChip> : null}
-      <h2 id={id} className="mt-4 text-3xl font-bold md:text-4xl">
+      <h2 id={id} className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
         {title}
       </h2>
-      {description ? <p className="mt-3 text-base text-muted-foreground">{description}</p> : null}
+      {description ? (
+        <p className="mt-4 text-lg text-muted-foreground md:text-xl">{description}</p>
+      ) : null}
     </div>
   );
 }

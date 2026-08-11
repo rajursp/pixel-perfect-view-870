@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { mockRides } from "@/lib/duri-data";
+import heroImage from "@/assets/city-night.jpg";
 
 export const Route = createFileRoute("/my-rides")({
   head: () => ({
@@ -40,7 +41,7 @@ function MyRides() {
   return (
     <>
       <Breadcrumbs items={[{ label: "My Rides" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="rides">My Rides</FlowChip>
         <h1 id="page-title" className="mt-4 text-4xl font-extrabold md:text-5xl">
           Your bookings, trips and receipts

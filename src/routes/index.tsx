@@ -18,12 +18,18 @@ import {
   Disclaimer,
   FaqSection,
   FlowChip,
+  ImageBand,
   JsonLd,
   Section,
   SectionHeading,
 } from "@/components/site/Bits";
+import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { homeFaqs, popularRoutes, commuteCities } from "@/lib/duri-data";
+import heroHighway from "@/assets/hero-highway.jpg";
+import cityNight from "@/assets/city-night.jpg";
+import commuteDuo from "@/assets/commute-duo.jpg";
+import safetyWheel from "@/assets/safety-wheel.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -60,6 +66,29 @@ const hostSteps = [
   "Travel together and share travel costs.",
 ];
 
+const trustItems = [
+  {
+    icon: BadgeCheck,
+    title: "Identity verification",
+    body: "Verification is required for applicable users, including phone verification.",
+  },
+  {
+    icon: MapPinned,
+    title: "Live tracking",
+    body: "Real-time tracking is available for supported trips and authorized participants.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "SOS & emergency support",
+    body: "SOS and emergency support are available through supported flows.",
+  },
+  {
+    icon: Users,
+    title: "Community conduct",
+    body: "User conduct rules, reporting and a grievance pathway apply to all members.",
+  },
+];
+
 function Home() {
   return (
     <>
@@ -75,62 +104,87 @@ function Home() {
         }}
       />
 
-      {/* HERO */}
-      <section aria-labelledby="hero-title" className="border-b border-border bg-surface">
-        <div className="container-duri grid gap-10 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
-            <FlowChip flow="host">
+      {/* HERO — cinematic contrast stage */}
+      <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-footer">
+        <img
+          src={heroHighway}
+          alt="Two co-travellers sharing a car on an open highway at sunset"
+          width={1920}
+          height={1088}
+          className="absolute inset-0 size-full object-cover opacity-80 slow-zoom"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-br from-footer/95 via-footer/70 to-footer/40"
+        />
+        <div className="container-duri relative grid gap-12 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <Reveal>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-host/40 bg-host/15 px-3 py-1 text-xs font-semibold text-footer-foreground backdrop-blur-sm">
               <Leaf aria-hidden="true" className="size-3.5" /> Green mobility · Seat sharing
-            </FlowChip>
-            <h1 id="hero-title" className="mt-5 text-4xl font-extrabold md:text-6xl">
-              Share the Ride. Save Money. Travel Together.
+            </span>
+            <h1
+              id="hero-title"
+              className="mt-6 text-5xl font-extrabold tracking-tight text-footer-foreground md:text-7xl"
+            >
+              Share the Ride.
+              <br />
+              Save Money.
+              <br />
+              <span className="text-host">Travel Together.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+            <p className="mt-6 max-w-xl text-lg text-footer-muted md:text-xl">
               Trusted intercity ridesharing and daily commute carpooling for Guests and Hosts. Share
               empty seats in private cars on routes you already travel.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild variant="guest" size="lg">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="guest" size="lg" className="hover-lift">
                 <Link to="/find-a-ride">
                   Find a Ride <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild variant="host" size="lg">
+              <Button asChild variant="host" size="lg" className="hover-lift">
                 <Link to="/host">Offer a Ride</Link>
               </Button>
-              <Button asChild variant="ridesOutline" size="lg">
+              <Button
+                asChild
+                size="lg"
+                variant="ghost"
+                className="border border-footer-border text-footer-foreground hover:bg-footer-foreground/10 hover:text-footer-foreground"
+              >
                 <Link to="/daily-commute">Plan My Daily Commute</Link>
               </Button>
             </div>
-            <p className="mt-5 text-sm text-muted-foreground">
+            <p className="mt-6 text-sm text-footer-muted">
               Duri supports private cost sharing between co-travellers — not commercial hire.
             </p>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={140}>
             <RideSearchForm layout="stack" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* GUEST VS HOST */}
       <Section labelledBy="roles-title">
-        <SectionHeading
-          id="roles-title"
-          eyebrow="Who is Duri for?"
-          title="Two roles, one shared journey"
-          description="Duri connects people who need a seat with people who already have empty ones."
-        />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border border-guest-border bg-guest-soft p-7">
+        <Reveal>
+          <SectionHeading
+            id="roles-title"
+            eyebrow="Who is Duri for?"
+            title="Two roles, one shared journey"
+            description="Duri connects people who need a seat with people who already have empty ones."
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <Reveal as="article" delay={80} className="hover-lift rounded-3xl border border-guest-border bg-guest-soft p-8">
             <FlowChip flow="guest">
               <Users aria-hidden="true" className="size-3.5" /> Guest — ride seeker
             </FlowChip>
-            <h3 className="mt-4 text-2xl font-bold">Find an affordable ride</h3>
-            <p className="mt-2 text-sm text-guest-foreground">
+            <h3 className="mt-5 text-3xl font-bold">Find an affordable ride</h3>
+            <p className="mt-2 text-guest-foreground">
               Guests are co-travellers looking for a seat on a route they already need to travel.
             </p>
-            <ol className="mt-5 space-y-3 text-sm">
+            <ol className="mt-6 space-y-3 text-sm">
               {guestSteps.map((s, i) => (
                 <li key={s} className="flex gap-3">
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-guest text-xs font-bold text-guest-foreground">
@@ -140,20 +194,20 @@ function Home() {
                 </li>
               ))}
             </ol>
-            <Button asChild variant="guest" className="mt-6">
+            <Button asChild variant="guest" className="mt-7">
               <Link to="/find-a-ride">Start searching</Link>
             </Button>
-          </article>
+          </Reveal>
 
-          <article className="rounded-2xl border border-host-border bg-host-soft p-7">
+          <Reveal as="article" delay={180} className="hover-lift rounded-3xl border border-host-border bg-host-soft p-8">
             <FlowChip flow="host">
               <Car aria-hidden="true" className="size-3.5" /> Host — ride provider
             </FlowChip>
-            <h3 className="mt-4 text-2xl font-bold">Share your empty seats</h3>
-            <p className="mt-2 text-sm text-foreground">
+            <h3 className="mt-5 text-3xl font-bold">Share your empty seats</h3>
+            <p className="mt-2 text-foreground">
               Hosts are vehicle owners sharing seats on journeys they are already making.
             </p>
-            <ol className="mt-5 space-y-3 text-sm">
+            <ol className="mt-6 space-y-3 text-sm">
               {hostSteps.map((s, i) => (
                 <li key={s} className="flex gap-3">
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-host text-xs font-bold text-host-foreground">
@@ -163,88 +217,143 @@ function Home() {
                 </li>
               ))}
             </ol>
-            <Button asChild variant="host" className="mt-6">
+            <Button asChild variant="host" className="mt-7">
               <Link to="/host">Offer a ride</Link>
             </Button>
-          </article>
+          </Reveal>
         </div>
       </Section>
 
-      {/* TRUST */}
+      {/* CONTRAST BAND — green mobility statement */}
+      <ImageBand
+        image={cityNight}
+        alt="Night aerial view of a city expressway with traffic light trails"
+        labelledBy="impact-title"
+      >
+        <Reveal>
+          <FlowChip flow="host">
+            <Leaf aria-hidden="true" className="size-3.5" /> Fewer cars, same journeys
+          </FlowChip>
+          <h2
+            id="impact-title"
+            className="mt-6 text-4xl font-extrabold tracking-tight text-footer-foreground md:text-6xl"
+          >
+            Every empty seat is a car that didn't need to move.
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-footer-muted">
+            Duri fills seats in cars that are already travelling — so travel costs get shared, roads
+            get lighter and commutes get more human.
+          </p>
+          <div className="mt-9 grid gap-4 sm:grid-cols-3">
+            {[
+              { k: "Shared costs", v: "Fuel & tolls split between co-travellers" },
+              { k: "Verified people", v: "Identity checks on applicable users" },
+              { k: "Live trips", v: "Tracking and in-app trip communication" },
+            ].map((s, i) => (
+              <Reveal key={s.k} delay={100 + i * 100} className="glass-panel-dark rounded-2xl p-5 text-left">
+                <p className="text-sm font-bold text-footer-foreground">{s.k}</p>
+                <p className="mt-1 text-sm text-footer-muted">{s.v}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
+      </ImageBand>
+
+      {/* TRUST — bento grid */}
       <Section tone="surface" labelledBy="trust-title">
-        <SectionHeading
-          id="trust-title"
-          eyebrow="Trust &amp; Safety"
-          title="Safety capabilities built into the ride"
-          description="Duri describes what the platform supports — not performance promises."
-          flow="rides"
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              icon: BadgeCheck,
-              title: "Identity verification",
-              body: "Verification is required for applicable users, including phone verification.",
-            },
-            {
-              icon: MapPinned,
-              title: "Live tracking",
-              body: "Real-time tracking is available for supported trips and authorized participants.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "SOS & emergency support",
-              body: "SOS and emergency support are available through supported flows.",
-            },
-            {
-              icon: Users,
-              title: "Community conduct",
-              body: "User conduct rules, reporting and a grievance pathway apply to all members.",
-            },
-          ].map((item) => (
-            <article key={item.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
+        <Reveal>
+          <SectionHeading
+            id="trust-title"
+            eyebrow="Trust &amp; Safety"
+            title="Safety capabilities built into the ride"
+            description="Duri describes what the platform supports — not performance promises."
+            flow="rides"
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:grid-rows-2">
+          <Reveal className="relative isolate overflow-hidden rounded-3xl bg-footer lg:row-span-2">
+            <img
+              src={safetyWheel}
+              alt="Hands on a steering wheel at dusk with glowing dashboard lights"
+              loading="lazy"
+              width={1280}
+              height={960}
+              className="absolute inset-0 size-full object-cover opacity-75"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-footer via-footer/60 to-transparent"
+            />
+            <div className="relative flex h-full min-h-[22rem] flex-col justify-end p-8">
+              <ShieldCheck aria-hidden="true" className="size-7 text-host" />
+              <h3 className="mt-4 text-2xl font-bold text-footer-foreground">
+                Designed around trust, not chance
+              </h3>
+              <p className="mt-2 text-sm text-footer-muted">
+                Verification, tracking, SOS pathways and community conduct rules work together on
+                supported trips.
+              </p>
+              <Button
+                asChild
+                variant="ghost"
+                className="mt-6 w-fit border border-footer-border text-footer-foreground hover:bg-footer-foreground/10 hover:text-footer-foreground"
+              >
+                <Link to="/safety">See how Duri approaches safety</Link>
+              </Button>
+            </div>
+          </Reveal>
+
+          {trustItems.map((item, i) => (
+            <Reveal
+              key={item.title}
+              as="article"
+              delay={80 + i * 90}
+              className="hover-lift rounded-3xl border border-border bg-card p-7 shadow-card"
+            >
               <item.icon aria-hidden="true" className="size-6 text-rides" />
-              <h3 className="mt-4 font-semibold">{item.title}</h3>
+              <h3 className="mt-4 text-lg font-bold">{item.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
-        <Button asChild variant="ridesOutline" className="mt-8">
-          <Link to="/safety">See how Duri approaches safety</Link>
-        </Button>
       </Section>
 
       {/* POPULAR ROUTES */}
       <Section labelledBy="routes-title">
-        <SectionHeading
-          id="routes-title"
-          eyebrow="Popular routes"
-          title="Intercity routes people share on Duri"
-          description="Ride availability is dynamic. Open a route to search live rides for your date."
-          flow="guest"
-        />
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {popularRoutes.map((r) => (
-            <li key={r.slug}>
+        <Reveal>
+          <SectionHeading
+            id="routes-title"
+            eyebrow="Popular routes"
+            title="Intercity routes people share on Duri"
+            description="Ride availability is dynamic. Open a route to search live rides for your date."
+            flow="guest"
+          />
+        </Reveal>
+        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {popularRoutes.map((r, i) => (
+            <Reveal key={r.slug} as="li" delay={Math.min(i * 60, 360)}>
               <Link
                 to="/rideshare/$route"
                 params={{ route: r.slug }}
-                className="flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4 text-sm font-medium shadow-card transition-colors hover:bg-accent"
+                className="group flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-5 text-sm font-semibold shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-guest-border hover:bg-guest-soft"
               >
                 <span>
                   {r.from} <span className="text-muted-foreground">→</span> {r.to}
                 </span>
-                <ArrowRight aria-hidden="true" className="size-4 text-muted-foreground" />
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1"
+                />
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </Section>
 
       {/* DAILY COMMUTE */}
       <Section tone="surface" labelledBy="commute-title">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <Reveal>
             <SectionHeading
               id="commute-title"
               eyebrow="Daily Commute"
@@ -252,7 +361,7 @@ function Home() {
               description="Set your schedule once. Duri can match recurring trips with commuters on your route."
               flow="commute"
             />
-            <ul className="mt-6 space-y-3 text-sm">
+            <ul className="mt-7 space-y-3 text-sm">
               {[
                 "Home and office locations with departure and return times",
                 "Weekly or partial-week schedules",
@@ -266,8 +375,8 @@ function Home() {
                 </li>
               ))}
             </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild variant="commute">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="commute" className="hover-lift">
                 <Link to="/daily-commute">Plan my commute</Link>
               </Button>
               <Button asChild variant="outline">
@@ -276,57 +385,79 @@ function Home() {
                 </Link>
               </Button>
             </div>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {commuteCities.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  to="/daily-commute/$city"
-                  params={{ city: c.slug }}
-                  className="block rounded-xl border border-rides-border bg-card p-5 shadow-card transition-colors hover:bg-commute-soft"
-                >
-                  <h3 className="font-semibold">{c.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {c.corridors.slice(0, 3).join(" · ")}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          </Reveal>
+
+          <Reveal delay={140} className="space-y-5">
+            <div className="overflow-hidden rounded-3xl shadow-raised">
+              <img
+                src={commuteDuo}
+                alt="Two colleagues sharing a car on their morning commute"
+                loading="lazy"
+                width={1280}
+                height={1280}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {commuteCities.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    to="/daily-commute/$city"
+                    params={{ city: c.slug }}
+                    className="block rounded-2xl border border-rides-border bg-card p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:bg-commute-soft"
+                  >
+                    <h3 className="font-bold">{c.name}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {c.corridors.slice(0, 3).join(" · ")}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </Section>
 
       {/* WHY DURI + direct answers */}
       <Section labelledBy="why-title">
-        <SectionHeading
-          id="why-title"
-          eyebrow="Why Duri"
-          title="Straight answers about how Duri works"
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <AnswerBlock question="What is Duri?">
-            Duri is a private-car seat-sharing platform for intercity travel, intracity ridesharing
-            and recurring daily commutes.
-          </AnswerBlock>
-          <AnswerBlock question="How do I find a ride on Duri?">
-            Enter pickup, drop, date and seats on Find a Ride, then compare available rides and book
-            a seat.
-          </AnswerBlock>
-          <AnswerBlock question="How do I host a ride?">
-            Publish the journey you are already making, set seats and a per-seat cost contribution,
-            then accept Guests instantly or by approval.
-          </AnswerBlock>
-          <AnswerBlock question="Can I use Duri without the app?">
-            Yes — searching, ride details and web-supported bookings work in the browser. The app
-            adds alerts, live trip communication and Host tools.
-          </AnswerBlock>
-          <AnswerBlock question="Is Duri cheaper than travelling alone?">
-            Guests contribute to travel costs instead of paying for a whole vehicle, and Hosts share
-            the cost of a trip they were already making. Actual amounts vary by route.
-          </AnswerBlock>
-          <AnswerBlock question="Does Duri support corporate commuting?">
-            Yes. The Corporate Carpool program helps employers set up verified colleague carpools.
-          </AnswerBlock>
+        <Reveal>
+          <SectionHeading
+            id="why-title"
+            eyebrow="Why Duri"
+            title="Straight answers about how Duri works"
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {([
+            [
+              "What is Duri?",
+              "Duri is a private-car seat-sharing platform for intercity travel, intracity ridesharing and recurring daily commutes.",
+            ],
+            [
+              "How do I find a ride on Duri?",
+              "Enter pickup, drop, date and seats on Find a Ride, then compare available rides and book a seat.",
+            ],
+            [
+              "How do I host a ride?",
+              "Publish the journey you are already making, set seats and a per-seat cost contribution, then accept Guests instantly or by approval.",
+            ],
+            [
+              "Can I use Duri without the app?",
+              "Yes — searching, ride details and web-supported bookings work in the browser. The app adds alerts, live trip communication and Host tools.",
+            ],
+            [
+              "Is Duri cheaper than travelling alone?",
+              "Guests contribute to travel costs instead of paying for a whole vehicle, and Hosts share the cost of a trip they were already making. Actual amounts vary by route.",
+            ],
+            [
+              "Does Duri support corporate commuting?",
+              "Yes. The Corporate Carpool program helps employers set up verified colleague carpools.",
+            ],
+          ] as [string, string][]).map(([q, a], i) => (
+            <Reveal key={q} delay={Math.min(i * 70, 350)} className="h-full">
+              <AnswerBlock question={q}>{a}</AnswerBlock>
+            </Reveal>
+          ))}
         </div>
         <Disclaimer>
           Savings and cost figures shown anywhere on Duri are illustrative estimates. Actual results
@@ -336,12 +467,12 @@ function Home() {
 
       {/* CORPORATE */}
       <Section tone="surface" labelledBy="corp-title">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-card p-8 md:flex-row md:items-center md:p-10">
+        <Reveal className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-border bg-card p-8 shadow-card md:flex-row md:items-center md:p-12">
           <div className="max-w-2xl">
             <FlowChip flow="host">
               <Building2 aria-hidden="true" className="size-3.5" /> Corporate Carpool
             </FlowChip>
-            <h2 id="corp-title" className="mt-4 text-3xl font-bold">
+            <h2 id="corp-title" className="mt-4 text-3xl font-bold md:text-4xl">
               Free Corporate Carpool Program
             </h2>
             <p className="mt-3 text-muted-foreground">
@@ -349,34 +480,42 @@ function Home() {
               colleague carpools, live tracking for supported trips, and less parking pressure.
             </p>
           </div>
-          <Button asChild variant="host" size="lg">
+          <Button asChild variant="host" size="lg" className="hover-lift">
             <Link to="/corporate-carpool">Bring Duri to Your Office</Link>
           </Button>
-        </div>
+        </Reveal>
       </Section>
 
       <AppPromo />
       <FaqSection faqs={homeFaqs} />
 
-      <Section labelledBy="final-cta">
-        <div className="rounded-2xl border border-border bg-primary p-10 text-center text-primary-foreground md:p-14">
-          <h2 id="final-cta" className="text-3xl font-bold md:text-4xl">
+      {/* FINAL CTA */}
+      <ImageBand
+        image={heroHighway}
+        alt="Sunset highway seen from inside a shared car"
+        labelledBy="final-cta"
+      >
+        <Reveal>
+          <h2
+            id="final-cta"
+            className="text-4xl font-extrabold tracking-tight text-footer-foreground md:text-6xl"
+          >
             Ready to share your next journey?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm opacity-80">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-footer-muted">
             Find a seat as a Guest, or share yours as a Host. Fewer cars, shared costs, better
             cities.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="guest" size="lg">
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Button asChild variant="guest" size="lg" className="hover-lift">
               <Link to="/find-a-ride">Find a Ride</Link>
             </Button>
-            <Button asChild variant="host" size="lg">
+            <Button asChild variant="host" size="lg" className="hover-lift">
               <Link to="/host">Offer a Ride</Link>
             </Button>
           </div>
-        </div>
-      </Section>
+        </Reveal>
+      </ImageBand>
     </>
   );
 }

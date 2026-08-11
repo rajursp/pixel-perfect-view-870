@@ -3,6 +3,7 @@ import { Bell, MapPinned, MessagesSquare, ShieldCheck } from "lucide-react";
 import { Breadcrumbs, FlowChip, PhoneMockup, Section } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
 import mark from "@/assets/duri-mark.png.asset.json";
+import heroImage from "@/assets/hero-highway.jpg";
 
 export const Route = createFileRoute("/download-app")({
   head: () => ({
@@ -28,7 +29,7 @@ function DownloadApp() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Download the app" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <img src={mark.url} alt="Duri app icon" width={56} height={56} className="size-14" />

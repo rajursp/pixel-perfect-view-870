@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { homeFaqs } from "@/lib/duri-data";
+import heroImage from "@/assets/safety-wheel.jpg";
 
 export const Route = createFileRoute("/help")({
   head: () => ({
@@ -31,7 +32,7 @@ function Help() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Help" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="neutral">Help &amp; Support</FlowChip>
         <h1 id="page-title" className="mt-4 text-4xl font-extrabold md:text-5xl">
           How can we help?

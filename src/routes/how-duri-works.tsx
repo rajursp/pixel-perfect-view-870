@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnswerBlock, AppPromo, Breadcrumbs, FaqSection, FlowChip, JsonLd, Section, SectionHeading } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
 import { homeFaqs } from "@/lib/duri-data";
+import heroImage from "@/assets/commute-duo.jpg";
 
 export const Route = createFileRoute("/how-duri-works")({
   head: () => ({
@@ -57,7 +58,7 @@ function HowItWorks() {
           step: guest.map((s) => ({ "@type": "HowToStep", name: s.t, text: s.b })),
         }}
       />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="neutral">How it works</FlowChip>
         <h1 id="page-title" className="mt-4 max-w-3xl text-4xl font-extrabold md:text-5xl">
           How Duri ridesharing works

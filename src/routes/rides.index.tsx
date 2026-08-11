@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
 import { mockRides } from "@/lib/duri-data";
+import heroImage from "@/assets/hero-highway.jpg";
 
 type RideSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
 
@@ -57,7 +58,7 @@ function AvailableRides() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Find a Ride", to: "/find-a-ride" }, { label: "Available Rides" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <h1 id="page-title" className="text-3xl font-extrabold md:text-4xl">
           {search.from ?? "Hyderabad"} → {search.to ?? "Vijayawada"}
         </h1>
