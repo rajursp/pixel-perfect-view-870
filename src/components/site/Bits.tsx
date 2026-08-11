@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, Smartphone, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/site/Reveal";
 import {
   Accordion,
   AccordionContent,
