@@ -306,3 +306,21 @@
     transform: none;
   }
 }
+
+/* ---------- Ambient photo motion ---------- */
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+@utility slow-zoom {
+  animation: slow-zoom 22s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
