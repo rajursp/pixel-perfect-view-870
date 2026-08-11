@@ -302,7 +302,7 @@ export function AppWalkthrough({
                         height={1343}
                         aria-hidden={i !== index}
                         className={cn(
-                          "absolute inset-0 h-full w-full object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                          "absolute inset-0 h-full w-full object-contain transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
                           i === index
                             ? "translate-x-0 scale-100 opacity-100 blur-0"
                             : cn(
