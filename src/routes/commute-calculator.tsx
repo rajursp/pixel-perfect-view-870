@@ -4,6 +4,7 @@ import { Breadcrumbs, Disclaimer, FlowChip, Section } from "@/components/site/Bi
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import heroImage from "@/assets/hero-highway.jpg";
 
 export const Route = createFileRoute("/commute-calculator")({
   head: () => ({
@@ -32,7 +33,7 @@ function Calculator() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Commute Calculator" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="commute">Estimates</FlowChip>
         <h1 id="page-title" className="mt-4 text-4xl font-extrabold md:text-5xl">
           Commute calculator

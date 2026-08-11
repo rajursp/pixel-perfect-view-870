@@ -10,6 +10,7 @@ import {
   SectionHeading,
 } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
+import heroImage from "@/assets/safety-wheel.jpg";
 
 export const Route = createFileRoute("/safety")({
   head: () => ({
@@ -66,7 +67,7 @@ function Safety() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Safety" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="rides">Trust &amp; Safety</FlowChip>
         <h1 id="page-title" className="mt-4 max-w-3xl text-4xl font-extrabold md:text-5xl">
           Safety is a product principle, not a promise

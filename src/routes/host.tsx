@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import heroImage from "@/assets/city-night.jpg";
 
 export const Route = createFileRoute("/host")({
   head: () => ({
@@ -59,7 +60,7 @@ function HostPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Offer a Ride" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div>
             <FlowChip flow="host">Host flow</FlowChip>

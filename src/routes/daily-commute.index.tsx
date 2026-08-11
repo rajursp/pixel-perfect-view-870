@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { commuteCities } from "@/lib/duri-data";
+import heroImage from "@/assets/commute-duo.jpg";
 
 export const Route = createFileRoute("/daily-commute/")({
   head: () => ({
@@ -60,7 +61,7 @@ function DailyCommute() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Daily Commute" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div>
             <FlowChip flow="commute">

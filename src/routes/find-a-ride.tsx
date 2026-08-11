@@ -11,6 +11,7 @@ import {
 import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { Button } from "@/components/ui/button";
 import { popularRoutes } from "@/lib/duri-data";
+import heroImage from "@/assets/hero-highway.jpg";
 
 export const Route = createFileRoute("/find-a-ride")({
   head: () => ({
@@ -51,7 +52,7 @@ function FindARide() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Find a Ride" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <span className="text-sm font-semibold text-guest-foreground">Guest flow</span>
         <h1 id="page-title" className="mt-2 max-w-3xl text-4xl font-extrabold md:text-5xl">
           Find a ride on the route you already travel

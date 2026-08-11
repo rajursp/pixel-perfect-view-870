@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import heroImage from "@/assets/city-night.jpg";
 
 export const Route = createFileRoute("/corporate-carpool")({
   head: () => ({
@@ -57,7 +58,7 @@ function Corporate() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Corporate Carpool" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" image={heroImage}>
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           <div>
             <FlowChip flow="host">
