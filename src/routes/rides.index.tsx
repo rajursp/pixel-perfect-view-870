@@ -9,7 +9,15 @@ import { Slider } from "@/components/ui/slider";
 import { mockRides } from "@/lib/duri-data";
 import heroImage from "@/assets/hero-highway.jpg";
 
-type RideSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
+type RideSearch = {
+  from?: string | undefined;
+  to?: string | undefined;
+  date?: string | undefined;
+  seats?: string | undefined;
+  mode?: string | undefined;
+  phone?: string | undefined;
+  rideId?: string | undefined;
+};
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : undefined);
 
@@ -19,7 +27,11 @@ export const Route = createFileRoute("/rides/")({
     to: str(search["to"], 60),
     date: str(search["date"], 20),
     seats: str(search["seats"], 2),
+    mode: str(search["mode"], 10),
+    phone: str(search["phone"], 20),
+    rideId: str(search["rideId"], 20),
   }),
+
 
   head: () => ({
     meta: [
