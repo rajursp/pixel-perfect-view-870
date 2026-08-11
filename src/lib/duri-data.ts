@@ -86,24 +86,34 @@ export type PopularRoute = {
   slug: string;
   from: string;
   to: string;
+  kind: "intercity" | "commute";
   distanceKm?: number;
   highway?: string;
   typicalDuration?: string;
 };
 
 export const popularRoutes: PopularRoute[] = [
-  { slug: "hyderabad-to-vijayawada", from: "Hyderabad", to: "Vijayawada" },
-  { slug: "hyderabad-to-guntur", from: "Hyderabad", to: "Guntur" },
-  { slug: "hyderabad-to-khammam", from: "Hyderabad", to: "Khammam" },
-  { slug: "hyderabad-to-bengaluru", from: "Hyderabad", to: "Bengaluru" },
-  { slug: "vijayawada-to-visakhapatnam", from: "Vijayawada", to: "Visakhapatnam" },
-  { slug: "vijayawada-to-guntur", from: "Vijayawada", to: "Guntur" },
-  { slug: "vijayawada-to-nellore", from: "Vijayawada", to: "Nellore" },
-  { slug: "nellore-to-chennai", from: "Nellore", to: "Chennai" },
-  { slug: "nellore-to-tirupati", from: "Nellore", to: "Tirupati" },
-  { slug: "chennai-to-tirupati", from: "Chennai", to: "Tirupati" },
-  { slug: "bengaluru-to-chittoor", from: "Bengaluru", to: "Chittoor" },
+  { slug: "hyderabad-to-vijayawada", from: "Hyderabad", to: "Vijayawada", kind: "intercity" },
+  { slug: "hyderabad-to-guntur", from: "Hyderabad", to: "Guntur", kind: "intercity" },
+  { slug: "hyderabad-to-khammam", from: "Hyderabad", to: "Khammam", kind: "intercity" },
+  { slug: "hyderabad-to-bengaluru", from: "Hyderabad", to: "Bengaluru", kind: "intercity" },
+  { slug: "vijayawada-to-visakhapatnam", from: "Vijayawada", to: "Visakhapatnam", kind: "intercity" },
+  { slug: "vijayawada-to-guntur", from: "Vijayawada", to: "Guntur", kind: "intercity" },
+  { slug: "vijayawada-to-nellore", from: "Vijayawada", to: "Nellore", kind: "intercity" },
+  { slug: "nellore-to-chennai", from: "Nellore", to: "Chennai", kind: "intercity" },
+  { slug: "nellore-to-tirupati", from: "Nellore", to: "Tirupati", kind: "intercity" },
+  { slug: "chennai-to-tirupati", from: "Chennai", to: "Tirupati", kind: "intercity" },
+  { slug: "bengaluru-to-chittoor", from: "Bengaluru", to: "Chittoor", kind: "intercity" },
+  { slug: "kondapur-to-hitec-city", from: "Kondapur", to: "HITEC City", kind: "commute" },
+  { slug: "gachibowli-to-madhapur", from: "Gachibowli", to: "Madhapur", kind: "commute" },
+  { slug: "uppal-to-gachibowli", from: "Uppal", to: "Gachibowli", kind: "commute" },
+  { slug: "benz-circle-to-auto-nagar", from: "Benz Circle", to: "Auto Nagar", kind: "commute" },
+  { slug: "whitefield-to-electronic-city", from: "Whitefield", to: "Electronic City", kind: "commute" },
+  { slug: "omr-to-guindy", from: "OMR", to: "Guindy", kind: "commute" },
 ];
+
+export const intercityRoutes = popularRoutes.filter((r) => r.kind === "intercity");
+export const commuteRoutes = popularRoutes.filter((r) => r.kind === "commute");
 
 export const commuteCities = [
   { slug: "hyderabad", name: "Hyderabad", corridors: ["Gachibowli", "HITEC City", "Kondapur", "Uppal"] },

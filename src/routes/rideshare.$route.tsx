@@ -35,6 +35,7 @@ export const Route = createFileRoute("/rideshare/$route")({
 function RoutePage() {
   const { route } = Route.useLoaderData();
   const label = `${route.from} to ${route.to}`;
+  const today = new Date().toISOString().slice(0, 10);
   const rides = mockRides.filter((r) => r.from === route.from && r.to === route.to);
 
   const faqs = [
@@ -116,8 +117,8 @@ function RoutePage() {
       <Section tone="surface" labelledBy="rides-title">
         <SectionHeading
           id="rides-title"
-          title={`Rides on the ${label} route`}
-          description="Availability is dynamic. Search your travel date to see current rides."
+          title={`Search results — ${label}`}
+          description={`Showing rides for ${label} on ${today}, 1 seat. Edit the search to change date, seats or pickup.`}
           flow="guest"
         />
         {rides.length > 0 ? (
@@ -139,7 +140,13 @@ function RoutePage() {
         )}
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="guest" size="lg">
-            <Link to="/find-a-ride">Search this route</Link>
+            <Link
+              to="/find-a-ride"
+              search={{ from: route.from, to: route.to, date: today, seats: "1" }}
+              hash="search"
+            >
+              Edit search
+            </Link>
           </Button>
           <Button asChild variant="host" size="lg">
             <Link to="/host">Offer a ride on this route</Link>
