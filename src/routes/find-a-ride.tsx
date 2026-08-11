@@ -228,6 +228,10 @@ function FindARide() {
         </Disclaimer>
       </Section>
 
+      <AppWalkthrough />
+
+
+
 
       <Section labelledBy="routes-title">
         <SectionHeading id="routes-title" title="Popular Duri routes" flow="guest" />
