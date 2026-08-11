@@ -109,45 +109,106 @@ function FindARide() {
       <Section tone="surface" labelledBy="other-ways">
         <SectionHeading
           id="other-ways"
-          eyebrow="Other ways to search"
-          title="Search by ride ID, Host or future travel need"
+          eyebrow="Ways to search"
+          title="Four ways to search. One perfect match."
           flow="guest"
         />
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
+        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          Start however you like — Duri matches you on companion and ride preferences, then shows
+          exact matches, suggested rides and en-route options.
+        </p>
+
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
             {
-              q: "Search by Ride ID",
-              a: "Have a ride ID from a Host or a booking confirmation? Enter it to open that ride directly.",
-              shot: findRideSteps[3]!,
+              n: "01",
+              t: "Easy Mode",
+              d: "Set pickup, drop, travel date and seats. The classic search, built for speed.",
             },
             {
-              q: "Search by Host",
-              a: "Look up rides published by a Host you have travelled with before, using their phone number.",
-              shot: findRideSteps[2]!,
+              n: "02",
+              t: "AI Mode",
+              d: "Describe your trip in plain language and Duri AI builds the search around you.",
             },
             {
-              q: "Let Duri AI do it",
-              a: "Describe your trip in plain language and Duri AI builds the search around your location.",
-              shot: findRideSteps[1]!,
+              n: "03",
+              t: "I know my Rider",
+              d: "Enter a Host's phone number to see the upcoming rides they have published.",
+            },
+            {
+              n: "04",
+              t: "I have a Ride ID",
+              d: "Got a ride ID from a Host or a confirmation? Open that exact ride instantly.",
             },
           ].map((c, i) => (
-            <div key={c.q} className="text-center">
-              <PhoneScreen src={c.shot.src} alt={`Duri app — ${c.shot.title}`} className="max-w-[220px]" />
-              <h3 className="mt-6 text-lg font-bold">{c.q}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{c.a}</p>
-              <span className="sr-only">Option {i + 1}</span>
-            </div>
+            <Reveal key={c.t} delay={i * 90}>
+              <article className="group h-full rounded-2xl border border-guest-border bg-card p-6 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-raised">
+                <span className="font-display text-xs font-bold tracking-[0.24em] text-muted-foreground">
+                  {c.n}
+                </span>
+                <h3 className="mt-3 text-xl font-extrabold tracking-tight">{c.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{c.d}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        <Button asChild variant="guest" className="mt-8">
-          <Link to="/rides">Browse available rides</Link>
-        </Button>
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+          <Reveal>
+            <div className="h-full rounded-3xl border border-border bg-card p-8 shadow-card">
+              <FlowChip flow="guest">Ride matching</FlowChip>
+              <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">
+                Matched by companion &amp; ride preferences
+              </h3>
+              <p className="mt-3 max-w-xl text-muted-foreground">
+                Duri reads what matters to you — who you travel with and how you like to travel —
+                and ranks every ride around it.
+              </p>
+              <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+                {[
+                  { t: "Exact match", d: "Same route, same date, seats available." },
+                  { t: "Suggested rides", d: "Close timings or nearby pickup points." },
+                  { t: "En-route rides", d: "Hosts passing through your corridor." },
+                ].map((o) => (
+                  <div
+                    key={o.t}
+                    className="rounded-xl border border-guest-border bg-guest-soft p-4 transition-transform duration-500 hover:-translate-y-1"
+                  >
+                    <dt className="text-sm font-bold">{o.t}</dt>
+                    <dd className="mt-1 text-xs text-guest-foreground">{o.d}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-border bg-foreground p-8 text-background shadow-raised">
+              <div>
+                <span className="font-display text-xs font-bold tracking-[0.24em] opacity-70">
+                  NO MATCH YET?
+                </span>
+                <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">
+                  Save the ride. Let Duri find it.
+                </h3>
+                <p className="mt-3 text-sm opacity-80">
+                  Can't find a ride? Just save your travel details. Duri notifies Hosts travelling
+                  that corridor — and the moment one matches, you get notified on WhatsApp and SMS.
+                </p>
+              </div>
+              <Button asChild variant="secondary" className="mt-8 w-fit">
+                <Link to="/rides">Browse available rides</Link>
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+
         <Disclaimer>
           Ride availability shown in this preview is illustrative demonstration data and does not
           represent real rides, Hosts or bookings.
         </Disclaimer>
       </Section>
+
 
       <Section labelledBy="routes-title">
         <SectionHeading id="routes-title" title="Popular Duri routes" flow="guest" />
