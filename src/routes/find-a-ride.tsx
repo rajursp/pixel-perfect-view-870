@@ -9,9 +9,11 @@ import {
   SectionHeading,
 } from "@/components/site/Bits";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
+import { AppWalkthrough, PhoneScreen, findRideSteps } from "@/components/site/AppWalkthrough";
 import { Button } from "@/components/ui/button";
 import { popularRoutes } from "@/lib/duri-data";
-import heroImage from "@/assets/hero-highway.jpg";
+import sketch from "@/assets/sketch-journey.webp.asset.json";
+
 
 export const Route = createFileRoute("/find-a-ride")({
   head: () => ({
