@@ -182,7 +182,7 @@ export function AppWalkthrough({
         </Reveal>
 
         <div
-          className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20"
+          className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_320px] lg:gap-20"
           onMouseEnter={() => (hovering.current = true)}
           onMouseLeave={() => (hovering.current = false)}
         >
