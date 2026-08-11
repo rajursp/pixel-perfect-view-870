@@ -160,7 +160,7 @@ function Home() {
           </Reveal>
 
           <Reveal delay={140}>
-            <RideSearchForm layout="stack" tone="glass" />
+            <RideSearchForm layout="stack" />
           </Reveal>
         </div>
       </section>
