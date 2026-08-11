@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FindARideRouteImport } from './routes/find-a-ride'
+import { Route as HostRouteImport } from './routes/host'
+import { Route as DailyCommuteIndexRouteImport } from './routes/daily-commute.index'
+import { Route as DailyCommuteCityRouteImport } from './routes/daily-commute.$city'
+import { Route as RidesIndexRouteImport } from './routes/rides.index'
+import { Route as RidesRideIdRouteImport } from './routes/rides.$rideId'
+import { Route as RideshareRouteRouteImport } from './routes/rideshare.$route'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FindARideRoute = FindARideRouteImport.update({
+  id: '/find-a-ride',
+  path: '/find-a-ride',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HostRoute = HostRouteImport.update({
+  id: '/host',
+  path: '/host',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DailyCommuteIndexRoute = DailyCommuteIndexRouteImport.update({
+  id: '/daily-commute/',
+  path: '/daily-commute/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DailyCommuteCityRoute = DailyCommuteCityRouteImport.update({
+  id: '/daily-commute/$city',
+  path: '/daily-commute/$city',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RidesIndexRoute = RidesIndexRouteImport.update({
+  id: '/rides/',
+  path: '/rides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RidesRideIdRoute = RidesRideIdRouteImport.update({
+  id: '/rides/$rideId',
+  path: '/rides/$rideId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RideshareRouteRoute = RideshareRouteRouteImport.update({
+  id: '/rideshare/$route',
+  path: '/rideshare/$route',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/find-a-ride': typeof FindARideRoute
+  '/host': typeof HostRoute
+  '/daily-commute/$city': typeof DailyCommuteCityRoute
+  '/rides/$rideId': typeof RidesRideIdRoute
+  '/rideshare/$route': typeof RideshareRouteRoute
+  '/daily-commute/': typeof DailyCommuteIndexRoute
+  '/rides/': typeof RidesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/find-a-ride': typeof FindARideRoute
+  '/host': typeof HostRoute
+  '/daily-commute/$city': typeof DailyCommuteCityRoute
+  '/rides/$rideId': typeof RidesRideIdRoute
+  '/rideshare/$route': typeof RideshareRouteRoute
+  '/daily-commute': typeof DailyCommuteIndexRoute
+  '/rides': typeof RidesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/find-a-ride': typeof FindARideRoute
+  '/host': typeof HostRoute
+  '/daily-commute/$city': typeof DailyCommuteCityRoute
+  '/rides/$rideId': typeof RidesRideIdRoute
+  '/rideshare/$route': typeof RideshareRouteRoute
+  '/daily-commute/': typeof DailyCommuteIndexRoute
+  '/rides/': typeof RidesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/find-a-ride'
+    | '/host'
+    | '/daily-commute/$city'
+    | '/rides/$rideId'
+    | '/rideshare/$route'
+    | '/daily-commute/'
+    | '/rides/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/find-a-ride'
+    | '/host'
+    | '/daily-commute/$city'
+    | '/rides/$rideId'
+    | '/rideshare/$route'
+    | '/daily-commute'
+    | '/rides'
+  id:
+    | '__root__'
+    | '/'
+    | '/find-a-ride'
+    | '/host'
+    | '/daily-commute/$city'
+    | '/rides/$rideId'
+    | '/rideshare/$route'
+    | '/daily-commute/'
+    | '/rides/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FindARideRoute: typeof FindARideRoute
+  HostRoute: typeof HostRoute
+  DailyCommuteCityRoute: typeof DailyCommuteCityRoute
+  RidesRideIdRoute: typeof RidesRideIdRoute
+  RideshareRouteRoute: typeof RideshareRouteRoute
+  DailyCommuteIndexRoute: typeof DailyCommuteIndexRoute
+  RidesIndexRoute: typeof RidesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +143,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/find-a-ride': {
+      id: '/find-a-ride'
+      path: '/find-a-ride'
+      fullPath: '/find-a-ride'
+      preLoaderRoute: typeof FindARideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/host': {
+      id: '/host'
+      path: '/host'
+      fullPath: '/host'
+      preLoaderRoute: typeof HostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daily-commute/': {
+      id: '/daily-commute/'
+      path: '/daily-commute'
+      fullPath: '/daily-commute/'
+      preLoaderRoute: typeof DailyCommuteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daily-commute/$city': {
+      id: '/daily-commute/$city'
+      path: '/daily-commute/$city'
+      fullPath: '/daily-commute/$city'
+      preLoaderRoute: typeof DailyCommuteCityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rides/': {
+      id: '/rides/'
+      path: '/rides'
+      fullPath: '/rides/'
+      preLoaderRoute: typeof RidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rides/$rideId': {
+      id: '/rides/$rideId'
+      path: '/rides/$rideId'
+      fullPath: '/rides/$rideId'
+      preLoaderRoute: typeof RidesRideIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rideshare/$route': {
+      id: '/rideshare/$route'
+      path: '/rideshare/$route'
+      fullPath: '/rideshare/$route'
+      preLoaderRoute: typeof RideshareRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FindARideRoute: FindARideRoute,
+  HostRoute: HostRoute,
+  DailyCommuteCityRoute: DailyCommuteCityRoute,
+  RidesRideIdRoute: RidesRideIdRoute,
+  RideshareRouteRoute: RideshareRouteRoute,
+  DailyCommuteIndexRoute: DailyCommuteIndexRoute,
+  RidesIndexRoute: RidesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
