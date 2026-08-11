@@ -16,7 +16,7 @@ export type Ride = {
   seatsAvailable: number;
   seatsTotal: number;
   farePerSeat: number;
-  host: { name: string; initials: string; verified: boolean; ridesHosted: number };
+  host: { name: string; initials: string; verified: boolean; ridesHosted: number; phone: string };
   vehicle: string;
   acceptance: "Instant book" | "Host approval";
   preferences: string[];
@@ -36,7 +36,7 @@ export const mockRides: Ride[] = [
     seatsAvailable: 3,
     seatsTotal: 4,
     farePerSeat: 750,
-    host: { name: "Ravi K.", initials: "RK", verified: true, ridesHosted: 42 },
+    host: { name: "Ravi K.", initials: "RK", verified: true, ridesHosted: 42, phone: "+91 98490 11223" },
     vehicle: "Maruti Ciaz · Sedan",
     acceptance: "Instant book",
     preferences: ["No smoking", "Music ok", "2 bags"],
@@ -54,7 +54,7 @@ export const mockRides: Ride[] = [
     seatsAvailable: 2,
     seatsTotal: 4,
     farePerSeat: 690,
-    host: { name: "Sneha P.", initials: "SP", verified: true, ridesHosted: 18 },
+    host: { name: "Sneha P.", initials: "SP", verified: true, ridesHosted: 18, phone: "+91 90000 45678" },
     vehicle: "Hyundai Creta · SUV",
     acceptance: "Host approval",
     preferences: ["Women co-travellers preferred", "No smoking"],
@@ -72,7 +72,7 @@ export const mockRides: Ride[] = [
     seatsAvailable: 1,
     seatsTotal: 3,
     farePerSeat: 820,
-    host: { name: "Imran S.", initials: "IS", verified: false, ridesHosted: 3 },
+    host: { name: "Imran S.", initials: "IS", verified: false, ridesHosted: 3, phone: "+91 78100 99887" },
     vehicle: "Honda City · Sedan",
     acceptance: "Host approval",
     preferences: ["1 bag", "Pickup on ORR"],
