@@ -234,16 +234,43 @@ function FindARide() {
 
 
       <Section labelledBy="routes-title">
-        <SectionHeading id="routes-title" title="Popular Duri routes" flow="guest" />
+        <SectionHeading
+          id="routes-title"
+          title="Intercity Ridesharing"
+          description="Suggested from your profile — travel history, saved locations and recent searches."
+          flow="guest"
+        />
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {popularRoutes.map((r) => (
+          {intercityRoutes.map((r) => (
             <li key={r.slug}>
               <Link
                 to="/rideshare/$route"
                 params={{ route: r.slug }}
-                className="block rounded-xl border border-border bg-card px-5 py-4 text-sm font-medium shadow-card hover:bg-accent"
+                className="block rounded-xl border border-guest-border bg-card px-5 py-4 text-sm font-medium shadow-card transition-all duration-500 hover:-translate-y-0.5 hover:bg-accent"
               >
                 {r.from} → {r.to} carpool
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="surface" labelledBy="commute-routes-title">
+        <SectionHeading
+          id="commute-routes-title"
+          title="Daily Commutes"
+          description="Auto-filled from your home and office locations and weekly schedule."
+          flow="commute"
+        />
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {commuteRoutes.map((r) => (
+            <li key={r.slug}>
+              <Link
+                to="/rideshare/$route"
+                params={{ route: r.slug }}
+                className="block rounded-xl border border-commute-border bg-card px-5 py-4 text-sm font-medium shadow-card transition-all duration-500 hover:-translate-y-0.5 hover:bg-accent"
+              >
+                {r.from} → {r.to} commute
               </Link>
             </li>
           ))}
