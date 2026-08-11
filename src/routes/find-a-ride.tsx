@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Zap, PiggyBank } from "lucide-react";
 import {
-  AnswerBlock,
   Breadcrumbs,
   Disclaimer,
   FaqSection,
@@ -119,17 +118,17 @@ function FindARide() {
             {
               q: "Search by Ride ID",
               a: "Have a ride ID from a Host or a booking confirmation? Enter it to open that ride directly.",
-              shot: findRideSteps[3],
+              shot: findRideSteps[3]!,
             },
             {
               q: "Search by Host",
               a: "Look up rides published by a Host you have travelled with before, using their phone number.",
-              shot: findRideSteps[2],
+              shot: findRideSteps[2]!,
             },
             {
               q: "Let Duri AI do it",
               a: "Describe your trip in plain language and Duri AI builds the search around your location.",
-              shot: findRideSteps[1],
+              shot: findRideSteps[1]!,
             },
           ].map((c, i) => (
             <div key={c.q} className="text-center">
