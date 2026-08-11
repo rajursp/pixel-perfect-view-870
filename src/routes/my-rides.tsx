@@ -30,7 +30,7 @@ export const Route = createFileRoute("/my-rides")({
     ],
     links: [{ rel: "canonical", href: "/my-rides" }],
   }),
-  component: MyRides;
+  component: MyRides,
 });
 
 function MyRides() {
