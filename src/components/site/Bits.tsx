@@ -39,25 +39,50 @@ export function Section({
   tone = "default",
   id,
   labelledBy,
+  image,
+  imageAlt = "",
+  reveal = true,
 }: {
   children: ReactNode;
   className?: string;
   tone?: "default" | "surface" | "ink";
   id?: string;
   labelledBy?: string;
+  /** Optional low-opacity backdrop photo that adds contrast and depth. */
+  image?: string;
+  imageAlt?: string;
+  reveal?: boolean;
 }) {
+  const body = reveal ? <Reveal>{children}</Reveal> : children;
+
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        "py-20 md:py-28",
+        "relative isolate py-20 md:py-28",
         tone === "surface" && "bg-surface",
         tone === "ink" && "ink-panel",
+        image && "overflow-hidden bg-surface",
         className,
       )}
     >
-      <div className="container-duri">{children}</div>
+      {image ? (
+        <>
+          <img
+            src={image}
+            alt={imageAlt}
+            aria-hidden={imageAlt ? undefined : true}
+            loading="lazy"
+            className="absolute inset-0 -z-10 size-full object-cover opacity-25 slow-zoom"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/90 to-background/55"
+          />
+        </>
+      ) : null}
+      <div className="container-duri">{body}</div>
     </section>
   );
 }
