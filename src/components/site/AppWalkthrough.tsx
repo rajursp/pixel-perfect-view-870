@@ -182,7 +182,7 @@ export function AppWalkthrough({
         </Reveal>
 
         <div
-          className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20"
+          className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_320px] lg:gap-20"
           onMouseEnter={() => (hovering.current = true)}
           onMouseLeave={() => (hovering.current = false)}
         >
@@ -284,8 +284,8 @@ export function AppWalkthrough({
           </div>
 
           {/* Right: one phone, screens crossfading inside it */}
-          <div className="order-1 lg:order-2 [perspective:1600px]">
-            <div className="mx-auto w-full max-w-[300px] transition-transform duration-700 ease-out [transform:rotateY(-9deg)_rotateX(3deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)]">
+          <div className="order-1 w-full lg:order-2 [perspective:1600px]">
+            <div className="mx-auto w-[min(300px,100%)] transition-transform duration-700 ease-out [transform:rotateY(-9deg)_rotateX(3deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)]">
               <div className="relative rounded-[3rem] border border-foreground/15 bg-gradient-to-b from-foreground/95 to-foreground/80 p-3 shadow-raised">
                 <div className="pointer-events-none absolute inset-0 rounded-[3rem] bg-gradient-to-tr from-background/0 via-background/20 to-background/0 opacity-40" />
                 <div className="relative overflow-hidden rounded-[2.4rem] bg-background">
@@ -302,7 +302,7 @@ export function AppWalkthrough({
                         height={1343}
                         aria-hidden={i !== index}
                         className={cn(
-                          "absolute inset-0 h-full w-full object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                          "absolute inset-0 h-full w-full object-contain transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
                           i === index
                             ? "translate-x-0 scale-100 opacity-100 blur-0"
                             : cn(
