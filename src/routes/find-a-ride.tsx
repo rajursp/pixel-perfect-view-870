@@ -54,20 +54,31 @@ function FindARide() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Find a Ride" }]} />
-      <Section labelledBy="page-title" image={heroImage}>
-        <span className="text-sm font-semibold text-guest-foreground">Guest flow</span>
-        <h1 id="page-title" className="mt-2 max-w-3xl text-4xl font-extrabold md:text-5xl">
-          Find a ride on the route you already travel
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Tell us where you're going and when. Duri shows shared seats in private cars from Hosts
-          making the same journey.
-        </p>
+      <Section labelledBy="page-title">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <span className="text-sm font-semibold text-guest-foreground">Guest flow</span>
+            <h1 id="page-title" className="mt-2 max-w-3xl text-4xl font-extrabold md:text-5xl">
+              Find a ride on the route you already travel
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+              Tell us where you're going and when. Duri shows shared seats in private cars from Hosts
+              making the same journey.
+            </p>
+          </div>
+          <img
+            src={sketch.url}
+            alt="Sketch of a shared journey between two pickup points"
+            width={1400}
+            height={700}
+            className="w-full opacity-80 mix-blend-multiply dark:opacity-60"
+          />
+        </div>
         <div className="mt-8">
           <RideSearchForm />
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
             {
               icon: ShieldCheck,
@@ -94,6 +105,8 @@ function FindARide() {
         </div>
       </Section>
 
+      <AppWalkthrough />
+
       <Section tone="surface" labelledBy="other-ways">
         <SectionHeading
           id="other-ways"
@@ -101,20 +114,33 @@ function FindARide() {
           title="Search by ride ID, Host or future travel need"
           flow="guest"
         />
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          <AnswerBlock question="Search by Ride ID">
-            Have a ride ID from a Host or a booking confirmation? Enter it in the search field on the
-            rides page to open that ride directly.
-          </AnswerBlock>
-          <AnswerBlock question="Search by Host">
-            Where supported, you can look up rides published by a Host you have travelled with
-            before.
-          </AnswerBlock>
-          <AnswerBlock question="I need a ride">
-            No suitable ride yet? Post a ride request with your route, date, time window and seats so
-            Hosts can see the demand.
-          </AnswerBlock>
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
+          {[
+            {
+              q: "Search by Ride ID",
+              a: "Have a ride ID from a Host or a booking confirmation? Enter it to open that ride directly.",
+              shot: findRideSteps[3],
+            },
+            {
+              q: "Search by Host",
+              a: "Look up rides published by a Host you have travelled with before, using their phone number.",
+              shot: findRideSteps[2],
+            },
+            {
+              q: "Let Duri AI do it",
+              a: "Describe your trip in plain language and Duri AI builds the search around your location.",
+              shot: findRideSteps[1],
+            },
+          ].map((c, i) => (
+            <div key={c.q} className="text-center">
+              <PhoneScreen src={c.shot.src} alt={`Duri app — ${c.shot.title}`} className="max-w-[220px]" />
+              <h3 className="mt-6 text-lg font-bold">{c.q}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{c.a}</p>
+              <span className="sr-only">Option {i + 1}</span>
+            </div>
+          ))}
         </div>
+
         <Button asChild variant="guest" className="mt-8">
           <Link to="/rides">Browse available rides</Link>
         </Button>
