@@ -10,7 +10,7 @@ import {
 } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
-import { AppWalkthrough, PhoneScreen, findRideSteps } from "@/components/site/AppWalkthrough";
+import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { Button } from "@/components/ui/button";
 import { popularRoutes } from "@/lib/duri-data";
 import sketch from "@/assets/sketch-journey.webp.asset.json";
