@@ -35,6 +35,7 @@ export const Route = createFileRoute("/rideshare/$route")({
 function RoutePage() {
   const { route } = Route.useLoaderData();
   const label = `${route.from} to ${route.to}`;
+  const today = new Date().toISOString().slice(0, 10);
   const rides = mockRides.filter((r) => r.from === route.from && r.to === route.to);
 
   const faqs = [
