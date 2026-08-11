@@ -9,7 +9,15 @@ import { Slider } from "@/components/ui/slider";
 import { mockRides } from "@/lib/duri-data";
 import heroImage from "@/assets/hero-highway.jpg";
 
-type RideSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
+type RideSearch = {
+  from?: string | undefined;
+  to?: string | undefined;
+  date?: string | undefined;
+  seats?: string | undefined;
+  mode?: string | undefined;
+  phone?: string | undefined;
+  rideId?: string | undefined;
+};
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : undefined);
 
@@ -19,7 +27,11 @@ export const Route = createFileRoute("/rides/")({
     to: str(search["to"], 60),
     date: str(search["date"], 20),
     seats: str(search["seats"], 2),
+    mode: str(search["mode"], 10),
+    phone: str(search["phone"], 20),
+    rideId: str(search["rideId"], 20),
   }),
+
 
   head: () => ({
     meta: [
@@ -40,33 +52,54 @@ export const Route = createFileRoute("/rides/")({
   component: AvailableRides,
 });
 
+const digits = (v: string) => v.replace(/\D/g, "");
+
 function AvailableRides() {
   const search = Route.useSearch();
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [instantOnly, setInstantOnly] = useState(false);
   const [maxFare, setMaxFare] = useState(900);
-  const [rideId, setRideId] = useState("");
+  const [rideId, setRideId] = useState(search.rideId ?? "");
+
+  const phoneQuery = search.mode === "rider" ? digits(search.phone ?? "") : "";
 
   const rides = mockRides.filter(
     (r) =>
       (!verifiedOnly || r.host.verified) &&
       (!instantOnly || r.acceptance === "Instant book") &&
       r.farePerSeat <= maxFare &&
-      (rideId.trim() === "" || r.id.toLowerCase().includes(rideId.trim().toLowerCase())),
+      (rideId.trim() === "" || r.id.toLowerCase().includes(rideId.trim().toLowerCase())) &&
+      (phoneQuery === "" || digits(r.host.phone).endsWith(phoneQuery.slice(-10))),
   );
+
+  const heading =
+    search.mode === "rider"
+      ? `Rides published by ${search.phone ?? "this Host"}`
+      : search.mode === "rideId"
+        ? `Ride ID ${search.rideId ?? ""}`
+        : `${search.from ?? "Hyderabad"} → ${search.to ?? "Vijayawada"}`;
+
+  const modeLabel =
+    search.mode === "rider"
+      ? "I know my Rider"
+      : search.mode === "rideId"
+        ? "I have a Ride ID"
+        : "Easy Mode";
 
   return (
     <>
       <Breadcrumbs items={[{ label: "Find a Ride", to: "/find-a-ride" }, { label: "Available Rides" }]} />
       <Section labelledBy="page-title" image={heroImage}>
-        <h1 id="page-title" className="text-3xl font-extrabold md:text-4xl">
-          {search.from ?? "Hyderabad"} → {search.to ?? "Vijayawada"}
+        <span className="text-sm font-semibold text-guest-foreground">Searched via {modeLabel}</span>
+        <h1 id="page-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
+          {heading}
         </h1>
         <p className="mt-2 text-muted-foreground">
           {search.date ? `Date: ${search.date} · ` : ""}
           {search.seats ? `${search.seats} seat(s) requested · ` : ""}
           {rides.length} ride{rides.length === 1 ? "" : "s"} match your filters
         </p>
+
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
           <aside aria-label="Filters" className="rounded-xl border border-border bg-card p-5 shadow-card">

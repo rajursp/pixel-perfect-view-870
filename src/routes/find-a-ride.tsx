@@ -9,7 +9,7 @@ import {
   SectionHeading,
 } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
-import { RideSearchForm } from "@/components/site/RideSearchForm";
+import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { Button } from "@/components/ui/button";
 import { popularRoutes } from "@/lib/duri-data";
@@ -60,11 +60,12 @@ function FindARide() {
           <div>
             <span className="text-sm font-semibold text-guest-foreground">Guest flow</span>
             <h1 id="page-title" className="mt-2 max-w-3xl text-4xl font-extrabold md:text-5xl">
-              Find a ride on the route you already travel
+              Four ways to search. One results page.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Tell us where you're going and when. Duri shows shared seats in private cars from Hosts
-              making the same journey.
+              Start the way you prefer — Easy Mode, AI Mode in the app, a Host's phone number or a
+              Ride ID. Every route leads to the same shared-seat results, then two simple steps to
+              confirm.
             </p>
           </div>
           <img
@@ -75,8 +76,9 @@ function FindARide() {
             className="w-full opacity-80 mix-blend-multiply dark:opacity-60"
           />
         </div>
+
         <div className="mt-8">
-          <RideSearchForm />
+          <RideSearchModes id="search" />
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -106,18 +108,16 @@ function FindARide() {
         </div>
       </Section>
 
-      <AppWalkthrough />
-
       <Section tone="surface" labelledBy="other-ways">
         <SectionHeading
           id="other-ways"
           eyebrow="Ways to search"
-          title="Four ways to search. One perfect match."
+          title="Pick the way that fits your moment."
           flow="guest"
         />
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Start however you like — Duri matches you on companion and ride preferences, then shows
-          exact matches, suggested rides and en-route options.
+          All four entry points submit to the same results page, where Duri ranks rides on your
+          companion and ride preferences.
         </p>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -126,21 +126,25 @@ function FindARide() {
               n: "01",
               t: "Easy Mode",
               d: "Set pickup, drop, travel date and seats. The classic search, built for speed.",
+              tag: "Web & app",
             },
             {
               n: "02",
               t: "AI Mode",
               d: "Describe your trip in plain language and Duri AI builds the search around you.",
+              tag: "Mobile app only",
             },
             {
               n: "03",
               t: "I know my Rider",
               d: "Enter a Host's phone number to see the upcoming rides they have published.",
+              tag: "Web & app",
             },
             {
               n: "04",
               t: "I have a Ride ID",
               d: "Got a ride ID from a Host or a confirmation? Open that exact ride instantly.",
+              tag: "Web & app",
             },
           ].map((c, i) => (
             <Reveal key={c.t} delay={i * 90}>
@@ -150,10 +154,23 @@ function FindARide() {
                 </span>
                 <h3 className="mt-3 text-xl font-extrabold tracking-tight">{c.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{c.d}</p>
+                <span className="mt-4 inline-block rounded-full border border-guest-border bg-guest-soft px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-guest-foreground">
+                  {c.tag}
+                </span>
               </article>
             </Reveal>
           ))}
         </div>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button asChild variant="guest" size="lg">
+            <a href="#search">Start searching</a>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link to="/download-app">Get the app for AI Mode</Link>
+          </Button>
+        </div>
+
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
@@ -210,6 +227,10 @@ function FindARide() {
           represent real rides, Hosts or bookings.
         </Disclaimer>
       </Section>
+
+      <AppWalkthrough />
+
+
 
 
       <Section labelledBy="routes-title">
