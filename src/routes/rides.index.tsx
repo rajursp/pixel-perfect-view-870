@@ -52,33 +52,54 @@ export const Route = createFileRoute("/rides/")({
   component: AvailableRides,
 });
 
+const digits = (v: string) => v.replace(/\D/g, "");
+
 function AvailableRides() {
   const search = Route.useSearch();
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [instantOnly, setInstantOnly] = useState(false);
   const [maxFare, setMaxFare] = useState(900);
-  const [rideId, setRideId] = useState("");
+  const [rideId, setRideId] = useState(search.rideId ?? "");
+
+  const phoneQuery = search.mode === "rider" ? digits(search.phone ?? "") : "";
 
   const rides = mockRides.filter(
     (r) =>
       (!verifiedOnly || r.host.verified) &&
       (!instantOnly || r.acceptance === "Instant book") &&
       r.farePerSeat <= maxFare &&
-      (rideId.trim() === "" || r.id.toLowerCase().includes(rideId.trim().toLowerCase())),
+      (rideId.trim() === "" || r.id.toLowerCase().includes(rideId.trim().toLowerCase())) &&
+      (phoneQuery === "" || digits(r.host.phone).endsWith(phoneQuery.slice(-10))),
   );
+
+  const heading =
+    search.mode === "rider"
+      ? `Rides published by ${search.phone ?? "this Host"}`
+      : search.mode === "rideId"
+        ? `Ride ID ${search.rideId ?? ""}`
+        : `${search.from ?? "Hyderabad"} → ${search.to ?? "Vijayawada"}`;
+
+  const modeLabel =
+    search.mode === "rider"
+      ? "I know my Rider"
+      : search.mode === "rideId"
+        ? "I have a Ride ID"
+        : "Easy Mode";
 
   return (
     <>
       <Breadcrumbs items={[{ label: "Find a Ride", to: "/find-a-ride" }, { label: "Available Rides" }]} />
       <Section labelledBy="page-title" image={heroImage}>
-        <h1 id="page-title" className="text-3xl font-extrabold md:text-4xl">
-          {search.from ?? "Hyderabad"} → {search.to ?? "Vijayawada"}
+        <span className="text-sm font-semibold text-guest-foreground">Searched via {modeLabel}</span>
+        <h1 id="page-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
+          {heading}
         </h1>
         <p className="mt-2 text-muted-foreground">
           {search.date ? `Date: ${search.date} · ` : ""}
           {search.seats ? `${search.seats} seat(s) requested · ` : ""}
           {rides.length} ride{rides.length === 1 ? "" : "s"} match your filters
         </p>
+
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
           <aside aria-label="Filters" className="rounded-xl border border-border bg-card p-5 shadow-card">
