@@ -12,11 +12,21 @@ import { Reveal } from "@/components/site/Reveal";
 import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { Button } from "@/components/ui/button";
-import { popularRoutes } from "@/lib/duri-data";
+import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
 import sketch from "@/assets/sketch-journey.webp.asset.json";
 
 
+type FindSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
+
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : undefined);
+
 export const Route = createFileRoute("/find-a-ride")({
+  validateSearch: (search: Record<string, unknown>): FindSearch => ({
+    from: str(search["from"], 60),
+    to: str(search["to"], 60),
+    date: str(search["date"], 20),
+    seats: str(search["seats"], 2),
+  }),
   head: () => ({
     meta: [
       { title: "Find a Ride — Intercity Carpool & Shared Rides | Duri" },
@@ -52,6 +62,7 @@ const faqs = [
 ];
 
 function FindARide() {
+  const search = Route.useSearch();
   return (
     <>
       <Breadcrumbs items={[{ label: "Find a Ride" }]} />
@@ -78,7 +89,13 @@ function FindARide() {
         </div>
 
         <div className="mt-8">
-          <RideSearchModes id="search" />
+          <RideSearchModes
+            id="search"
+            {...(search.from ? { defaultPickup: search.from } : {})}
+            {...(search.to ? { defaultDrop: search.to } : {})}
+            {...(search.date ? { defaultDate: search.date } : {})}
+            {...(search.seats ? { defaultSeats: search.seats } : {})}
+          />
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -268,7 +285,7 @@ function FindARide() {
               <Link
                 to="/rideshare/$route"
                 params={{ route: r.slug }}
-                className="block rounded-xl border border-commute-border bg-card px-5 py-4 text-sm font-medium shadow-card transition-all duration-500 hover:-translate-y-0.5 hover:bg-accent"
+                className="block rounded-xl border border-border bg-card px-5 py-4 text-sm font-medium shadow-card transition-all duration-500 hover:-translate-y-0.5 hover:bg-accent"
               >
                 {r.from} → {r.to} commute
               </Link>

@@ -19,14 +19,26 @@ const fieldClass =
   "mt-2 h-12 rounded-xl border-border bg-surface text-base transition-all duration-300 focus-visible:bg-card focus-visible:ring-4 focus-visible:ring-host/15";
 const labelClass = "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
 
-export function RideSearchModes({ id = "search" }: { id?: string }) {
+export function RideSearchModes({
+  id = "search",
+  defaultPickup = "Hyderabad",
+  defaultDrop = "Vijayawada",
+  defaultDate = "",
+  defaultSeats = "1",
+}: {
+  id?: string;
+  defaultPickup?: string;
+  defaultDrop?: string;
+  defaultDate?: string;
+  defaultSeats?: string;
+}) {
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>("easy");
 
-  const [pickup, setPickup] = useState("Hyderabad");
-  const [drop, setDrop] = useState("Vijayawada");
-  const [date, setDate] = useState("");
-  const [seats, setSeats] = useState("1");
+  const [pickup, setPickup] = useState(defaultPickup);
+  const [drop, setDrop] = useState(defaultDrop);
+  const [date, setDate] = useState(defaultDate);
+  const [seats, setSeats] = useState(defaultSeats);
   const [phone, setPhone] = useState("");
   const [rideId, setRideId] = useState("");
 
