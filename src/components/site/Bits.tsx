@@ -75,11 +75,11 @@ export function Section({
             alt={imageAlt}
             aria-hidden={imageAlt ? undefined : true}
             loading="lazy"
-            className="absolute inset-0 -z-10 size-full object-cover opacity-25 slow-zoom"
+            className="absolute inset-0 -z-10 size-full object-cover opacity-60 slow-zoom"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/90 to-background/55"
+            className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-background/20"
           />
         </>
       ) : null}
