@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- TODO: prefix each <loc> with the production origin once a project name or custom domain is set. -->
-<urlset xmlns="http://www.sitemap s.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>/find-a-ride</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>/rides</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>/host</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>/daily-commute</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>/how-duri-works</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/commute-calculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>/safety</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/corporate-carpool</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>/my-rides</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>/help</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>/download-app</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>/legal</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>/legal/terms</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>/legal/privacy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>/legal/cancellation</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>
