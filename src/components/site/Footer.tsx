@@ -40,7 +40,7 @@ export function Footer() {
     <footer className="bg-footer text-footer-foreground">
       <div className="container-duri grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <img src={logoDark.url} alt="Duri Ridesharing App" className="h-12 w-auto" />
+          <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
           <p className="mt-4 max-w-sm text-sm text-footer-muted">
             Duri is a green mobility platform for intercity ridesharing and daily commute carpooling.
             Hosts share empty seats; Guests join rides as co-travellers and contribute to travel costs.
@@ -171,30 +171,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-footer-border">
-        <div className="container-duri flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-footer-muted">Follow us on</p>
-          <ul className="flex flex-wrap items-center gap-3">
-            {socials.map((s) => (
-              <li key={s.name}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.name}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-footer-border text-footer-muted transition-colors hover:bg-footer-border hover:text-footer-foreground"
-                >
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-                    <path d={s.path} />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-footer-border">
-        <div className="container-duri flex flex-col gap-2 py-6 text-xs text-footer-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-duri flex flex-col gap-6 py-6 text-xs text-footer-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             ©&nbsp;2026{" "}
             <a
@@ -205,9 +182,28 @@ export function Footer() {
             >
               HansAI Techno Soft Private Limited
             </a>
-            . All rights reserved.
+            . All rights reserved. · Governed by the laws of India · Jurisdiction: Telangana
           </p>
-          <p>Governed by the laws of India · Jurisdiction: Telangana</p>
+          <div className="flex items-center gap-3">
+            <span>Follow us on</span>
+            <ul className="flex flex-wrap items-center gap-3">
+              {socials.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-footer-border text-footer-muted transition-colors hover:bg-footer-border hover:text-footer-foreground"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                      <path d={s.path} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </footer>
