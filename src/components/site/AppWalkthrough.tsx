@@ -166,29 +166,29 @@ export function AppWalkthrough({
   const phases: Phase[] = ["modes", "confirm", "notify"];
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="overflow-hidden bg-surface py-20 md:py-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="overflow-hidden bg-surface py-10 md:py-16">
       <div className="container-duri">
-        <Reveal>
-          <div className="max-w-2xl">
-            <FlowChip flow="guest">Experience the flow</FlowChip>
-            <h2 id={`${id}-title`} className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
-              Experience Find a Ride
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-              Four ways to start. All four lead to the same two simple steps to confirm your seat —
-              then your confirmation arrives on WhatsApp and SMS, ready to share.
-            </p>
-          </div>
-        </Reveal>
-
         <div
-          className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_320px] lg:gap-20"
+          className="grid items-start gap-8 lg:grid-cols-[1fr_320px] lg:gap-16"
           onMouseEnter={() => (hovering.current = true)}
           onMouseLeave={() => (hovering.current = false)}
         >
-          {/* Left: narration */}
+          {/* Left: title + narration */}
           <div className="order-2 lg:order-1">
-            <div className="flex flex-wrap gap-2">
+            <Reveal>
+              <div className="max-w-2xl">
+                <FlowChip flow="guest">Experience the flow</FlowChip>
+                <h2 id={`${id}-title`} className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
+                  Experience Find a Ride
+                </h2>
+                <p className="mt-3 text-lg text-muted-foreground md:text-xl">
+                  Four ways to start. All four lead to the same two simple steps to confirm your seat —
+                  then your confirmation arrives on WhatsApp and SMS, ready to share.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-8 flex flex-wrap gap-2">
               {phases.map((p) => {
                 const first = steps.findIndex((s) => s.phase === p);
                 const on = active.phase === p;
@@ -211,7 +211,7 @@ export function AppWalkthrough({
               })}
             </div>
 
-            <div className="relative mt-8 min-h-[15rem]">
+            <div className="relative mt-6 min-h-[14rem]">
               {steps.map((s, i) => (
                 <div
                   key={s.step}
@@ -235,7 +235,7 @@ export function AppWalkthrough({
               ))}
             </div>
 
-            <div className="mt-9 flex items-center gap-4">
+            <div className="mt-8 flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => go(index - 1)}
@@ -284,7 +284,7 @@ export function AppWalkthrough({
           </div>
 
           {/* Right: one phone, screens crossfading inside it */}
-          <div className="order-1 w-full lg:order-2 [perspective:1600px]">
+          <div className="order-1 w-full pt-1 lg:order-2 lg:pt-16 [perspective:1600px]">
             <div className="mx-auto w-[min(300px,100%)] transition-transform duration-700 ease-out [transform:rotateY(-9deg)_rotateX(3deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)]">
               <div className="relative rounded-[3rem] border border-foreground/15 bg-gradient-to-b from-foreground/95 to-foreground/80 p-3 shadow-raised">
                 <div className="pointer-events-none absolute inset-0 rounded-[3rem] bg-gradient-to-tr from-background/0 via-background/20 to-background/0 opacity-40" />
