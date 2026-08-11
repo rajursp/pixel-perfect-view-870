@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { FlowChip } from "@/components/site/Bits";
 import { cn } from "@/lib/utils";
@@ -15,12 +14,21 @@ import s7 from "@/assets/7-Find-a-ride-Review.webp.asset.json";
 import s8 from "@/assets/8-Find-a-ride-Confirm.webp.asset.json";
 import s9 from "@/assets/9-Find-a-ride-Message.webp.asset.json";
 
+type Phase = "modes" | "confirm" | "notify";
+
 type Step = {
   step: string;
   title: string;
   body: string;
   nav: string;
   src: string;
+  phase: Phase;
+};
+
+const phaseLabel: Record<Phase, string> = {
+  modes: "Choose any of 4 modes",
+  confirm: "2 steps to confirm",
+  notify: "Notified & shareable",
 };
 
 export const findRideSteps: Step[] = [
@@ -30,6 +38,7 @@ export const findRideSteps: Step[] = [
     body: "Pick Daily Commute or Inter City, set pickup and drop, choose the travel date and the number of seats you need.",
     nav: "Book a Ride → Easy Mode → View Rides & Book",
     src: s1.url,
+    phase: "modes",
   },
   {
     step: "02",
@@ -37,6 +46,7 @@ export const findRideSteps: Step[] = [
     body: "Prefer to just talk? Duri AI confirms your location, understands your route in plain language and builds the search for you.",
     nav: "Book a Ride → AI",
     src: s2.url,
+    phase: "modes",
   },
   {
     step: "03",
@@ -44,6 +54,7 @@ export const findRideSteps: Step[] = [
     body: "Travelling with someone you have ridden with before? Enter their phone number to see their upcoming rides.",
     nav: "Book a Ride → I know my Rider",
     src: s3.url,
+    phase: "modes",
   },
   {
     step: "04",
@@ -51,44 +62,43 @@ export const findRideSteps: Step[] = [
     body: "Got a ride ID shared by a Host? Enter it to open that exact ride and book a seat straight away.",
     nav: "Book a Ride → I have Ride ID",
     src: s4.url,
+    phase: "modes",
   },
   {
     step: "05",
-    title: "Your ride options",
-    body: "Compare matching rides with timing, distance, vehicle, seats left and the per-seat cost contribution.",
-    nav: "Your Ride Options → select a ride",
+    title: "Pick your ride",
+    body: "Every mode lands here: compare matching rides with timing, distance, vehicle, seats left and per-seat cost contribution. Smart Selection pre-fills seats and stops for you.",
+    nav: "Your Ride Options → Smart Selection → Continue",
     src: s5.url,
+    phase: "confirm",
   },
   {
     step: "06",
-    title: "Smart Selection",
-    body: "Duri pre-fills your seats and pick-up/drop-off points. Continue in one tap or open details to adjust them.",
-    nav: "Smart Selection → Continue",
-    src: s6.url,
+    title: "Review & Pay",
+    body: "Check the Host, vehicle, stops, seats and preferences, confirm the payment method and total contribution. That is it — two steps and you are booked.",
+    nav: "Review & Pay → Confirm booking",
+    src: s7.url,
+    phase: "confirm",
   },
   {
     step: "07",
-    title: "Review & Pay",
-    body: "Check the Host, vehicle, stops, seats and preferences, then confirm the payment method and total contribution.",
-    nav: "Review & Pay → Confirm booking",
-    src: s7.url,
-  },
-  {
-    step: "08",
     title: "Booking confirmed",
     body: "You are set. Track the trip from My Rides, pay the Host after arrival, and share the ride with family.",
     nav: "Booking Confirmed → My Rides",
     src: s8.url,
+    phase: "notify",
   },
   {
-    step: "09",
-    title: "WhatsApp confirmation",
-    body: "A confirmation with pickup location, date and time lands on WhatsApp, so your plan is always at hand.",
+    step: "08",
+    title: "WhatsApp & SMS confirmation",
+    body: "A confirmation with pickup location, date and time lands on WhatsApp and SMS — forward it to family in one tap.",
     nav: "WhatsApp → Duri Contact Us",
     src: s9.url,
+    phase: "notify",
   },
 ];
 
+/** Legacy still-frame used elsewhere on the site. */
 export function PhoneScreen({
   src,
   alt,
@@ -120,6 +130,8 @@ export function PhoneScreen({
   );
 }
 
+const AUTOPLAY_MS = 4200;
+
 export function AppWalkthrough({
   steps = findRideSteps,
   id = "app-walkthrough",
@@ -127,143 +139,185 @@ export function AppWalkthrough({
   steps?: Step[];
   id?: string;
 }) {
-  const [emblaRef, embla] = useEmblaCarousel({
-    align: "center",
-    loop: false,
-    skipSnaps: false,
-  });
-  const [selected, setSelected] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [dir, setDir] = useState(1);
+  const total = steps.length;
+  const active = steps[index] ?? steps[0]!;
+
+  const go = useCallback(
+    (next: number) => {
+      setDir(next > index || (index === total - 1 && next === 0) ? 1 : -1);
+      setIndex(((next % total) + total) % total);
+    },
+    [index, total],
+  );
+
+  const hovering = useRef(false);
 
   useEffect(() => {
-    if (!embla) return;
-    const onSelect = () => {
-      setSelected(embla.selectedScrollSnap());
-      setCanPrev(embla.canScrollPrev());
-      setCanNext(embla.canScrollNext());
-    };
-    onSelect();
-    embla.on("select", onSelect);
-    embla.on("reInit", onSelect);
-    return () => {
-      embla.off("select", onSelect);
-      embla.off("reInit", onSelect);
-    };
-  }, [embla]);
+    if (!playing) return;
+    const t = window.setTimeout(() => {
+      if (!hovering.current) go(index + 1);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(t);
+  }, [playing, index, go]);
 
-  const active = steps[selected] ?? steps[0]!;
+  const phases: Phase[] = ["modes", "confirm", "notify"];
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="overflow-hidden bg-surface py-20 md:py-28">
       <div className="container-duri">
         <Reveal>
           <div className="max-w-2xl">
-            <FlowChip flow="guest">App walkthrough</FlowChip>
+            <FlowChip flow="guest">Experience the flow</FlowChip>
             <h2 id={`${id}-title`} className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
-              Booking a ride, screen by screen
+              Experience Find a Ride
             </h2>
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-              Swipe through real screens from the Duri app, in the order you will see them — from
-              search to a confirmed seat.
+              Four ways to start. All four lead to the same two simple steps to confirm your seat —
+              then your confirmation arrives on WhatsApp and SMS, ready to share.
             </p>
           </div>
         </Reveal>
-      </div>
 
-      <div className="mt-14">
-        <div ref={emblaRef} className="overflow-hidden">
-          <div className="flex touch-pan-y items-center gap-6 px-[calc(50vw-130px)] md:gap-10 md:px-[calc(50vw-150px)]">
-            {steps.map((s, i) => {
-              const isActive = i === selected;
-              return (
-                <div key={s.step} className="min-w-0 shrink-0 basis-[260px] md:basis-[300px]">
+        <div
+          className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20"
+          onMouseEnter={() => (hovering.current = true)}
+          onMouseLeave={() => (hovering.current = false)}
+        >
+          {/* Left: narration */}
+          <div className="order-2 lg:order-1">
+            <div className="flex flex-wrap gap-2">
+              {phases.map((p) => {
+                const first = steps.findIndex((s) => s.phase === p);
+                const on = active.phase === p;
+                return (
                   <button
+                    key={p}
                     type="button"
-                    onClick={() => embla?.scrollTo(i)}
-                    aria-label={`Show step ${s.step}: ${s.title}`}
-                    aria-current={isActive}
+                    onClick={() => go(first)}
+                    aria-current={on}
                     className={cn(
-                      "block w-full cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                      isActive
-                        ? "scale-100 opacity-100 blur-0"
-                        : "scale-[0.88] opacity-40 blur-[1px] hover:opacity-70",
+                      "rounded-full border px-4 py-1.5 text-xs font-semibold transition-all duration-500",
+                      on
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-border bg-card text-muted-foreground hover:bg-accent",
                     )}
                   >
-                    <PhoneScreen src={s.src} alt={`Duri app — ${s.title}`} className="max-w-full" />
+                    {phaseLabel[p]}
                   </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                );
+              })}
+            </div>
 
-        <div className="container-duri">
-          <div className="relative mx-auto mt-10 min-h-[13rem] max-w-2xl text-center">
-            {steps.map((s, i) => (
-              <div
-                key={s.step}
-                aria-hidden={i !== selected}
-                className={cn(
-                  "transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                  i === selected
-                    ? "relative opacity-100 translate-y-0"
-                    : "pointer-events-none absolute inset-x-0 top-0 translate-y-2 opacity-0",
-                )}
-              >
-                <span className="font-display text-xs font-bold tracking-[0.24em] text-muted-foreground">
-                  STEP {s.step}
-                </span>
-                <h3 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{s.title}</h3>
-                <p className="mt-4 text-lg text-muted-foreground">{s.body}</p>
-                <p className="mt-5 inline-flex rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
-                  {s.nav}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex items-center justify-center gap-6">
-            <button
-              type="button"
-              onClick={() => embla?.scrollPrev()}
-              disabled={!canPrev}
-              aria-label="Previous screen"
-              className="grid size-11 place-items-center rounded-full border border-border bg-card shadow-card transition hover:bg-accent disabled:opacity-35"
-            >
-              <ChevronLeft aria-hidden="true" className="size-5" />
-            </button>
-
-            <div className="flex items-center gap-2">
+            <div className="relative mt-8 min-h-[15rem]">
               {steps.map((s, i) => (
-                <button
+                <div
                   key={s.step}
-                  type="button"
-                  onClick={() => embla?.scrollTo(i)}
-                  aria-label={`Go to step ${s.step}`}
-                  aria-current={i === selected}
+                  aria-hidden={i !== index}
                   className={cn(
-                    "h-2 rounded-full transition-all duration-500",
-                    i === selected ? "w-7 bg-foreground" : "w-2 bg-foreground/25 hover:bg-foreground/50",
+                    "transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    i === index
+                      ? "relative translate-y-0 opacity-100 blur-0"
+                      : "pointer-events-none absolute inset-x-0 top-0 translate-y-3 opacity-0 blur-[2px]",
                   )}
-                />
+                >
+                  <span className="font-display text-xs font-bold tracking-[0.24em] text-muted-foreground">
+                    STEP {s.step} / {String(total).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{s.title}</h3>
+                  <p className="mt-4 max-w-xl text-lg text-muted-foreground">{s.body}</p>
+                  <p className="mt-5 inline-flex rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
+                    {s.nav}
+                  </p>
+                </div>
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => embla?.scrollNext()}
-              disabled={!canNext}
-              aria-label="Next screen"
-              className="grid size-11 place-items-center rounded-full border border-border bg-card shadow-card transition hover:bg-accent disabled:opacity-35"
-            >
-              <ChevronRight aria-hidden="true" className="size-5" />
-            </button>
+            <div className="mt-9 flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => go(index - 1)}
+                aria-label="Previous screen"
+                className="grid size-11 place-items-center rounded-full border border-border bg-card shadow-card transition hover:bg-accent"
+              >
+                <ChevronLeft aria-hidden="true" className="size-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(index + 1)}
+                aria-label="Next screen"
+                className="grid size-11 place-items-center rounded-full border border-border bg-card shadow-card transition hover:bg-accent"
+              >
+                <ChevronRight aria-hidden="true" className="size-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setPlaying((v) => !v)}
+                aria-label={playing ? "Pause walkthrough" : "Play walkthrough"}
+                className="grid size-11 place-items-center rounded-full border border-border bg-card shadow-card transition hover:bg-accent"
+              >
+                {playing ? (
+                  <Pause aria-hidden="true" className="size-4" />
+                ) : (
+                  <Play aria-hidden="true" className="size-4" />
+                )}
+              </button>
+
+              <div className="ml-2 flex items-center gap-2">
+                {steps.map((s, i) => (
+                  <button
+                    key={s.step}
+                    type="button"
+                    onClick={() => go(i)}
+                    aria-label={`Go to step ${s.step}`}
+                    aria-current={i === index}
+                    className={cn(
+                      "h-2 rounded-full transition-all duration-500",
+                      i === index ? "w-8 bg-foreground" : "w-2 bg-foreground/25 hover:bg-foreground/50",
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
 
-          <p className="mt-5 text-center text-sm text-muted-foreground">
-            {selected + 1} / {steps.length} — swipe or use the arrows
-          </p>
+          {/* Right: one phone, screens crossfading inside it */}
+          <div className="order-1 lg:order-2 [perspective:1600px]">
+            <div className="mx-auto w-full max-w-[300px] transition-transform duration-700 ease-out [transform:rotateY(-9deg)_rotateX(3deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)]">
+              <div className="relative rounded-[3rem] border border-foreground/15 bg-gradient-to-b from-foreground/95 to-foreground/80 p-3 shadow-raised">
+                <div className="pointer-events-none absolute inset-0 rounded-[3rem] bg-gradient-to-tr from-background/0 via-background/20 to-background/0 opacity-40" />
+                <div className="relative overflow-hidden rounded-[2.4rem] bg-background">
+                  <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-foreground/90" />
+                  <div className="relative aspect-[620/1343] w-full">
+                    {steps.map((s, i) => (
+                      <img
+                        key={s.step}
+                        src={s.src}
+                        alt={`Duri app — ${s.title}`}
+                        loading={i === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                        width={620}
+                        height={1343}
+                        aria-hidden={i !== index}
+                        className={cn(
+                          "absolute inset-0 h-full w-full object-cover transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                          i === index
+                            ? "translate-x-0 scale-100 opacity-100 blur-0"
+                            : cn(
+                                "scale-[1.03] opacity-0 blur-[3px]",
+                                dir === 1 ? "translate-x-4" : "-translate-x-4",
+                              ),
+                        )}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="mx-auto mt-6 h-6 w-3/4 rounded-[50%] bg-foreground/15 blur-xl" />
+            </div>
+          </div>
         </div>
       </div>
     </section>
