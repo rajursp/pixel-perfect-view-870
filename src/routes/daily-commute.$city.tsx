@@ -77,7 +77,7 @@ function CityCommute() {
           <article className="rounded-xl border border-border bg-card p-6 shadow-card">
             <h2 className="font-semibold">Corridors with commuter demand</h2>
             <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-              {city.corridors.map((c) => (
+              {city.corridors.map((c: string) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
