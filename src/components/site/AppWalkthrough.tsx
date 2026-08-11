@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { FlowChip } from "@/components/site/Bits";
 import { cn } from "@/lib/utils";
@@ -124,8 +127,35 @@ export function AppWalkthrough({
   steps?: Step[];
   id?: string;
 }) {
+  const [emblaRef, embla] = useEmblaCarousel({
+    align: "center",
+    loop: false,
+    skipSnaps: false,
+  });
+  const [selected, setSelected] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  useEffect(() => {
+    if (!embla) return;
+    const onSelect = () => {
+      setSelected(embla.selectedScrollSnap());
+      setCanPrev(embla.canScrollPrev());
+      setCanNext(embla.canScrollNext());
+    };
+    onSelect();
+    embla.on("select", onSelect);
+    embla.on("reInit", onSelect);
+    return () => {
+      embla.off("select", onSelect);
+      embla.off("reInit", onSelect);
+    };
+  }, [embla]);
+
+  const active = steps[selected] ?? steps[0]!;
+
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="bg-surface py-20 md:py-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="overflow-hidden bg-surface py-20 md:py-28">
       <div className="container-duri">
         <Reveal>
           <div className="max-w-2xl">
@@ -134,40 +164,107 @@ export function AppWalkthrough({
               Booking a ride, screen by screen
             </h2>
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-              Real screens from the Duri app, in the order you will see them — from search to a
-              confirmed seat.
+              Swipe through real screens from the Duri app, in the order you will see them — from
+              search to a confirmed seat.
             </p>
           </div>
         </Reveal>
+      </div>
 
-        <ol className="mt-16 space-y-20 md:space-y-28">
-          {steps.map((s, i) => (
-            <li key={s.step}>
-              <Reveal>
-                <div
-                  className={cn(
-                    "grid items-center gap-10 md:grid-cols-2 md:gap-16",
-                    i % 2 === 1 && "md:[&>*:first-child]:order-2",
-                  )}
-                >
-                  <PhoneScreen src={s.src} alt={`Duri app — ${s.title}`} />
-                  <div>
-                    <span className="font-display text-sm font-bold tracking-[0.2em] text-muted-foreground">
-                      STEP {s.step}
-                    </span>
-                    <h3 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-                      {s.title}
-                    </h3>
-                    <p className="mt-4 text-lg text-muted-foreground">{s.body}</p>
-                    <p className="mt-5 inline-flex rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
-                      {s.nav}
-                    </p>
-                  </div>
+      <div className="mt-14">
+        <div ref={emblaRef} className="overflow-hidden">
+          <div className="flex touch-pan-y items-center gap-6 px-[calc(50vw-130px)] md:gap-10 md:px-[calc(50vw-150px)]">
+            {steps.map((s, i) => {
+              const isActive = i === selected;
+              return (
+                <div key={s.step} className="min-w-0 shrink-0 basis-[260px] md:basis-[300px]">
+                  <button
+                    type="button"
+                    onClick={() => embla?.scrollTo(i)}
+                    aria-label={`Show step ${s.step}: ${s.title}`}
+                    aria-current={isActive}
+                    className={cn(
+                      "block w-full cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      isActive
+                        ? "scale-100 opacity-100 blur-0"
+                        : "scale-[0.88] opacity-40 blur-[1px] hover:opacity-70",
+                    )}
+                  >
+                    <PhoneScreen src={s.src} alt={`Duri app — ${s.title}`} className="max-w-full" />
+                  </button>
                 </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="container-duri">
+          <div className="relative mx-auto mt-10 min-h-[13rem] max-w-2xl text-center">
+            {steps.map((s, i) => (
+              <div
+                key={s.step}
+                aria-hidden={i !== selected}
+                className={cn(
+                  "transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  i === selected
+                    ? "relative opacity-100 translate-y-0"
+                    : "pointer-events-none absolute inset-x-0 top-0 translate-y-2 opacity-0",
+                )}
+              >
+                <span className="font-display text-xs font-bold tracking-[0.24em] text-muted-foreground">
+                  STEP {s.step}
+                </span>
+                <h3 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{s.title}</h3>
+                <p className="mt-4 text-lg text-muted-foreground">{s.body}</p>
+                <p className="mt-5 inline-flex rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
+                  {s.nav}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex items-center justify-center gap-6">
+            <button
+              type="button"
+              onClick={() => embla?.scrollPrev()}
+              disabled={!canPrev}
+              aria-label="Previous screen"
+              className="grid size-11 place-items-center rounded-full border border-border bg-card shadow-card transition hover:bg-accent disabled:opacity-35"
+            >
+              <ChevronLeft aria-hidden="true" className="size-5" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {steps.map((s, i) => (
+                <button
+                  key={s.step}
+                  type="button"
+                  onClick={() => embla?.scrollTo(i)}
+                  aria-label={`Go to step ${s.step}`}
+                  aria-current={i === selected}
+                  className={cn(
+                    "h-2 rounded-full transition-all duration-500",
+                    i === selected ? "w-7 bg-foreground" : "w-2 bg-foreground/25 hover:bg-foreground/50",
+                  )}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => embla?.scrollNext()}
+              disabled={!canNext}
+              aria-label="Next screen"
+              className="grid size-11 place-items-center rounded-full border border-border bg-card shadow-card transition hover:bg-accent disabled:opacity-35"
+            >
+              <ChevronRight aria-hidden="true" className="size-5" />
+            </button>
+          </div>
+
+          <p className="mt-5 text-center text-sm text-muted-foreground">
+            {selected + 1} / {steps.length} — swipe or use the arrows
+          </p>
+        </div>
       </div>
     </section>
   );
