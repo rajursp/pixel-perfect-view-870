@@ -113,10 +113,20 @@ export function RideSearchModes({
   };
 
   const useCurrentLocation = async () => {
-    setPickup("Current location");
+    setLocating(true);
+    setPickup("Locating…");
     const geo = await fetchCurrentLocationGeography();
+    setLocating(false);
+    if (!geo) {
+      setPickup("");
+      setLocationError("We couldn't get your location. Allow location access or type your city.");
+      return;
+    }
+    setLocationError(null);
+    setPickup(geo.formattedAddress ?? geo.label);
     setLocationGeography("pickup", geo);
   };
+
 
   const submitEasy = (e: React.FormEvent) => {
     e.preventDefault();
