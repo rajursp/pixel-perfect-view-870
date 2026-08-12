@@ -218,3 +218,67 @@ async function gatewayDetails(placeId: string): Promise<NormalizedPlaceDetails> 
     postalCode: pick(comps, "postal_code"),
   };
 }
+
+/* ---------- Reverse geocoding (lat/lng -> address) ---------- */
+
+const normalizeGeocodeResult = (
+  r: NonNullable<LegacyDetails["result"]> & { place_id?: string },
+  lat: number,
+  lng: number,
+): NormalizedPlaceDetails => {
+  const comps = r.address_components ?? [];
+  const area = pick(comps, "sublocality_level_1", "sublocality", "neighborhood");
+  const city = pick(comps, "locality", "administrative_area_level_2");
+  return {
+    placeId: r.place_id ?? null,
+    name: area ?? city ?? r.formatted_address ?? "Current location",
+    formattedAddress: r.formatted_address ?? null,
+    lat: r.geometry?.location?.lat ?? lat,
+    lng: r.geometry?.location?.lng ?? lng,
+    area,
+    city,
+    state: pick(comps, "administrative_area_level_1"),
+    country: pick(comps, "country"),
+    postalCode: pick(comps, "postal_code"),
+  };
+};
+
+export async function reverseGeocode(lat: number, lng: number): Promise<NormalizedPlaceDetails> {
+  const key = serverKey();
+  const latlng = `${lat},${lng}`;
+
+  if (key) {
+    const url = new URL(CFG.google.geocode);
+    url.searchParams.set("latlng", latlng);
+    url.searchParams.set("key", key);
+    url.searchParams.set("language", CFG.params.language);
+    const res = await fetch(url, { headers: { accept: "*/*" } });
+    if (res.ok) {
+      const data = (await res.json()) as LegacyDetails & {
+        results?: NonNullable<LegacyDetails["result"]>[];
+      };
+      const first = data.results?.[0];
+      if (data.status === "OK" && first) return normalizeGeocodeResult(first, lat, lng);
+      console.error(`Reverse geocode status ${data.status}: ${data.error_message ?? ""}`);
+    } else {
+      console.error(`Reverse geocode failed [${res.status}]: ${await res.text()}`);
+    }
+  }
+
+  const res = await fetch(
+    `${CFG.gateway.base}${CFG.gateway.geocode}?latlng=${encodeURIComponent(latlng)}&language=${CFG.params.language}`,
+    { headers: gatewayHeaders() },
+  );
+  if (!res.ok) {
+    const body = await res.text();
+    console.error(`Gateway reverse geocode failed [${res.status}]: ${body}`);
+    throw new Error(`Reverse geocode failed [${res.status}]`);
+  }
+  const data = (await res.json()) as {
+    status?: string;
+    results?: NonNullable<LegacyDetails["result"]>[];
+  };
+  const first = data.results?.[0];
+  if (!first) throw new Error("Reverse geocode returned no results");
+  return normalizeGeocodeResult(first, lat, lng);
+}

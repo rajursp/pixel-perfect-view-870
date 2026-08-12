@@ -93,6 +93,8 @@ export function RideSearchModes({
   const [seats, setSeats] = useState(Math.max(1, Number(defaultSeats) || 1));
   const [phone, setPhone] = useState("");
   const [rideId, setRideId] = useState("");
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
 
   const selectLocal = (field: "pickup" | "drop", label: string) => {
     if (field === "pickup") setPickup(label);
@@ -113,10 +115,20 @@ export function RideSearchModes({
   };
 
   const useCurrentLocation = async () => {
-    setPickup("Current location");
+    setLocating(true);
+    setPickup("Locating…");
     const geo = await fetchCurrentLocationGeography();
+    setLocating(false);
+    if (!geo) {
+      setPickup("");
+      setLocationError("We couldn't get your location. Allow location access or type your city.");
+      return;
+    }
+    setLocationError(null);
+    setPickup(geo.formattedAddress ?? geo.label);
     setLocationGeography("pickup", geo);
   };
+
 
   const submitEasy = (e: React.FormEvent) => {
     e.preventDefault();
@@ -171,9 +183,15 @@ export function RideSearchModes({
                     <button
                       type="button"
                       onClick={() => void useCurrentLocation()}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-host/30 bg-host/10 px-3 py-1 text-xs font-semibold text-host transition-all duration-300 hover:-translate-y-0.5"
+                      disabled={locating}
+                      aria-busy={locating}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-host/30 bg-host/10 px-3 py-1 text-xs font-semibold text-host transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60"
                     >
-                      <LocateFixed aria-hidden="true" className="size-3.5" /> Current location
+                      <LocateFixed
+                        aria-hidden="true"
+                        className={cn("size-3.5", locating && "animate-spin")}
+                      />
+                      {locating ? "Locating…" : "Current location"}
                     </button>
                     {pickupSuggestions
                       .filter((s) => s !== "Current location")
@@ -185,6 +203,11 @@ export function RideSearchModes({
                         </button>
                       ))}
                   </div>
+                  {locationError && (
+                    <p role="status" className="mt-2 text-xs font-medium text-destructive">
+                      {locationError}
+                    </p>
+                  )}
                 </div>
               </div>
 

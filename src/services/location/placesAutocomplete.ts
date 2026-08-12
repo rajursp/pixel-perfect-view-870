@@ -7,7 +7,11 @@
  * the browser.
  */
 import { GOOGLE_MAPS_CONFIG as CFG } from "@/services/config/googleMaps";
-import { placeDetails, placesAutocomplete } from "@/lib/places.functions";
+import {
+  placeDetails,
+  placesAutocomplete,
+  reverseGeocodeLocation,
+} from "@/lib/places.functions";
 import type { LocationGeography, LocationSuggestion } from "./types";
 
 const localMatches = (query: string, pool: string[]): LocationSuggestion[] => {
@@ -104,24 +108,47 @@ export async function fetchLocationGeography(
 /** Geography for the "Current location" chip, using the browser geolocation API. */
 export async function fetchCurrentLocationGeography(): Promise<LocationGeography | null> {
   if (typeof navigator === "undefined" || !navigator.geolocation) return null;
-  return new Promise((resolve) => {
+
+  const coords = await new Promise<{ lat: number; lng: number } | null>((resolve) => {
     navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        resolve({
-          placeId: null,
-          label: "Current location",
-          formattedAddress: null,
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          city: null,
-          state: null,
-          country: null,
-          postalCode: null,
-          source: "current-location",
-          capturedAt: new Date().toISOString(),
-        }),
+      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
       () => resolve(null),
       { enableHighAccuracy: false, timeout: 8000 },
     );
   });
+  if (!coords) return null;
+
+  const base: LocationGeography = {
+    placeId: null,
+    label: "Current location",
+    formattedAddress: null,
+    lat: coords.lat,
+    lng: coords.lng,
+    city: null,
+    state: null,
+    country: null,
+    postalCode: null,
+    source: "current-location",
+    capturedAt: new Date().toISOString(),
+  };
+
+  try {
+    const d = await reverseGeocodeLocation({ data: { lat: coords.lat, lng: coords.lng } });
+    return {
+      ...base,
+      placeId: d.placeId,
+      label: d.name ?? d.city ?? base.label,
+      formattedAddress: d.formattedAddress,
+      lat: d.lat ?? coords.lat,
+      lng: d.lng ?? coords.lng,
+      city: d.city ?? d.area,
+      state: d.state,
+      country: d.country,
+      postalCode: d.postalCode,
+    };
+  } catch (err) {
+    console.error("Reverse geocode error", err);
+    return base;
+  }
 }
+

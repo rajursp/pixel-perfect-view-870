@@ -23,6 +23,7 @@ export const GOOGLE_MAPS_CONFIG = {
     base: "https://maps.googleapis.com",
     autocomplete: "https://maps.googleapis.com/maps/api/place/autocomplete/json",
     placeDetails: "https://maps.googleapis.com/maps/api/place/details/json",
+    geocode: "https://maps.googleapis.com/maps/api/geocode/json",
   },
 
   /** App proxy routes (used by the browser). */
@@ -37,6 +38,7 @@ export const GOOGLE_MAPS_CONFIG = {
     autocomplete: "/places/v1/places:autocomplete",
     placeDetails: (placeId: string) => `/places/v1/places/${encodeURIComponent(placeId)}`,
     detailsFieldMask: "id,displayName,formattedAddress,location,addressComponents",
+    geocode: "/maps/api/geocode/json",
   },
 
   /** Standard query params for Find Ride (India restricted). */
