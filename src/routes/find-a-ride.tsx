@@ -11,6 +11,8 @@ import {
 import { Reveal } from "@/components/site/Reveal";
 import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
+import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
+
 import { Button } from "@/components/ui/button";
 import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
 
