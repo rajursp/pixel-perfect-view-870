@@ -7,7 +7,11 @@
  * the browser.
  */
 import { GOOGLE_MAPS_CONFIG as CFG } from "@/services/config/googleMaps";
-import { placeDetails, placesAutocomplete } from "@/lib/places.functions";
+import {
+  placeDetails,
+  placesAutocomplete,
+  reverseGeocodeLocation,
+} from "@/lib/places.functions";
 import type { LocationGeography, LocationSuggestion } from "./types";
 
 const localMatches = (query: string, pool: string[]): LocationSuggestion[] => {
