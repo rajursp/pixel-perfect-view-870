@@ -202,7 +202,7 @@ async function gatewayDetails(placeId: string): Promise<NormalizedPlaceDetails> 
     addressComponents?: Array<{ longText?: string; types?: string[] }>;
   };
   const comps: LegacyComponent[] = (data.addressComponents ?? []).map((c) => ({
-    long_name: c.longText,
+    ...(c.longText ? { long_name: c.longText } : {}),
     ...(c.types ? { types: c.types } : {}),
   }));
   return {

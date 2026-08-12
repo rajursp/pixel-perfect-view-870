@@ -1,28 +1,20 @@
 /**
- * Location autocomplete service (Google Places API New).
+ * Location autocomplete service (Google Places).
  *
- * Requests are proxied through server functions in src/lib/places.functions.ts
- * so the API credentials never reach the browser. Keys/endpoints for a direct
- * browser-key setup still live in src/services/config/maps.config.ts and are
- * used as a fallback when a VITE key is provided.
+ * All URLs, query defaults and key references live in
+ * src/services/config/googleMaps.ts. Requests are proxied through server
+ * functions (src/lib/places.functions.ts) so the API key never reaches
+ * the browser.
  */
-import { MAPS_CONFIG } from "@/services/config/maps.config";
+import { GOOGLE_MAPS_CONFIG as CFG } from "@/services/config/googleMaps";
 import { placeDetails, placesAutocomplete } from "@/lib/places.functions";
 import type { LocationGeography, LocationSuggestion } from "./types";
-
-type GoogleSuggestion = {
-  placePrediction?: {
-    placeId?: string;
-    text?: { text?: string };
-    structuredFormat?: { mainText?: { text?: string }; secondaryText?: { text?: string } };
-  };
-};
 
 const localMatches = (query: string, pool: string[]): LocationSuggestion[] => {
   const q = query.trim().toLowerCase();
   return pool
     .filter((p) => p.toLowerCase().includes(q))
-    .slice(0, MAPS_CONFIG.maxSuggestions)
+    .slice(0, CFG.maxSuggestions)
     .map((p) => ({
       placeId: `local:${p}`,
       primary: p,
@@ -31,39 +23,30 @@ const localMatches = (query: string, pool: string[]): LocationSuggestion[] => {
     }));
 };
 
-const mapSuggestions = (suggestions: GoogleSuggestion[]): LocationSuggestion[] =>
-  suggestions
-    .map((s) => s.placePrediction)
-    .filter((p): p is NonNullable<GoogleSuggestion["placePrediction"]> => Boolean(p?.placeId))
-    .slice(0, MAPS_CONFIG.maxSuggestions)
-    .map((p) => ({
-      placeId: p.placeId as string,
-      primary: p.structuredFormat?.mainText?.text ?? p.text?.text ?? "",
-      ...(p.structuredFormat?.secondaryText?.text
-        ? { secondary: p.structuredFormat.secondaryText.text }
-        : {}),
-      description: p.text?.text ?? p.structuredFormat?.mainText?.text ?? "",
-      source: "google" as const,
-    }));
-
 export async function fetchLocationSuggestions(
   query: string,
   options: { sessionToken?: string; localPool?: string[]; signal?: AbortSignal } = {},
 ): Promise<LocationSuggestion[]> {
   const trimmed = query.trim();
-  if (trimmed.length < MAPS_CONFIG.minQueryLength) return [];
+  if (trimmed.length < CFG.minQueryLength) return [];
 
   const local = localMatches(trimmed, options.localPool ?? []);
 
   try {
-    const data = await placesAutocomplete({
+    const results = await placesAutocomplete({
       data: {
         input: trimmed,
         ...(options.sessionToken ? { sessionToken: options.sessionToken } : {}),
       },
       ...(options.signal ? { signal: options.signal } : {}),
     });
-    const mapped = mapSuggestions((data?.suggestions ?? []) as GoogleSuggestion[]);
+    const mapped: LocationSuggestion[] = (results ?? []).map((s) => ({
+      placeId: s.placeId,
+      primary: s.primary,
+      ...(s.secondary ? { secondary: s.secondary } : {}),
+      description: s.description,
+      source: "google" as const,
+    }));
     return mapped.length ? mapped : local;
   } catch (err) {
     if ((err as Error)?.name === "AbortError") return [];
@@ -71,11 +54,6 @@ export async function fetchLocationSuggestions(
     return local;
   }
 }
-
-type AddressComponent = { longText?: string; shortText?: string; types?: string[] };
-
-const pick = (components: AddressComponent[], type: string) =>
-  components.find((c) => c.types?.includes(type))?.longText ?? null;
 
 /** Resolve full geography for a chosen suggestion (lat/lng, city, state, etc). */
 export async function fetchLocationGeography(
@@ -101,22 +79,21 @@ export async function fetchLocationGeography(
   if (suggestion.source !== "google") return base;
 
   try {
-    const data = await placeDetails({
+    const d = await placeDetails({
       data: { placeId: suggestion.placeId },
       ...(options.signal ? { signal: options.signal } : {}),
     });
-    const comps = (data?.addressComponents ?? []) as AddressComponent[];
 
     return {
       ...base,
-      label: data?.displayName?.text ?? base.label,
-      formattedAddress: data?.formattedAddress ?? base.formattedAddress,
-      lat: data?.location?.latitude ?? null,
-      lng: data?.location?.longitude ?? null,
-      city: pick(comps, "locality") ?? pick(comps, "administrative_area_level_2"),
-      state: pick(comps, "administrative_area_level_1"),
-      country: pick(comps, "country"),
-      postalCode: pick(comps, "postal_code"),
+      label: d.name ?? base.label,
+      formattedAddress: d.formattedAddress ?? base.formattedAddress,
+      lat: d.lat,
+      lng: d.lng,
+      city: d.city ?? d.area,
+      state: d.state,
+      country: d.country,
+      postalCode: d.postalCode,
     };
   } catch (err) {
     if ((err as Error)?.name !== "AbortError") console.error("Place details error", err);
