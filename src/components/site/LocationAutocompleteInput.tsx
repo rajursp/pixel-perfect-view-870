@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { MAPS_CONFIG } from "@/services/config/maps.config";
+import { GOOGLE_MAPS_CONFIG as MAPS_CONFIG } from "@/services/config/googleMaps";
 import {
   fetchLocationGeography,
   fetchLocationSuggestions,
