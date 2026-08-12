@@ -43,7 +43,7 @@ export async function fetchLocationSuggestions(
   try {
     const res = await fetch(MAPS_CONFIG.endpoints.autocomplete, {
       method: "POST",
-      signal: options.signal,
+      ...(options.signal ? { signal: options.signal } : {}),
       headers: {
         "Content-Type": "application/json",
         "X-Goog-Api-Key": MAPS_CONFIG.browserKey,
@@ -70,7 +70,9 @@ export async function fetchLocationSuggestions(
       .map((p) => ({
         placeId: p.placeId as string,
         primary: p.structuredFormat?.mainText?.text ?? p.text?.text ?? "",
-        secondary: p.structuredFormat?.secondaryText?.text,
+        ...(p.structuredFormat?.secondaryText?.text
+          ? { secondary: p.structuredFormat.secondaryText.text }
+          : {}),
         description: p.text?.text ?? p.structuredFormat?.mainText?.text ?? "",
         source: "google" as const,
       }));
@@ -113,7 +115,7 @@ export async function fetchLocationGeography(
 
   try {
     const res = await fetch(MAPS_CONFIG.endpoints.placeDetails(suggestion.placeId), {
-      signal: options.signal,
+      ...(options.signal ? { signal: options.signal } : {}),
       headers: {
         "X-Goog-Api-Key": MAPS_CONFIG.browserKey,
         "X-Goog-FieldMask": MAPS_CONFIG.fieldMasks.placeDetails,

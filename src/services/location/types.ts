@@ -5,7 +5,7 @@ export type LocationSuggestion = {
   /** Short label, e.g. "Gachibowli". */
   primary: string;
   /** Supporting text, e.g. "Hyderabad, Telangana, India". */
-  secondary?: string;
+  secondary?: string | undefined;
   /** Full text used to fill the input. */
   description: string;
   source: "google" | "local";
