@@ -76,7 +76,7 @@ function FindARide() {
           </p>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-stretch">
           <RideSearchModes
             id="search"
             {...(search.from ? { defaultPickup: search.from } : {})}
@@ -84,7 +84,9 @@ function FindARide() {
             {...(search.date ? { defaultDate: search.date } : {})}
             {...(search.seats ? { defaultSeats: search.seats } : {})}
           />
+          <GreenMobilityAside className="hidden lg:flex" />
         </div>
+
 
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
