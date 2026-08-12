@@ -1,11 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
-  autocompleteViaGateway,
-  placeDetailsViaGateway,
-  type AutocompleteResponse,
-  type PlaceDetailsResponse,
-} from "./places.server";
+  autocompleteSuggestions,
+  placeDetailsById,
+  type NormalizedPlaceDetails,
+  type NormalizedSuggestion,
+} from "@/services/location/googlePlaces.server";
 
 export const placesAutocomplete = createServerFn({ method: "POST" })
   .inputValidator((data) =>
@@ -16,12 +16,12 @@ export const placesAutocomplete = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .handler(async ({ data }): Promise<AutocompleteResponse> => {
-    return await autocompleteViaGateway(data.input, data.sessionToken);
+  .handler(async ({ data }): Promise<NormalizedSuggestion[]> => {
+    return await autocompleteSuggestions(data.input, data.sessionToken);
   });
 
 export const placeDetails = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ placeId: z.string().min(1).max(300) }).parse(data))
-  .handler(async ({ data }): Promise<PlaceDetailsResponse> => {
-    return await placeDetailsViaGateway(data.placeId);
+  .handler(async ({ data }): Promise<NormalizedPlaceDetails> => {
+    return await placeDetailsById(data.placeId);
   });
