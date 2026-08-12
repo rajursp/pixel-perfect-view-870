@@ -1,23 +1,65 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { LocateFixed, Search, Sparkles, Phone, Ticket, Smartphone, Zap } from "lucide-react";
+import {
+  LocateFixed,
+  Search,
+  Sparkles,
+  Phone,
+  Ticket,
+  Smartphone,
+  Minus,
+  Plus,
+  CalendarDays,
+  MapPin,
+  Circle,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
-type Mode = "easy" | "ai" | "rider" | "rideId";
+type OtherMode = "ai" | "rider" | "rideId";
 
-const modes: { key: Mode; n: string; label: string; blurb: string; icon: typeof Search }[] = [
-  { key: "easy", n: "01", label: "Easy Mode", blurb: "Pickup, drop, date and seats.", icon: Zap },
-  { key: "ai", n: "02", label: "AI Mode", blurb: "Describe your trip in plain language.", icon: Sparkles },
-  { key: "rider", n: "03", label: "I know my Rider", blurb: "Search by a Host's phone number.", icon: Phone },
-  { key: "rideId", n: "04", label: "I have a Ride ID", blurb: "Open one exact ride instantly.", icon: Ticket },
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const today = () => iso(new Date());
+const tomorrow = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return iso(d);
+};
+
+const otherModes: { key: OtherMode; n: string; label: string; blurb: string; icon: typeof Search; tag: string }[] = [
+  {
+    key: "ai",
+    n: "02",
+    label: "AI Mode",
+    blurb: "Describe your trip in plain language and Duri AI builds the search.",
+    icon: Sparkles,
+    tag: "Mobile app only",
+  },
+  {
+    key: "rider",
+    n: "03",
+    label: "I know my Rider",
+    blurb: "See the upcoming rides published by a Host's phone number.",
+    icon: Phone,
+    tag: "Web & app",
+  },
+  {
+    key: "rideId",
+    n: "04",
+    label: "I have a Ride ID",
+    blurb: "Open one exact ride instantly using its Ride ID.",
+    icon: Ticket,
+    tag: "Web & app",
+  },
 ];
 
 const fieldClass =
   "mt-2 h-12 rounded-xl border-border bg-surface text-base transition-all duration-300 focus-visible:bg-card focus-visible:ring-4 focus-visible:ring-host/15";
 const labelClass = "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
+const chipClass =
+  "inline-flex min-h-9 items-center rounded-full border border-guest-border bg-guest-soft px-3 py-1 text-xs font-semibold text-guest-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent";
 
 export function RideSearchModes({
   id = "search",
@@ -25,139 +67,248 @@ export function RideSearchModes({
   defaultDrop = "Vijayawada",
   defaultDate = "",
   defaultSeats = "1",
+  pickupSuggestions = ["Current location", "Hyderabad", "Gachibowli", "Tirupati", "Bengaluru"],
+  dropSuggestions = ["Vijayawada", "Kanipakam", "Warangal", "Hitec City", "Chennai"],
 }: {
   id?: string;
   defaultPickup?: string;
   defaultDrop?: string;
   defaultDate?: string;
   defaultSeats?: string;
+  pickupSuggestions?: string[];
+  dropSuggestions?: string[];
 }) {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<Mode>("easy");
+  const [open, setOpen] = useState<OtherMode | null>(null);
 
   const [pickup, setPickup] = useState(defaultPickup);
   const [drop, setDrop] = useState(defaultDrop);
-  const [date, setDate] = useState(defaultDate);
-  const [seats, setSeats] = useState(defaultSeats);
+  const [date, setDate] = useState(defaultDate || today());
+  const [seats, setSeats] = useState(Math.max(1, Number(defaultSeats) || 1));
   const [phone, setPhone] = useState("");
   const [rideId, setRideId] = useState("");
 
-  const submit = (e: React.FormEvent) => {
+  const submitEasy = (e: React.FormEvent) => {
     e.preventDefault();
-    if (mode === "rider") {
-      void navigate({ to: "/rides", search: { mode: "rider", phone, seats } });
-      return;
-    }
-    if (mode === "rideId") {
-      void navigate({ to: "/rides", search: { mode: "rideId", rideId } });
-      return;
-    }
-    void navigate({ to: "/rides", search: { mode: "easy", from: pickup, to: drop, date, seats } });
+    void navigate({
+      to: "/rides",
+      search: { mode: "easy", from: pickup, to: drop, date, seats: String(seats) },
+    });
   };
 
+  const dateChoices = [
+    { label: "Today", value: today() },
+    { label: "Tomorrow", value: tomorrow() },
+  ];
+
   return (
-    <div id={id} className="rounded-3xl border border-border bg-card p-4 shadow-card md:p-6">
-      <div
-        role="tablist"
-        aria-label="Ways to search for a ride"
-        className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
+    <div id={id} className="space-y-4">
+      {/* Easy Mode — primary */}
+      <form
+        onSubmit={submitEasy}
+        aria-label="Find a ride — Easy Mode"
+        className="rounded-3xl border border-border bg-card p-5 shadow-card md:p-7"
       >
-        {modes.map((m) => {
-          const on = mode === m.key;
-          return (
-            <button
-              key={m.key}
-              role="tab"
-              type="button"
-              aria-selected={on}
-              onClick={() => setMode(m.key)}
-              className={cn(
-                "group rounded-2xl border p-4 text-left transition-all duration-500",
-                on
-                  ? "border-foreground bg-foreground text-background shadow-raised"
-                  : "border-border bg-surface hover:-translate-y-0.5 hover:shadow-card",
-              )}
-            >
-              <span className="flex items-center gap-2">
-                <m.icon aria-hidden="true" className="size-4" />
-                <span className="font-display text-[0.65rem] font-bold tracking-[0.24em] opacity-70">
-                  {m.n}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-guest-border bg-guest-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-guest-foreground">
+            <span className="font-display tracking-[0.2em]">01</span> Easy Mode
+          </span>
+          <span className="text-xs text-muted-foreground">
+            Most Guests search this way — pickup, drop, date and seats.
+          </span>
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+          {/* Route with dotted path */}
+          <div className="relative rounded-2xl border border-border bg-surface p-4">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[1.85rem] top-[3.4rem] h-[calc(100%-6.6rem)] border-l-2 border-dotted border-host/50"
+            />
+            <div className="grid gap-4">
+              <div className="flex items-start gap-3">
+                <span className="mt-9 grid size-6 shrink-0 place-items-center rounded-full bg-host/15 text-host">
+                  <Circle aria-hidden="true" className="size-2.5 fill-current" />
                 </span>
-              </span>
-              <span className="mt-2 block text-sm font-extrabold tracking-tight">{m.label}</span>
-              <span className={cn("mt-1 block text-xs", on ? "opacity-80" : "text-muted-foreground")}>
-                {m.blurb}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                <div className="min-w-0 flex-1">
+                  <Label htmlFor="pickup" className={labelClass}>
+                    Pickup
+                  </Label>
+                  <Input
+                    id="pickup"
+                    value={pickup}
+                    onChange={(e) => setPickup(e.target.value)}
+                    placeholder="City or area"
+                    required
+                    className={cn(fieldClass, "bg-card")}
+                  />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPickup("Current location")}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-host/30 bg-host/10 px-3 py-1 text-xs font-semibold text-host transition-all duration-300 hover:-translate-y-0.5"
+                    >
+                      <LocateFixed aria-hidden="true" className="size-3.5" /> Current location
+                    </button>
+                    {pickupSuggestions
+                      .filter((s) => s !== "Current location")
+                      .slice(0, 4)
+                      .map((s) => (
+                        <button key={s} type="button" onClick={() => setPickup(s)} className={chipClass}>
+                          {s}
+                        </button>
+                      ))}
+                  </div>
+                </div>
+              </div>
 
-      <form onSubmit={submit} aria-label="Search rides" className="mt-5">
-        {mode === "easy" && (
-          <div className="grid gap-4 lg:grid-cols-[1fr_1fr_auto_auto_auto]">
-            <div>
-              <Label htmlFor="pickup" className={labelClass}>
-                Pickup
-              </Label>
-              <Input
-                id="pickup"
-                value={pickup}
-                onChange={(e) => setPickup(e.target.value)}
-                placeholder="City or area"
-                required
-                className={fieldClass}
-              />
+              <div className="flex items-start gap-3">
+                <span className="mt-9 grid size-6 shrink-0 place-items-center rounded-full bg-guest/20 text-guest-foreground">
+                  <MapPin aria-hidden="true" className="size-3.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <Label htmlFor="drop" className={labelClass}>
+                    Drop
+                  </Label>
+                  <Input
+                    id="drop"
+                    value={drop}
+                    onChange={(e) => setDrop(e.target.value)}
+                    placeholder="City or area"
+                    required
+                    className={cn(fieldClass, "bg-card")}
+                  />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {dropSuggestions.slice(0, 4).map((s) => (
+                      <button key={s} type="button" onClick={() => setDrop(s)} className={chipClass}>
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-            <div>
-              <Label htmlFor="drop" className={labelClass}>
-                Drop
-              </Label>
-              <Input
-                id="drop"
-                value={drop}
-                onChange={(e) => setDrop(e.target.value)}
-                placeholder="City or area"
-                required
-                className={fieldClass}
-              />
-            </div>
-            <div>
-              <Label htmlFor="date" className={labelClass}>
-                Date
-              </Label>
-              <Input
-                id="date"
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className={fieldClass}
-              />
-            </div>
-            <div>
-              <Label htmlFor="seats" className={labelClass}>
-                Seats
-              </Label>
-              <Input
-                id="seats"
-                type="number"
-                min={1}
-                max={6}
-                value={seats}
-                onChange={(e) => setSeats(e.target.value)}
-                className={cn(fieldClass, "w-full lg:w-24")}
-              />
-            </div>
-            <div className="flex items-end">
-              <Button type="submit" variant="guest" size="lg" className="h-12 w-full rounded-xl">
-                <Search aria-hidden="true" /> Find a Ride
-              </Button>
-            </div>
+            <p className="mt-3 pl-9 text-xs text-muted-foreground">
+              Suggestions come from your saved locations, travel history and recent searches.
+            </p>
           </div>
-        )}
 
-        {mode === "ai" && (
-          <div className="rounded-2xl border border-guest-border bg-guest-soft p-6">
+          {/* Date + seats + submit */}
+          <div className="rounded-2xl border border-border bg-surface p-4">
+            <span className={labelClass}>When</span>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {dateChoices.map((c) => (
+                <button
+                  key={c.label}
+                  type="button"
+                  onClick={() => setDate(c.value)}
+                  aria-pressed={date === c.value}
+                  className={cn(
+                    "min-h-10 rounded-full border px-4 text-xs font-bold transition-all duration-300",
+                    date === c.value
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border bg-card hover:-translate-y-0.5",
+                  )}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            <Label htmlFor="date" className={cn(labelClass, "mt-4 flex items-center gap-1.5")}>
+              <CalendarDays aria-hidden="true" className="size-3.5" /> Pick a date
+            </Label>
+            <Input
+              id="date"
+              type="date"
+              value={date}
+              min={today()}
+              onChange={(e) => setDate(e.target.value)}
+              className={cn(fieldClass, "bg-card")}
+            />
+
+            <span className={cn(labelClass, "mt-5 block")}>Seats</span>
+            <div className="mt-2 flex items-center gap-3">
+              <button
+                type="button"
+                aria-label="Remove a seat"
+                onClick={() => setSeats((s) => Math.max(1, s - 1))}
+                className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
+              >
+                <Minus aria-hidden="true" className="size-4" />
+              </button>
+              <span aria-live="polite" className="w-10 text-center text-xl font-extrabold tabular-nums">
+                {seats}
+              </span>
+              <button
+                type="button"
+                aria-label="Add a seat"
+                onClick={() => setSeats((s) => Math.min(6, s + 1))}
+                className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
+              >
+                <Plus aria-hidden="true" className="size-4" />
+              </button>
+              <span className="text-xs text-muted-foreground">Max 6 per booking</span>
+            </div>
+
+            <Button type="submit" variant="guest" size="lg" className="mt-5 h-12 w-full rounded-xl">
+              <Search aria-hidden="true" /> Find a Ride
+            </Button>
+          </div>
+        </div>
+      </form>
+
+      {/* Other 3 ways */}
+      <div className="rounded-3xl border border-border bg-card p-5 shadow-card md:p-7">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+          Other ways to search
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          Every way lands on the same results page — ranked by your companion and ride preferences.
+        </p>
+
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
+          {otherModes.map((m) => {
+            const on = open === m.key;
+            return (
+              <button
+                key={m.key}
+                type="button"
+                aria-expanded={on}
+                onClick={() => setOpen(on ? null : m.key)}
+                className={cn(
+                  "rounded-2xl border p-5 text-left transition-all duration-500",
+                  on
+                    ? "border-foreground bg-foreground text-background shadow-raised"
+                    : "border-border bg-surface hover:-translate-y-1 hover:shadow-card",
+                )}
+              >
+                <span className="flex items-center gap-2">
+                  <m.icon aria-hidden="true" className="size-4" />
+                  <span className="font-display text-[0.65rem] font-bold tracking-[0.24em] opacity-70">
+                    {m.n}
+                  </span>
+                </span>
+                <span className="mt-2 block text-base font-extrabold tracking-tight">{m.label}</span>
+                <span className={cn("mt-1 block text-xs", on ? "opacity-80" : "text-muted-foreground")}>
+                  {m.blurb}
+                </span>
+                <span
+                  className={cn(
+                    "mt-3 inline-block rounded-full px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider",
+                    on
+                      ? "bg-background/15"
+                      : "border border-guest-border bg-guest-soft text-guest-foreground",
+                  )}
+                >
+                  {m.tag}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {open === "ai" && (
+          <div className="mt-5 rounded-2xl border border-guest-border bg-guest-soft p-6">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-guest-foreground">
               <Smartphone aria-hidden="true" className="size-4" /> Mobile app only
             </span>
@@ -165,9 +316,8 @@ export function RideSearchModes({
               AI Mode lives in the Duri app
             </h3>
             <p className="mt-2 max-w-xl text-sm text-guest-foreground">
-              Describe your trip in plain language — “Tirupati to Kanipakam tomorrow morning, 2
-              seats” — and Duri AI builds the search for you. This conversational flow is available
-              only on the mobile app. On the web, Easy Mode gets you the same results.
+              Describe your trip in plain language — “Tirupati to Kanipakam tomorrow morning, 2 seats”
+              — and Duri AI builds the search for you. On the web, Easy Mode gets you the same results.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="guest" size="lg" className="h-12 rounded-xl">
@@ -178,7 +328,7 @@ export function RideSearchModes({
                 variant="outline"
                 size="lg"
                 className="h-12 rounded-xl"
-                onClick={() => setMode("easy")}
+                onClick={() => setOpen(null)}
               >
                 Use Easy Mode instead
               </Button>
@@ -186,8 +336,15 @@ export function RideSearchModes({
           </div>
         )}
 
-        {mode === "rider" && (
-          <div className="grid gap-4 sm:grid-cols-[1fr_auto_auto]">
+        {open === "rider" && (
+          <form
+            aria-label="Search by Host phone number"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void navigate({ to: "/rides", search: { mode: "rider", phone, seats: String(seats) } });
+            }}
+            className="mt-5 grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-[1fr_auto]"
+          >
             <div>
               <Label htmlFor="host-phone" className={labelClass}>
                 Host phone number
@@ -199,21 +356,7 @@ export function RideSearchModes({
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98490 11223"
                 required
-                className={fieldClass}
-              />
-            </div>
-            <div>
-              <Label htmlFor="rider-seats" className={labelClass}>
-                Seats
-              </Label>
-              <Input
-                id="rider-seats"
-                type="number"
-                min={1}
-                max={6}
-                value={seats}
-                onChange={(e) => setSeats(e.target.value)}
-                className={cn(fieldClass, "w-full sm:w-24")}
+                className={cn(fieldClass, "bg-card")}
               />
             </div>
             <div className="flex items-end">
@@ -221,11 +364,18 @@ export function RideSearchModes({
                 <Phone aria-hidden="true" /> Show their rides
               </Button>
             </div>
-          </div>
+          </form>
         )}
 
-        {mode === "rideId" && (
-          <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
+        {open === "rideId" && (
+          <form
+            aria-label="Search by Ride ID"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void navigate({ to: "/rides", search: { mode: "rideId", rideId } });
+            }}
+            className="mt-5 grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-[1fr_auto]"
+          >
             <div>
               <Label htmlFor="ride-id-input" className={labelClass}>
                 Ride ID
@@ -236,7 +386,7 @@ export function RideSearchModes({
                 onChange={(e) => setRideId(e.target.value)}
                 placeholder="DR-48211"
                 required
-                className={fieldClass}
+                className={cn(fieldClass, "bg-card")}
               />
             </div>
             <div className="flex items-end">
@@ -244,25 +394,9 @@ export function RideSearchModes({
                 <Ticket aria-hidden="true" /> Open this ride
               </Button>
             </div>
-          </div>
+          </form>
         )}
-
-        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
-          {mode === "easy" && (
-            <button
-              type="button"
-              onClick={() => setPickup("Current location")}
-              className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-host transition-colors hover:text-foreground"
-            >
-              <LocateFixed aria-hidden="true" className="size-4" /> Use current location
-            </button>
-          )}
-          <span className="text-muted-foreground">
-            Every way to search lands on the same results page — no app download needed to search and
-            book a supported ride.
-          </span>
-        </div>
-      </form>
+      </div>
     </div>
   );
 }
