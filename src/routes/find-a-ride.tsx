@@ -74,7 +74,7 @@ function FindARide() {
             Find a Ride
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Enter your pickup, drop, date and seats — then book a shared seat in two simple steps.
+            Connect with verified travelers, reserve your seat, and travel comfortably with your community.
           </p>
         </div>
 
