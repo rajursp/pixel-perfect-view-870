@@ -22,6 +22,8 @@ export type LocationGeography = {
   lat: number | null;
   lng: number | null;
   city: string | null;
+  /** Locality / sublocality (never a POI name). */
+  area: string | null;
   state: string | null;
   country: string | null;
   postalCode: string | null;

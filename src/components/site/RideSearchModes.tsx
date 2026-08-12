@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   LocateFixed,
   Search,
@@ -12,17 +12,25 @@ import {
   CalendarDays,
   MapPin,
   Circle,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { LocationAutocompleteInput } from "@/components/site/LocationAutocompleteInput";
+import { setLocationGeography } from "@/services/location/locationMemory";
 import {
-  setLocationGeography,
-  toRideSearchPayload,
-} from "@/services/location/locationMemory";
-import { fetchCurrentLocationGeography } from "@/services/location/placesAutocomplete";
+  fetchLocationGeography,
+  fetchLocationSuggestions,
+} from "@/services/location/placesAutocomplete";
+import type { LocationGeography } from "@/services/location/types";
+import { useFindRideForm } from "@/v2/features/findride/hooks/useFindRideForm";
+import { useFindRideCurrentLocation } from "@/v2/features/findride/hooks/useFindRideCurrentLocation";
+import { useFindRidePlaceAutocomplete } from "@/v2/features/findride/hooks/useFindRidePlaceAutocomplete";
+import { useFindRideSearch } from "@/v2/features/findride/hooks/useFindRideSearch";
+import { mapGeographyToPlaceEndpoint } from "@/v2/features/findride/utils/mapGeographyToPlaceEndpoint";
+
 
 type OtherMode = "ai" | "rider" | "rideId";
 
@@ -69,8 +77,8 @@ const chipClass =
 
 export function RideSearchModes({
   id = "search",
-  defaultPickup = "Hyderabad",
-  defaultDrop = "Vijayawada",
+  defaultPickup = "",
+  defaultDrop = "",
   defaultDate = "",
   defaultSeats = "1",
   pickupSuggestions = ["Current location", "Hyderabad", "Gachibowli", "Tirupati", "Bengaluru"],
@@ -87,63 +95,94 @@ export function RideSearchModes({
   const navigate = useNavigate();
   const [open, setOpen] = useState<OtherMode | null>(null);
 
+  const form = useFindRideForm();
+  const { setEndpoint } = useFindRidePlaceAutocomplete();
+  const { detect, isDetecting, locationError } = useFindRideCurrentLocation({
+    autoDetectOnce: !defaultPickup,
+  });
+  const { submit, isSearching, searchError } = useFindRideSearch();
+
   const [pickup, setPickup] = useState(defaultPickup);
   const [drop, setDrop] = useState(defaultDrop);
-  const [date, setDate] = useState(defaultDate || today());
-  const [seats, setSeats] = useState(Math.max(1, Number(defaultSeats) || 1));
+  const date = form.travelDate;
+  const seats = form.seatsNeeded;
   const [phone, setPhone] = useState("");
   const [rideId, setRideId] = useState("");
-  const [locating, setLocating] = useState(false);
-  const [locationError, setLocationError] = useState<string | null>(null);
+  const [resolving, setResolving] = useState<"pickup" | "drop" | null>(null);
 
-  const selectLocal = (field: "pickup" | "drop", label: string) => {
+  // Seed the store date/seats from route defaults (route-specific searches).
+  useEffect(() => {
+    if (defaultDate) form.setTravelDate(defaultDate);
+    const s = Number(defaultSeats);
+    if (Number.isFinite(s) && s > 0) form.setSeatsNeeded(s);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultDate, defaultSeats]);
+
+  // Resolve route-prefilled labels into structured endpoints.
+  useEffect(() => {
+    if (defaultPickup) void resolveLabel("pickup", defaultPickup);
+    if (defaultDrop) void resolveLabel("drop", defaultDrop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultPickup, defaultDrop]);
+
+  // Reflect a GPS-detected pickup back into the visible input.
+  useEffect(() => {
+    if (form.leavingFrom?.displayText) setPickup(form.leavingFrom.displayText);
+  }, [form.leavingFrom]);
+
+  const applyGeography = (field: "pickup" | "drop", geo: LocationGeography | null) => {
+    setLocationGeography(field, geo);
+    setEndpoint(field === "pickup" ? "leavingFrom" : "goingTo", mapGeographyToPlaceEndpoint(geo));
+  };
+
+  /** Turn a plain label (chip / prefilled route) into a full structured endpoint. */
+  const resolveLabel = async (field: "pickup" | "drop", label: string) => {
     if (field === "pickup") setPickup(label);
     else setDrop(label);
-    setLocationGeography(field, {
-      placeId: null,
-      label,
-      formattedAddress: label,
-      lat: null,
-      lng: null,
-      city: null,
-      state: null,
-      country: null,
-      postalCode: null,
-      source: "local",
-      capturedAt: new Date().toISOString(),
-    });
-  };
-
-  const useCurrentLocation = async () => {
-    setLocating(true);
-    setPickup("Locating…");
-    const geo = await fetchCurrentLocationGeography();
-    setLocating(false);
-    if (!geo) {
-      setPickup("");
-      setLocationError("We couldn't get your location. Allow location access or type your city.");
+    setResolving(field);
+    const [best] = await fetchLocationSuggestions(label, { localPool: [] });
+    if (!best || best.source !== "google") {
+      setResolving(null);
+      applyGeography(field, null);
       return;
     }
-    setLocationError(null);
-    setPickup(geo.formattedAddress ?? geo.label);
-    setLocationGeography("pickup", geo);
+    const geo = await fetchLocationGeography(best);
+    setResolving(null);
+    applyGeography(field, geo);
+    const shown = geo.formattedAddress ?? geo.label;
+    if (field === "pickup") setPickup(shown);
+    else setDrop(shown);
   };
 
+  const selectLocal = (field: "pickup" | "drop", label: string) => {
+    void resolveLabel(field, label);
+  };
+
+
+  const useCurrentLocation = async () => {
+    setPickup("Locating…");
+    const place = await detect();
+    if (!place) {
+      setPickup("");
+      return;
+    }
+    setPickup(place.displayText ?? place.formlocation);
+  };
 
   const submitEasy = (e: React.FormEvent) => {
     e.preventDefault();
-    // Geography payload for the Find a Ride CTA API (place ids + lat/lng + city).
-    console.info("Find a Ride payload", toRideSearchPayload({ date, seats }));
-    void navigate({
-      to: "/rides",
-      search: { mode: "easy", from: pickup, to: drop, date, seats: String(seats) },
-    });
+    void submit();
   };
+
+  const setDate = (value: string) => form.setTravelDate(value);
+  const setSeats = (value: number) => form.setSeatsNeeded(value);
+  const locating = isDetecting;
 
   const dateChoices = [
     { label: "Today", value: today() },
     { label: "Tomorrow", value: tomorrow() },
   ];
+
 
   return (
     <div id={id} className="space-y-4">
@@ -173,7 +212,7 @@ export function RideSearchModes({
                     id="pickup"
                     value={pickup}
                     onValueChange={setPickup}
-                    onGeographyChange={(geo) => setLocationGeography("pickup", geo)}
+                    onGeographyChange={(geo) => applyGeography("pickup", geo)}
                     localPool={pickupSuggestions}
                     placeholder="City or area"
                     required
@@ -223,7 +262,7 @@ export function RideSearchModes({
                     id="drop"
                     value={drop}
                     onValueChange={setDrop}
-                    onGeographyChange={(geo) => setLocationGeography("drop", geo)}
+                    onGeographyChange={(geo) => applyGeography("drop", geo)}
                     localPool={dropSuggestions}
                     placeholder="City or area"
                     required
@@ -283,7 +322,7 @@ export function RideSearchModes({
               <button
                 type="button"
                 aria-label="Remove a seat"
-                onClick={() => setSeats((s) => Math.max(1, s - 1))}
+                onClick={() => setSeats(seats - 1)}
                 className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
               >
                 <Minus aria-hidden="true" className="size-4" />
@@ -294,7 +333,7 @@ export function RideSearchModes({
               <button
                 type="button"
                 aria-label="Add a seat"
-                onClick={() => setSeats((s) => Math.min(6, s + 1))}
+                onClick={() => setSeats(seats + 1)}
                 className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
               >
                 <Plus aria-hidden="true" className="size-4" />
@@ -302,9 +341,26 @@ export function RideSearchModes({
               <span className="text-xs text-muted-foreground">Max 6 per booking</span>
             </div>
 
-            <Button type="submit" variant="guest" size="lg" className="mt-5 h-12 w-full rounded-xl">
-              <Search aria-hidden="true" /> Find a Ride
+            <Button
+              type="submit"
+              variant="guest"
+              size="lg"
+              disabled={isSearching || resolving !== null}
+              aria-busy={isSearching || resolving !== null}
+              className="mt-5 h-12 w-full rounded-xl"
+            >
+              {isSearching ? (
+                <Loader2 aria-hidden="true" className="animate-spin" />
+              ) : (
+                <Search aria-hidden="true" />
+              )}
+              {isSearching ? "Searching rides…" : resolving ? "Checking location…" : "Find a Ride"}
             </Button>
+            {searchError && (
+              <p role="alert" className="mt-3 text-xs font-medium text-destructive">
+                {searchError}
+              </p>
+            )}
           </div>
         </div>
       </form>

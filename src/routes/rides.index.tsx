@@ -8,6 +8,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
 import { mockRides } from "@/lib/duri-data";
 import heroImage from "@/assets/hero-highway.jpg";
+import { ApiRideCardList } from "@/v2/features/findride/components/ApiRideCardList";
+import { useSelectSearchResults } from "@/v2/features/findride/hooks/selectors/useSelectSearchResults";
 
 type RideSearch = {
   from?: string | undefined;
@@ -59,7 +61,11 @@ function AvailableRides() {
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [instantOnly, setInstantOnly] = useState(false);
   const [maxFare, setMaxFare] = useState(900);
+  const [fareTouched, setFareTouched] = useState(false);
   const [rideId, setRideId] = useState(search.rideId ?? "");
+
+  const live = useSelectSearchResults();
+  const useLive = live.hasSearched;
 
   const phoneQuery = search.mode === "rider" ? digits(search.phone ?? "") : "";
 
@@ -71,6 +77,17 @@ function AvailableRides() {
       (rideId.trim() === "" || r.id.toLowerCase().includes(rideId.trim().toLowerCase())) &&
       (phoneQuery === "" || digits(r.host.phone).endsWith(phoneQuery.slice(-10))),
   );
+
+  const liveRides = live.rides.filter(
+    (r) =>
+      (!fareTouched || maxFare >= 900 || r.pricePerSeat <= maxFare) &&
+      (rideId.trim() === "" ||
+        r.rideNumber.toLowerCase().includes(rideId.trim().toLowerCase())) &&
+      (!verifiedOnly || r.verifiedLabel.toLowerCase().includes("completed")) &&
+      (!instantOnly || r.tags.some((t) => t.toLowerCase().includes("instant"))),
+  );
+
+  const shownCount = useLive ? liveRides.length : rides.length;
 
   const heading =
     search.mode === "rider"
@@ -97,8 +114,10 @@ function AvailableRides() {
         <p className="mt-2 text-muted-foreground">
           {search.date ? `Date: ${search.date} · ` : ""}
           {search.seats ? `${search.seats} seat(s) requested · ` : ""}
-          {rides.length} ride{rides.length === 1 ? "" : "s"} match your filters
+          {shownCount} ride{shownCount === 1 ? "" : "s"} match your filters
+          {useLive ? ` · ${live.totalRides} found for this route` : ""}
         </p>
+
 
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
@@ -125,7 +144,10 @@ function AvailableRides() {
                 max={1200}
                 step={10}
                 value={[maxFare]}
-                onValueChange={(v) => setMaxFare(v[0] ?? 900)}
+                onValueChange={(v) => {
+                  setFareTouched(true);
+                  setMaxFare(v[0] ?? 900);
+                }}
               />
             </div>
 
@@ -162,7 +184,19 @@ function AvailableRides() {
           </aside>
 
           <div>
-            {rides.length === 0 ? (
+            {useLive ? (
+              liveRides.length === 0 ? (
+                <div className="rounded-xl border border-border bg-surface p-8 text-center">
+                  <h2 className="text-lg font-semibold">No rides available for this search</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Duri never manufactures availability. Try another date, widen your filters, or
+                    save your travel details so Hosts on this corridor get notified.
+                  </p>
+                </div>
+              ) : (
+                <ApiRideCardList rides={liveRides} />
+              )
+            ) : rides.length === 0 ? (
               <div className="rounded-xl border border-border bg-surface p-8 text-center">
                 <h2 className="text-lg font-semibold">No rides match these filters</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -179,11 +213,14 @@ function AvailableRides() {
                 ))}
               </ul>
             )}
-            <Disclaimer>
-              Integration boundary: these rides are illustrative demonstration data, not real
-              availability, Hosts, fares or bookings.
-            </Disclaimer>
+            {!useLive && (
+              <Disclaimer>
+                Integration boundary: these rides are illustrative demonstration data, not real
+                availability, Hosts, fares or bookings.
+              </Disclaimer>
+            )}
           </div>
+
         </div>
       </Section>
     </>
