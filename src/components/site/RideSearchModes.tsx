@@ -155,7 +155,7 @@ export function RideSearchModes({
                 </span>
                 <div className="min-w-0 flex-1">
                   <Label htmlFor="pickup" className={labelClass}>
-                    From
+                    Leaving from
                   </Label>
                   <LocationAutocompleteInput
                     id="pickup"
@@ -194,7 +194,7 @@ export function RideSearchModes({
                 </span>
                 <div className="min-w-0 flex-1">
                   <Label htmlFor="drop" className={labelClass}>
-                    To
+                    Going to
                   </Label>
                   <LocationAutocompleteInput
                     id="drop"
@@ -224,7 +224,7 @@ export function RideSearchModes({
 
           {/* Date + seats + submit */}
           <div className="rounded-2xl border border-border bg-surface p-4">
-            <span className={labelClass}>When</span>
+            <span className={labelClass}>When are you travelling?</span>
             <div className="mt-2 flex flex-wrap gap-2">
               {dateChoices.map((c) => (
                 <button
@@ -244,7 +244,7 @@ export function RideSearchModes({
               ))}
             </div>
             <Label htmlFor="date" className={cn(labelClass, "mt-4 flex items-center gap-1.5")}>
-              <CalendarDays aria-hidden="true" className="size-3.5" /> Pick a date
+              <CalendarDays aria-hidden="true" className="size-3.5" /> Travel Date
             </Label>
             <Input
               id="date"
@@ -255,7 +255,7 @@ export function RideSearchModes({
               className={cn(fieldClass, "bg-card")}
             />
 
-            <span className={cn(labelClass, "mt-5 block")}>Seats</span>
+            <span className={cn(labelClass, "mt-5 block")}>Seats Needed</span>
             <div className="mt-2 flex items-center gap-3">
               <button
                 type="button"
