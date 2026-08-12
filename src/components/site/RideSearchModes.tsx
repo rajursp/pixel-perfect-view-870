@@ -17,6 +17,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { LocationAutocompleteInput } from "@/components/site/LocationAutocompleteInput";
+import {
+  setLocationGeography,
+  toRideSearchPayload,
+} from "@/services/location/locationMemory";
+import { fetchCurrentLocationGeography } from "@/services/location/placesAutocomplete";
 
 type OtherMode = "ai" | "rider" | "rideId";
 
@@ -88,8 +94,34 @@ export function RideSearchModes({
   const [phone, setPhone] = useState("");
   const [rideId, setRideId] = useState("");
 
+  const selectLocal = (field: "pickup" | "drop", label: string) => {
+    if (field === "pickup") setPickup(label);
+    else setDrop(label);
+    setLocationGeography(field, {
+      placeId: null,
+      label,
+      formattedAddress: label,
+      lat: null,
+      lng: null,
+      city: null,
+      state: null,
+      country: null,
+      postalCode: null,
+      source: "local",
+      capturedAt: new Date().toISOString(),
+    });
+  };
+
+  const useCurrentLocation = async () => {
+    setPickup("Current location");
+    const geo = await fetchCurrentLocationGeography();
+    setLocationGeography("pickup", geo);
+  };
+
   const submitEasy = (e: React.FormEvent) => {
     e.preventDefault();
+    // Geography payload for the Find a Ride CTA API (place ids + lat/lng + city).
+    console.info("Find a Ride payload", toRideSearchPayload({ date, seats }));
     void navigate({
       to: "/rides",
       search: { mode: "easy", from: pickup, to: drop, date, seats: String(seats) },
@@ -134,10 +166,12 @@ export function RideSearchModes({
                   <Label htmlFor="pickup" className={labelClass}>
                     Pickup
                   </Label>
-                  <Input
+                  <LocationAutocompleteInput
                     id="pickup"
                     value={pickup}
-                    onChange={(e) => setPickup(e.target.value)}
+                    onValueChange={setPickup}
+                    onGeographyChange={(geo) => setLocationGeography("pickup", geo)}
+                    localPool={pickupSuggestions}
                     placeholder="City or area"
                     required
                     className={cn(fieldClass, "bg-card")}
@@ -145,7 +179,7 @@ export function RideSearchModes({
                   <div className="mt-2 flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => setPickup("Current location")}
+                      onClick={() => void useCurrentLocation()}
                       className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-host/30 bg-host/10 px-3 py-1 text-xs font-semibold text-host transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <LocateFixed aria-hidden="true" className="size-3.5" /> Current location
@@ -154,7 +188,8 @@ export function RideSearchModes({
                       .filter((s) => s !== "Current location")
                       .slice(0, 4)
                       .map((s) => (
-                        <button key={s} type="button" onClick={() => setPickup(s)} className={chipClass}>
+                        <button key={s} type="button" onClick={() => selectLocal("pickup", s)}
+                          className={chipClass}>
                           {s}
                         </button>
                       ))}
@@ -170,17 +205,20 @@ export function RideSearchModes({
                   <Label htmlFor="drop" className={labelClass}>
                     Drop
                   </Label>
-                  <Input
+                  <LocationAutocompleteInput
                     id="drop"
                     value={drop}
-                    onChange={(e) => setDrop(e.target.value)}
+                    onValueChange={setDrop}
+                    onGeographyChange={(geo) => setLocationGeography("drop", geo)}
+                    localPool={dropSuggestions}
                     placeholder="City or area"
                     required
                     className={cn(fieldClass, "bg-card")}
                   />
                   <div className="mt-2 flex flex-wrap gap-2">
                     {dropSuggestions.slice(0, 4).map((s) => (
-                      <button key={s} type="button" onClick={() => setDrop(s)} className={chipClass}>
+                      <button key={s} type="button" onClick={() => selectLocal("drop", s)}
+                        className={chipClass}>
                         {s}
                       </button>
                     ))}
