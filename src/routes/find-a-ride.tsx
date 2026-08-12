@@ -67,25 +67,14 @@ function FindARide() {
     <>
       <Breadcrumbs items={[{ label: "Find a Ride" }]} />
       <Section labelledBy="page-title">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <span className="text-sm font-semibold text-guest-foreground">Guest flow</span>
-            <h1 id="page-title" className="mt-2 max-w-3xl text-4xl font-extrabold md:text-5xl">
-              Four ways to search. One results page.
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Start the way you prefer — Easy Mode, AI Mode in the app, a Host's phone number or a
-              Ride ID. Every route leads to the same shared-seat results, then two simple steps to
-              confirm.
-            </p>
-          </div>
-          <img
-            src={sketch.url}
-            alt="Sketch of a shared journey between two pickup points"
-            width={1400}
-            height={700}
-            className="w-full opacity-80 mix-blend-multiply dark:opacity-60"
-          />
+        <div className="max-w-2xl">
+          <span className="text-sm font-semibold text-guest-foreground">Guest flow</span>
+          <h1 id="page-title" className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
+            Find a Ride
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Enter your pickup, drop, date and seats — then book a shared seat in two simple steps.
+          </p>
         </div>
 
         <div className="mt-8">
@@ -97,6 +86,7 @@ function FindARide() {
             {...(search.seats ? { defaultSeats: search.seats } : {})}
           />
         </div>
+
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
