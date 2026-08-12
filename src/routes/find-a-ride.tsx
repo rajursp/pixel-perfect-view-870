@@ -13,7 +13,6 @@ import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { Button } from "@/components/ui/button";
 import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
-import sketch from "@/assets/sketch-journey.webp.asset.json";
 
 
 type FindSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
