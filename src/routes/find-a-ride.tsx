@@ -69,8 +69,7 @@ function FindARide() {
       <Breadcrumbs items={[{ label: "Find a Ride" }]} />
       <Section labelledBy="page-title">
         <div className="max-w-2xl">
-          <span className="text-sm font-semibold text-guest-foreground">Guest flow</span>
-          <h1 id="page-title" className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
+          <h1 id="page-title" className="text-4xl font-extrabold tracking-tight md:text-5xl">
             Find a Ride
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
