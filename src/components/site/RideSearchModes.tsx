@@ -139,18 +139,9 @@ export function RideSearchModes({
       <form
         onSubmit={submitEasy}
         aria-label="Find a ride — Easy Mode"
-        className="rounded-3xl border border-border bg-card p-5 shadow-card md:p-7"
+        className="rounded-3xl border border-border bg-card p-5 shadow-card md:p-8"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-guest-border bg-guest-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-guest-foreground">
-            <span className="font-display tracking-[0.2em]">01</span> Easy Mode
-          </span>
-          <span className="text-xs text-muted-foreground">
-            Most Guests search this way — pickup, drop, date and seats.
-          </span>
-        </div>
-
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
           {/* Route with dotted path */}
           <div className="relative rounded-2xl border border-border bg-surface p-4">
             <span
