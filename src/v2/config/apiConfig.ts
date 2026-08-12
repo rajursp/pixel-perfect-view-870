@@ -1,0 +1,41 @@
+/**
+ * V2 API base URLs. Flip USE_PROD_API_URLS to switch every host at once.
+ * Never hardcode hosts inside feature ApiService files — import from here.
+ */
+
+type ApiBaseUrls = {
+  auth: string;
+  offer: string;
+  fareEngine: string;
+  admin: string;
+};
+
+const API_BASE_URLS_TEST: ApiBaseUrls = {
+  auth: "https://auth-server-app.azurewebsites.net",
+  offer: "https://chaloapp-server-api.azurewebsites.net",
+  fareEngine: "https://chaloapp-fe-api.azurewebsites.net",
+  admin: "https://chaloapp-test-admin-apiapp.azurewebsites.net",
+};
+
+const API_BASE_URLS_PROD: ApiBaseUrls = {
+  auth: "https://duri-prod-auth-apiapp.azurewebsites.net",
+  offer: "https://duri-prod-core-apiapp.azurewebsites.net",
+  fareEngine: "https://duri-prod-fe-apiapp.azurewebsites.net",
+  admin: "https://duri-prod-admin-apiapp.azurewebsites.net",
+};
+
+/** Single flip: false = TEST stack, true = PROD stack. */
+export const USE_PROD_API_URLS = false;
+
+const normalize = (url: string) => url.trim().replace(/\/+$/, "");
+
+const urls = USE_PROD_API_URLS ? API_BASE_URLS_PROD : API_BASE_URLS_TEST;
+
+export const AUTH_API_BASE = normalize(urls.auth);
+export const OFFER_API_BASE = normalize(urls.offer);
+export const CORE_API_BASE = OFFER_API_BASE;
+export const FARE_ENGINE_API_BASE = normalize(urls.fareEngine);
+export const ADMIN_API_BASE = normalize(urls.admin);
+
+/** Guest phone used by the universal (test) token endpoint. */
+export const GUEST_AUTH_PHONE = "9381570951";
