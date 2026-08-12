@@ -179,11 +179,10 @@ export function AppWalkthrough({
               <div className="max-w-2xl">
                 <FlowChip flow="guest">Experience the flow</FlowChip>
                 <h2 id={`${id}-title`} className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
-                  Experience Find a Ride
+                  Experience the Duri Mobile App
                 </h2>
                 <p className="mt-3 text-lg text-muted-foreground md:text-xl">
-                  Four ways to start. All four lead to the same two simple steps to confirm your seat —
-                  then your confirmation arrives on WhatsApp and SMS, ready to share.
+                  Preview easy booking, helpful reminders, real-time notifications, live trip tracking and one-tap sharing — all designed to make every ride feel effortless.
                 </p>
               </div>
             </Reveal>
