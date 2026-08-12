@@ -128,65 +128,12 @@ function FindARide() {
       <Section tone="surface" labelledBy="other-ways">
         <SectionHeading
           id="other-ways"
-          eyebrow="Ways to search"
-          title="Pick the way that fits your moment."
+          eyebrow="Ride matching"
+          title="Ranked around how you like to travel."
           flow="guest"
         />
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          All four entry points submit to the same results page, where Duri ranks rides on your
-          companion and ride preferences.
-        </p>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              n: "01",
-              t: "Easy Mode",
-              d: "Set pickup, drop, travel date and seats. The classic search, built for speed.",
-              tag: "Web & app",
-            },
-            {
-              n: "02",
-              t: "AI Mode",
-              d: "Describe your trip in plain language and Duri AI builds the search around you.",
-              tag: "Mobile app only",
-            },
-            {
-              n: "03",
-              t: "I know my Rider",
-              d: "Enter a Host's phone number to see the upcoming rides they have published.",
-              tag: "Web & app",
-            },
-            {
-              n: "04",
-              t: "I have a Ride ID",
-              d: "Got a ride ID from a Host or a confirmation? Open that exact ride instantly.",
-              tag: "Web & app",
-            },
-          ].map((c, i) => (
-            <Reveal key={c.t} delay={i * 90}>
-              <article className="group h-full rounded-2xl border border-guest-border bg-card p-6 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-raised">
-                <span className="font-display text-xs font-bold tracking-[0.24em] text-muted-foreground">
-                  {c.n}
-                </span>
-                <h3 className="mt-3 text-xl font-extrabold tracking-tight">{c.t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{c.d}</p>
-                <span className="mt-4 inline-block rounded-full border border-guest-border bg-guest-soft px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-guest-foreground">
-                  {c.tag}
-                </span>
-              </article>
-            </Reveal>
-          ))}
-        </div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild variant="guest" size="lg">
-            <a href="#search">Start searching</a>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link to="/download-app">Get the app for AI Mode</Link>
-          </Button>
-        </div>
 
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
