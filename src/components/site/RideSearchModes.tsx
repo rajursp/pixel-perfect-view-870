@@ -155,7 +155,7 @@ export function RideSearchModes({
                 </span>
                 <div className="min-w-0 flex-1">
                   <Label htmlFor="pickup" className={labelClass}>
-                    Pickup
+                    From
                   </Label>
                   <LocationAutocompleteInput
                     id="pickup"
