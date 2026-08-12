@@ -23,7 +23,10 @@ const hydrate = () => {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) memory = { pickup: null, drop: null, ...(JSON.parse(raw) as RideSearchGeography) };
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<RideSearchGeography>;
+      memory = { pickup: parsed.pickup ?? null, drop: parsed.drop ?? null };
+    }
   } catch {
     /* ignore malformed cache */
   }
