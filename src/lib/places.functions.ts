@@ -1,23 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-
-const GATEWAY_URL = "https://connector-gateway.lovable.dev/google_maps";
-
-const gatewayHeaders = () => {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
-  const mapsKey = process.env["GOOGLE_MAPS_API_KEY"];
-  if (!lovableKey || !mapsKey) throw new Error("Google Maps connector credentials are missing");
-  return {
-    Authorization: `Bearer ${lovableKey}`,
-    "X-Connection-Api-Key": mapsKey,
-  };
-};
-
-const denied = async (response: Response) => {
-  const body = await response.text();
-  console.error(`Google Maps gateway failed [${response.status}]: ${body}`);
-  throw new Error(`Google Maps request failed [${response.status}]`);
-};
+import {
+  autocompleteViaGateway,
+  placeDetailsViaGateway,
+  type AutocompleteResponse,
+  type PlaceDetailsResponse,
+} from "./places.server";
 
 export const placesAutocomplete = createServerFn({ method: "POST" })
   .inputValidator((data) =>
@@ -28,36 +16,12 @@ export const placesAutocomplete = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .handler(async ({ data }) => {
-    const res = await fetch(`${GATEWAY_URL}/places/v1/places:autocomplete`, {
-      method: "POST",
-      headers: { ...gatewayHeaders(), "Content-Type": "application/json" },
-      body: JSON.stringify({
-        input: data.input,
-        languageCode: "en",
-        regionCode: "IN",
-        includedRegionCodes: ["in"],
-        ...(data.sessionToken ? { sessionToken: data.sessionToken } : {}),
-      }),
-    });
-    if (!res.ok) await denied(res);
-    return (await res.json()) as unknown;
+  .handler(async ({ data }): Promise<AutocompleteResponse> => {
+    return await autocompleteViaGateway(data.input, data.sessionToken);
   });
 
 export const placeDetails = createServerFn({ method: "POST" })
-  .inputValidator((data) =>
-    z.object({ placeId: z.string().min(1).max(300) }).parse(data),
-  )
-  .handler(async ({ data }) => {
-    const res = await fetch(
-      `${GATEWAY_URL}/places/v1/places/${encodeURIComponent(data.placeId)}`,
-      {
-        headers: {
-          ...gatewayHeaders(),
-          "X-Goog-FieldMask": "id,displayName,formattedAddress,location,addressComponents",
-        },
-      },
-    );
-    if (!res.ok) await denied(res);
-    return (await res.json()) as unknown;
+  .inputValidator((data) => z.object({ placeId: z.string().min(1).max(300) }).parse(data))
+  .handler(async ({ data }): Promise<PlaceDetailsResponse> => {
+    return await placeDetailsViaGateway(data.placeId);
   });
