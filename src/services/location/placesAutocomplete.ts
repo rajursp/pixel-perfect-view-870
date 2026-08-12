@@ -1,12 +1,13 @@
 /**
- * Google Places API (New) autocomplete service.
- * Keys/endpoints come from src/services/config/maps.config.ts so they can be
- * replaced with production credentials without touching the UI.
+ * Location autocomplete service (Google Places API New).
  *
- * When no key is configured the service degrades gracefully to local
- * suggestions (saved locations / history), so the UI never breaks.
+ * Requests are proxied through server functions in src/lib/places.functions.ts
+ * so the API credentials never reach the browser. Keys/endpoints for a direct
+ * browser-key setup still live in src/services/config/maps.config.ts and are
+ * used as a fallback when a VITE key is provided.
  */
-import { MAPS_CONFIG, isMapsConfigured } from "@/services/config/maps.config";
+import { MAPS_CONFIG } from "@/services/config/maps.config";
+import { placeDetails, placesAutocomplete } from "@/lib/places.functions";
 import type { LocationGeography, LocationSuggestion } from "./types";
 
 type GoogleSuggestion = {
@@ -30,6 +31,21 @@ const localMatches = (query: string, pool: string[]): LocationSuggestion[] => {
     }));
 };
 
+const mapSuggestions = (suggestions: GoogleSuggestion[]): LocationSuggestion[] =>
+  suggestions
+    .map((s) => s.placePrediction)
+    .filter((p): p is NonNullable<GoogleSuggestion["placePrediction"]> => Boolean(p?.placeId))
+    .slice(0, MAPS_CONFIG.maxSuggestions)
+    .map((p) => ({
+      placeId: p.placeId as string,
+      primary: p.structuredFormat?.mainText?.text ?? p.text?.text ?? "",
+      ...(p.structuredFormat?.secondaryText?.text
+        ? { secondary: p.structuredFormat.secondaryText.text }
+        : {}),
+      description: p.text?.text ?? p.structuredFormat?.mainText?.text ?? "",
+      source: "google" as const,
+    }));
+
 export async function fetchLocationSuggestions(
   query: string,
   options: { sessionToken?: string; localPool?: string[]; signal?: AbortSignal } = {},
@@ -38,45 +54,16 @@ export async function fetchLocationSuggestions(
   if (trimmed.length < MAPS_CONFIG.minQueryLength) return [];
 
   const local = localMatches(trimmed, options.localPool ?? []);
-  if (!isMapsConfigured()) return local;
 
   try {
-    const res = await fetch(MAPS_CONFIG.endpoints.autocomplete, {
-      method: "POST",
-      ...(options.signal ? { signal: options.signal } : {}),
-      headers: {
-        "Content-Type": "application/json",
-        "X-Goog-Api-Key": MAPS_CONFIG.browserKey,
-      },
-      body: JSON.stringify({
+    const data = await placesAutocomplete({
+      data: {
         input: trimmed,
-        languageCode: MAPS_CONFIG.region.languageCode,
-        regionCode: MAPS_CONFIG.region.regionCode,
-        includedRegionCodes: MAPS_CONFIG.region.includedRegionCodes,
         ...(options.sessionToken ? { sessionToken: options.sessionToken } : {}),
-      }),
+      },
+      ...(options.signal ? { signal: options.signal } : {}),
     });
-
-    if (!res.ok) {
-      console.error(`Places autocomplete failed [${res.status}]: ${await res.text()}`);
-      return local;
-    }
-
-    const data = (await res.json()) as { suggestions?: GoogleSuggestion[] };
-    const mapped = (data.suggestions ?? [])
-      .map((s) => s.placePrediction)
-      .filter((p): p is NonNullable<GoogleSuggestion["placePrediction"]> => Boolean(p?.placeId))
-      .slice(0, MAPS_CONFIG.maxSuggestions)
-      .map((p) => ({
-        placeId: p.placeId as string,
-        primary: p.structuredFormat?.mainText?.text ?? p.text?.text ?? "",
-        ...(p.structuredFormat?.secondaryText?.text
-          ? { secondary: p.structuredFormat.secondaryText.text }
-          : {}),
-        description: p.text?.text ?? p.structuredFormat?.mainText?.text ?? "",
-        source: "google" as const,
-      }));
-
+    const mapped = mapSuggestions((data?.suggestions ?? []) as GoogleSuggestion[]);
     return mapped.length ? mapped : local;
   } catch (err) {
     if ((err as Error)?.name === "AbortError") return [];
@@ -111,36 +98,21 @@ export async function fetchLocationGeography(
     capturedAt: new Date().toISOString(),
   };
 
-  if (suggestion.source !== "google" || !isMapsConfigured()) return base;
+  if (suggestion.source !== "google") return base;
 
   try {
-    const res = await fetch(MAPS_CONFIG.endpoints.placeDetails(suggestion.placeId), {
+    const data = await placeDetails({
+      data: { placeId: suggestion.placeId },
       ...(options.signal ? { signal: options.signal } : {}),
-      headers: {
-        "X-Goog-Api-Key": MAPS_CONFIG.browserKey,
-        "X-Goog-FieldMask": MAPS_CONFIG.fieldMasks.placeDetails,
-      },
     });
-
-    if (!res.ok) {
-      console.error(`Place details failed [${res.status}]: ${await res.text()}`);
-      return base;
-    }
-
-    const data = (await res.json()) as {
-      displayName?: { text?: string };
-      formattedAddress?: string;
-      location?: { latitude?: number; longitude?: number };
-      addressComponents?: AddressComponent[];
-    };
-    const comps = data.addressComponents ?? [];
+    const comps = (data?.addressComponents ?? []) as AddressComponent[];
 
     return {
       ...base,
-      label: data.displayName?.text ?? base.label,
-      formattedAddress: data.formattedAddress ?? base.formattedAddress,
-      lat: data.location?.latitude ?? null,
-      lng: data.location?.longitude ?? null,
+      label: data?.displayName?.text ?? base.label,
+      formattedAddress: data?.formattedAddress ?? base.formattedAddress,
+      lat: data?.location?.latitude ?? null,
+      lng: data?.location?.longitude ?? null,
       city: pick(comps, "locality") ?? pick(comps, "administrative_area_level_2"),
       state: pick(comps, "administrative_area_level_1"),
       country: pick(comps, "country"),
