@@ -25,7 +25,7 @@ const API_BASE_URLS_PROD: ApiBaseUrls = {
 };
 
 /** Single flip: false = TEST stack, true = PROD stack. */
-export const USE_PROD_API_URLS = true;
+export const USE_PROD_API_URLS = false;
 
 const normalize = (url: string) => url.trim().replace(/\/+$/, "");
 
