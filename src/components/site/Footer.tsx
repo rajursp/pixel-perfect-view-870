@@ -38,7 +38,7 @@ const whatsappUrl =
 export function Footer() {
   return (
     <footer className="bg-footer text-footer-foreground">
-      <div className="container-duri grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
+      <div className="container-duri grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-6">
         <div className="lg:col-span-2">
           <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
           <p className="mt-4 max-w-sm text-sm text-footer-muted">
@@ -166,6 +166,16 @@ export function Footer() {
             <li><Link to="/legal/privacy" className="hover:text-footer-foreground">Privacy Policy</Link></li>
             <li><Link to="/legal/cancellation" className="hover:text-footer-foreground">Cancellation Policy</Link></li>
             <li><Link to="/download-app" className="hover:text-footer-foreground">Download the app</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Resources" className="text-sm">
+          <h2 className="font-semibold">Resources</h2>
+          <ul className="mt-3 space-y-2 text-footer-muted">
+            <li><Link to="/find-a-ride-faqs" className="hover:text-footer-foreground">Find a Ride FAQs</Link></li>
+            <li><Link to="/how-duri-works" className="hover:text-footer-foreground">How Duri Works</Link></li>
+            <li><Link to="/safety" className="hover:text-footer-foreground">Safety guidelines</Link></li>
+            <li><Link to="/help" className="hover:text-footer-foreground">Help centre</Link></li>
           </ul>
         </nav>
       </div>

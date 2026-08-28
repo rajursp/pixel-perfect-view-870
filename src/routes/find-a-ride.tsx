@@ -15,6 +15,7 @@ import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
 
 import { Button } from "@/components/ui/button";
 import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
+import { topFindRideFaqs } from "@/lib/find-ride-faqs";
 
 
 type FindSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
@@ -46,21 +47,6 @@ export const Route = createFileRoute("/find-a-ride")({
   }),
   component: FindARide,
 });
-
-const faqs = [
-  {
-    q: "Do I need the Duri app to find a ride?",
-    a: "No. Searching rides, opening ride details and completing a web-supported booking all work in the browser. The app adds push notifications and live trip communication.",
-  },
-  {
-    q: "What does the fare on a ride mean?",
-    a: "It is a per-seat cost contribution towards the Host's travel costs, such as fuel and tolls. Duri supports private cost sharing, not commercial hire.",
-  },
-  {
-    q: "What if there is no ride on my route?",
-    a: "Create a ride request with your route, date, time window and seats so Hosts travelling that corridor can see the demand.",
-  },
-];
 
 function FindARide() {
   const search = Route.useSearch();
@@ -233,7 +219,20 @@ function FindARide() {
         </ul>
       </Section>
 
-      <FaqSection faqs={faqs} title="Finding a ride — FAQs" id="find-faqs" />
+      <FaqSection faqs={topFindRideFaqs} title="Finding a ride — top questions" id="find-faqs" />
+
+      <Section labelledBy="more-faqs-title">
+        <SectionHeading
+          id="more-faqs-title"
+          eyebrow="Answers"
+          title="More Find a Ride questions"
+          description="AI search, seat selection, verified Hosts, payments, insurance, cancellation windows and daily commute rides — all answered on the dedicated FAQs page."
+        />
+        <Button asChild variant="guest" className="mt-6">
+          <Link to="/find-a-ride-faqs">View all Find a Ride FAQs</Link>
+        </Button>
+      </Section>
+
     </>
   );
 }
