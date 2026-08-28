@@ -140,6 +140,7 @@ export function AppWalkthrough({
   id?: string;
 }) {
   const [index, setIndex] = useState(0);
+  const [prevIndex, setPrevIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [dir, setDir] = useState(1);
   const total = steps.length;
