@@ -93,8 +93,8 @@ function localEstimate(input: FareEstimateInput): FareEstimateResult {
 /** Keeps the "Calculate fare" action responsive even if the fare engine stalls. */
 const FARE_TIMEOUT_MS = 8000;
 
-export async function requestFareEstimate(input: FareEstimateInput): Promise<FareEstimateResult> {
-  try {
+async function fetchEngineFare(input: FareEstimateInput): Promise<FareEstimateResult> {
+  {
     const { accessToken } = await requestUniversalToken();
     const res = await fetch(`${FARE_ENGINE_API_BASE}${OFFER_RIDE_PATHS.fareEstimate}`, {
       signal: AbortSignal.timeout(FARE_TIMEOUT_MS),
