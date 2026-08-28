@@ -166,7 +166,11 @@ export function AppWalkthrough({
   const phases: Phase[] = ["modes", "confirm", "notify"];
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="overflow-hidden bg-surface py-10 md:py-16">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="overflow-hidden border-y border-guest-border/40 bg-gradient-to-b from-guest-soft/80 via-background to-background py-20 md:py-28"
+    >
       <div className="container-duri">
         <div
           className="grid items-start gap-8 lg:grid-cols-[1fr_320px] lg:gap-16"
@@ -177,12 +181,12 @@ export function AppWalkthrough({
           <div className="order-2 lg:order-1">
             <Reveal>
               <div className="max-w-2xl">
-                <FlowChip flow="guest">Experience the flow</FlowChip>
+                <FlowChip flow="guest">App walkthrough</FlowChip>
                 <h2 id={`${id}-title`} className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
-                  Experience the Duri Mobile App
+                  Experience the Duri Booking Flow
                 </h2>
                 <p className="mt-3 text-lg text-muted-foreground md:text-xl">
-                  Preview easy booking, helpful reminders, real-time notifications, live trip tracking and one-tap sharing — all designed to make every ride feel effortless.
+                  Step through real app screens to see exactly how a ride is booked — from choosing a search mode to receiving your confirmation.
                 </p>
               </div>
             </Reveal>
