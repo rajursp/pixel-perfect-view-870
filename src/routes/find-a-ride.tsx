@@ -13,7 +13,7 @@ import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
 import { SuggestedRoutes } from "@/components/site/SuggestedRoutes";
-import { FaqGraphic } from "@/components/site/FaqGraphic";
+import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 
 import { Button } from "@/components/ui/button";
 import {
