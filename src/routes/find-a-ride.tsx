@@ -15,6 +15,7 @@ import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
 
 import { Button } from "@/components/ui/button";
 import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
+import { topFindRideFaqs } from "@/lib/find-ride-faqs";
 
 
 type FindSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
