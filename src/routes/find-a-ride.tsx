@@ -48,21 +48,6 @@ export const Route = createFileRoute("/find-a-ride")({
   component: FindARide,
 });
 
-const faqs = [
-  {
-    q: "Do I need the Duri app to find a ride?",
-    a: "No. Searching rides, opening ride details and completing a web-supported booking all work in the browser. The app adds push notifications and live trip communication.",
-  },
-  {
-    q: "What does the fare on a ride mean?",
-    a: "It is a per-seat cost contribution towards the Host's travel costs, such as fuel and tolls. Duri supports private cost sharing, not commercial hire.",
-  },
-  {
-    q: "What if there is no ride on my route?",
-    a: "Create a ride request with your route, date, time window and seats so Hosts travelling that corridor can see the demand.",
-  },
-];
-
 function FindARide() {
   const search = Route.useSearch();
   return (
