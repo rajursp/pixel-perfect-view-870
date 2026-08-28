@@ -3,8 +3,8 @@ import { ShieldCheck, Zap, PiggyBank } from "lucide-react";
 import {
   Breadcrumbs,
   Disclaimer,
-  FaqSection,
   FlowChip,
+  JsonLd,
   Section,
   SectionHeading,
 } from "@/components/site/Bits";
@@ -12,8 +12,16 @@ import { Reveal } from "@/components/site/Reveal";
 import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
+import { SuggestedRoutes } from "@/components/site/SuggestedRoutes";
+import { FaqGraphic } from "@/components/site/FaqGraphic";
 
 import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
 import { topFindRideFaqs } from "@/lib/find-ride-faqs";
 
@@ -175,62 +183,59 @@ function FindARide() {
 
 
 
-      <Section labelledBy="routes-title">
+      <Section tone="surface" labelledBy="routes-title" className="border-t border-border">
         <SectionHeading
           id="routes-title"
-          title="Intercity Ridesharing"
-          description="Suggested from your profile — travel history, saved locations and recent searches."
+          eyebrow="Your routes"
+          title="Ridesharing & Daily Commute routes, picked for you"
           flow="guest"
         />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {intercityRoutes.map((r) => (
-            <li key={r.slug}>
-              <Link
-                to="/rideshare/$route"
-                params={{ route: r.slug }}
-                className="block rounded-xl border border-guest-border bg-card px-5 py-4 text-sm font-medium shadow-card transition-all duration-500 hover:-translate-y-0.5 hover:bg-accent"
-              >
-                {r.from} → {r.to} carpool
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <SuggestedRoutes intercity={intercityRoutes} commute={commuteRoutes} />
       </Section>
 
-      <Section tone="surface" labelledBy="commute-routes-title">
-        <SectionHeading
-          id="commute-routes-title"
-          title="Daily Commutes"
-          description="Auto-filled from your home and office locations and weekly schedule."
-          flow="commute"
+      <Section labelledBy="find-faqs-title" id="find-faqs" className="border-t border-border">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
+          <div>
+            <SectionHeading
+              id="find-faqs-title"
+              eyebrow="Answers"
+              title="Finding a ride — top questions"
+            />
+            <Accordion type="single" collapsible className="mt-8">
+              {topFindRideFaqs.map((f) => (
+                <AccordionItem key={f.q} value={f.q}>
+                  <AccordionTrigger className="text-left text-base font-semibold">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+            <Button asChild variant="guest" className="mt-8">
+              <Link to="/find-a-ride-faqs">View all Find a Ride FAQs</Link>
+            </Button>
+          </div>
+          <Reveal delay={120}>
+            <FaqGraphic />
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              AI search, seat selection, verified Hosts, payments, insurance, cancellation windows
+              and daily commute rides — all answered on the dedicated FAQs page.
+            </p>
+          </Reveal>
+        </div>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: topFindRideFaqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }}
         />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {commuteRoutes.map((r) => (
-            <li key={r.slug}>
-              <Link
-                to="/rideshare/$route"
-                params={{ route: r.slug }}
-                className="block rounded-xl border border-border bg-card px-5 py-4 text-sm font-medium shadow-card transition-all duration-500 hover:-translate-y-0.5 hover:bg-accent"
-              >
-                {r.from} → {r.to} commute
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <FaqSection faqs={topFindRideFaqs} title="Finding a ride — top questions" id="find-faqs" />
-
-      <Section labelledBy="more-faqs-title">
-        <SectionHeading
-          id="more-faqs-title"
-          eyebrow="Answers"
-          title="More Find a Ride questions"
-          description="AI search, seat selection, verified Hosts, payments, insurance, cancellation windows and daily commute rides — all answered on the dedicated FAQs page."
-        />
-        <Button asChild variant="guest" className="mt-6">
-          <Link to="/find-a-ride-faqs">View all Find a Ride FAQs</Link>
-        </Button>
       </Section>
 
     </>
