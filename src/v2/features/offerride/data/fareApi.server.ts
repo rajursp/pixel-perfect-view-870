@@ -139,6 +139,17 @@ async function fetchEngineFare(input: FareEstimateInput): Promise<FareEstimateRe
       source: "fare-engine",
       note: "Suggested per-seat cost contribution from the Duri fare engine.",
     };
+  }
+}
+
+export async function requestFareEstimate(input: FareEstimateInput): Promise<FareEstimateResult> {
+  try {
+    return await Promise.race([
+      fetchEngineFare(input),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Fare engine timed out")), FARE_TIMEOUT_MS),
+      ),
+    ]);
   } catch (error) {
     console.error("Fare engine unavailable, using local estimate:", error);
     return localEstimate(input);
