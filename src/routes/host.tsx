@@ -1,36 +1,52 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Car, Coins, ShieldCheck, Users } from "lucide-react";
 import {
-  AnswerBlock,
+  Car,
+  Coins,
+  Leaf,
+  ShieldCheck,
+  Users,
+  BellRing,
+  CalendarCheck,
+  MapPinned,
+} from "lucide-react";
+import {
   AppPromo,
   Breadcrumbs,
   Disclaimer,
-  FaqSection,
   FlowChip,
-  PhoneMockup,
+  JsonLd,
   Section,
   SectionHeading,
 } from "@/components/site/Bits";
+import { Reveal } from "@/components/site/Reveal";
+import { OfferRideForm } from "@/components/site/OfferRideForm";
+import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import heroImage from "@/assets/city-night.jpg";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 
 export const Route = createFileRoute("/host")({
   head: () => ({
     meta: [
-      { title: "Offer a Ride — Become a Duri Host & Share Fuel Costs" },
+      { title: "Offer a Ride — Become a Duri Host & Share Travel Costs" },
       {
         name: "description",
         content:
-          "Share empty seats on journeys you already make. Publish a ride, set a per-seat cost contribution, choose instant booking or approval, and travel together on Duri.",
+          "Publish the journey you're already driving, share empty seats with verified Guests and calculate a fair per-seat cost contribution in one tap on Duri.",
       },
       { property: "og:title", content: "Offer a Ride — Duri Host" },
       {
         property: "og:description",
-        content: "Publish your journey, share empty car seats and share travel costs as a Duri Host.",
+        content:
+          "Publish your route, share empty car seats with verified Guests and split travel costs as a Duri Host.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/host" }],
   }),
@@ -43,16 +59,39 @@ const faqs = [
     a: "Hosts are private vehicle owners or ride providers sharing seats on journeys they are already making. Verification requirements apply to applicable users, including vehicle and licence details where required.",
   },
   {
+    q: "How is the cost contribution per seat calculated?",
+    a: "Tap Calculate fare after choosing your route. Duri suggests an illustrative per-seat contribution based on the route distance and shared travel costs. You can always edit the amount before publishing.",
+  },
+  {
     q: "Is hosting a commercial service?",
     a: "No. Duri supports private cost sharing between co-travellers rather than commercial hire or profit-making transport.",
   },
+];
+
+const steps = [
   {
-    q: "How is the cost contribution decided?",
-    a: "You set a per-seat contribution towards your travel costs. The commute calculator can suggest an illustrative per-seat figure based on distance, mileage and fuel price you enter.",
+    n: "01",
+    icon: MapPinned,
+    t: "Publish your route",
+    d: "Add where you're starting from and heading to — pickup suggestions appear as you type.",
   },
   {
-    q: "Do I need the app to host?",
-    a: "Publishing basics work on the web, but Host actions such as trip management, live communication, delay alerts and Guest approvals are app-first.",
+    n: "02",
+    icon: Coins,
+    t: "Calculate the fare",
+    d: "One tap suggests a fair per-seat cost contribution for your distance. Edit it if you like.",
+  },
+  {
+    n: "03",
+    icon: CalendarCheck,
+    t: "Choose who travels",
+    d: "Instant booking for speed, or approve each Guest request yourself before the seat is confirmed.",
+  },
+  {
+    n: "04",
+    icon: BellRing,
+    t: "Drive together",
+    d: "Manage approvals, messages and delay alerts from the Duri app while you're on the road.",
   },
 ];
 
@@ -60,109 +99,72 @@ function HostPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Offer a Ride" }]} />
-      <Section labelledBy="page-title" image={heroImage}>
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-          <div>
-            <FlowChip flow="host">Host flow</FlowChip>
-            <h1 id="page-title" className="mt-4 text-4xl font-extrabold md:text-5xl">
-              Share empty seats on the journey you're already making
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Publish your route once, choose how many seats you can share, and let verified Guests
-              travel with you while contributing to your travel costs.
-            </p>
 
-            <form
-              className="mt-8 rounded-2xl border border-host-border bg-card p-6 shadow-raised"
-              aria-label="Publish a ride"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <h2 className="text-lg font-semibold">Publish a ride</h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <Label htmlFor="h-from">Starting point</Label>
-                  <Input id="h-from" className="mt-1.5 h-11" placeholder="Hyderabad" />
-                </div>
-                <div>
-                  <Label htmlFor="h-to">Destination</Label>
-                  <Input id="h-to" className="mt-1.5 h-11" placeholder="Vijayawada" />
-                </div>
-                <div>
-                  <Label htmlFor="h-date">Date</Label>
-                  <Input id="h-date" type="date" className="mt-1.5 h-11" />
-                </div>
-                <div>
-                  <Label htmlFor="h-time">Departure time</Label>
-                  <Input id="h-time" type="time" className="mt-1.5 h-11" />
-                </div>
-                <div>
-                  <Label htmlFor="h-vehicle">Vehicle</Label>
-                  <Input id="h-vehicle" className="mt-1.5 h-11" placeholder="Maruti Ciaz" />
-                </div>
-                <div>
-                  <Label htmlFor="h-seats">Seats to share</Label>
-                  <Input id="h-seats" type="number" min={1} max={6} className="mt-1.5 h-11" />
-                </div>
-                <div>
-                  <Label htmlFor="h-fare">Cost contribution per seat (₹)</Label>
-                  <Input id="h-fare" type="number" min={0} className="mt-1.5 h-11" />
-                </div>
-                <div>
-                  <Label htmlFor="h-prefs">Ride preferences</Label>
-                  <Input id="h-prefs" className="mt-1.5 h-11" placeholder="No smoking, 1 bag" />
-                </div>
-                <div className="sm:col-span-2">
-                  <Label htmlFor="h-notes">Notes for Guests</Label>
-                  <Textarea
-                    id="h-notes"
-                    className="mt-1.5"
-                    rows={3}
-                    placeholder="Pickup near ORR exit 12, short break at midpoint."
-                  />
-                </div>
-              </div>
-              <Button type="submit" variant="host" size="lg" className="mt-6" disabled>
-                Publish ride
-              </Button>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Publishing is disabled in this preview because no ride backend is connected. Host
-                verification is required before a ride can go live.
-              </p>
-            </form>
-          </div>
-
-          <div className="space-y-6">
-            <PhoneMockup
-              title="Host trip management"
-              lines={["2 seat requests to approve", "Guest verification status", "Notify Guests of a delay"]}
-            />
-            <div className="rounded-xl border border-border bg-surface p-5 text-sm text-muted-foreground">
-              Host actions such as approving Guests, live trip communication and delay alerts are
-              app-first so you can manage a ride while travelling.
-            </div>
-          </div>
+      <Section labelledBy="page-title">
+        <div className="max-w-2xl">
+          <FlowChip flow="host">Host flow</FlowChip>
+          <h1 id="page-title" className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
+            Offer a Ride
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Share the empty seats on the journey you're already making. Publish once, calculate a fair
+            per-seat contribution, and travel greener with verified co-travellers.
+          </p>
         </div>
-      </Section>
 
-      <Section tone="surface" labelledBy="why-host">
-        <SectionHeading
-          id="why-host"
-          eyebrow="Why host"
-          title="Share the cost, not the hassle"
-          flow="host"
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-stretch">
+          <OfferRideForm id="publish" />
+          <GreenMobilityAside className="hidden lg:flex" />
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
-            { icon: Coins, title: "Share travel costs", body: "Guests contribute towards fuel and tolls on a trip you were already making." },
-            { icon: Users, title: "Verified co-travellers", body: "Verification requirements apply to applicable users on both sides." },
-            { icon: ShieldCheck, title: "Control who travels", body: "Choose instant booking or approve each Guest request yourself." },
-            { icon: Car, title: "Fewer empty seats", body: "Every shared seat means one less car on the same route." },
+            {
+              icon: Coins,
+              title: "Share travel costs",
+              body: "Guests contribute towards fuel and tolls on a trip you were already driving.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Control who travels",
+              body: "Choose instant booking or approve every Guest request yourself.",
+            },
+            {
+              icon: Leaf,
+              title: "Greener kilometres",
+              body: "Every shared seat means one less car on the same route.",
+            },
           ].map((c) => (
             <article key={c.title} className="rounded-xl border border-host-border bg-host-soft p-6">
               <c.icon aria-hidden="true" className="size-6 text-host" />
-              <h3 className="mt-3 font-semibold">{c.title}</h3>
-              <p className="mt-2 text-sm">{c.body}</p>
+              <h2 className="mt-3 font-semibold">{c.title}</h2>
+              <p className="mt-2 text-sm text-foreground/80">{c.body}</p>
             </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="surface" labelledBy="host-steps" className="border-t border-border">
+        <SectionHeading
+          id="host-steps"
+          eyebrow="How hosting works"
+          title="Four steps from empty seat to shared journey."
+          flow="host"
+        />
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <Reveal key={s.n} delay={i * 90}>
+              <div className="h-full rounded-3xl border border-border bg-card p-6 shadow-card transition-transform duration-500 hover:-translate-y-1">
+                <span className="flex items-center gap-2 text-host">
+                  <s.icon aria-hidden="true" className="size-5" />
+                  <span className="font-display text-[0.65rem] font-bold tracking-[0.24em] opacity-70">
+                    {s.n}
+                  </span>
+                </span>
+                <h3 className="mt-3 text-lg font-extrabold tracking-tight">{s.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
         <Disclaimer>
@@ -171,37 +173,155 @@ function HostPage() {
         </Disclaimer>
       </Section>
 
-      <Section labelledBy="host-answers">
-        <SectionHeading id="host-answers" title="Hosting, answered directly" flow="host" />
+      <Section labelledBy="host-value" className="border-t border-border">
+        <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+          <Reveal>
+            <div className="h-full rounded-3xl border border-border bg-card p-8 shadow-card">
+              <FlowChip flow="host">Fair by design</FlowChip>
+              <h2
+                id="host-value"
+                className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl"
+              >
+                A per-seat figure you can stand behind
+              </h2>
+              <p className="mt-3 max-w-xl text-muted-foreground">
+                Duri suggests the contribution instead of leaving you to guess — so Guests see a
+                consistent price and you recover a fair share of what the trip actually costs.
+              </p>
+              <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+                {[
+                  { t: "Distance aware", d: "Calculated from your published route." },
+                  { t: "Seat aware", d: "Scaled to the seats you choose to share." },
+                  { t: "Always editable", d: "Adjust the amount before you publish." },
+                ].map((o) => (
+                  <div
+                    key={o.t}
+                    className="rounded-xl border border-host-border bg-host-soft p-4 transition-transform duration-500 hover:-translate-y-1"
+                  >
+                    <dt className="text-sm font-bold">{o.t}</dt>
+                    <dd className="mt-1 text-xs text-foreground/75">{o.d}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-border bg-foreground p-8 text-background shadow-raised">
+              <div>
+                <span className="font-display text-xs font-bold tracking-[0.24em] opacity-70">
+                  DRIVING THE SAME ROUTE DAILY?
+                </span>
+                <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">
+                  Host a daily commute once, repeat all week.
+                </h3>
+                <p className="mt-3 text-sm opacity-80">
+                  Set your home and office route, departure and return times and weekly schedule —
+                  Duri matches regular commuters travelling your corridor.
+                </p>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild variant="secondary" className="w-fit">
+                  <Link to="/daily-commute">Host a daily commute</Link>
+                </Button>
+                <Button asChild variant="ridesOutline" className="w-fit">
+                  <Link to="/commute-calculator">Open the commute calculator</Link>
+                </Button>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section tone="surface" labelledBy="host-trust" className="border-t border-border">
+        <SectionHeading
+          id="host-trust"
+          eyebrow="Trust & safety"
+          title="Verified co-travellers, every trip"
+          flow="host"
+        />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          <AnswerBlock question="What is a Duri Host?">
-            A Host is a vehicle owner or ride giver who shares empty seats on their own journey with
-            Guests as co-travellers.
-          </AnswerBlock>
-          <AnswerBlock question="Can I host a daily commute?">
-            Yes. Set your home and office route, departure and return times and weekly schedule in the
-            Daily Commute flow.
-          </AnswerBlock>
-          <AnswerBlock question="How do I estimate a fair seat cost?">
-            Use the commute calculator in Host mode to see an illustrative per-seat contribution based
-            on your route, mileage and fuel price.
-          </AnswerBlock>
+          {[
+            {
+              icon: Users,
+              title: "Guest verification",
+              body: "Verification requirements apply to applicable users on both sides of the trip.",
+            },
+            {
+              icon: Car,
+              title: "Vehicle details",
+              body: "Publish the vehicle you're driving so Guests know exactly what to look for.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Tracked trips",
+              body: "Live tracking and trip communication are available for supported rides.",
+            },
+          ].map((c) => (
+            <article key={c.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
+              <c.icon aria-hidden="true" className="size-6 text-host" />
+              <h3 className="mt-3 font-semibold">{c.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{c.body}</p>
+            </article>
+          ))}
         </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild variant="host">
-            <Link to="/commute-calculator">Open the commute calculator</Link>
-          </Button>
-          <Button asChild variant="ridesOutline">
-            <Link to="/daily-commute">Host a daily commute</Link>
-          </Button>
+      </Section>
+
+      <Section labelledBy="host-faqs-title" id="host-faqs" className="border-t border-border">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.85fr]">
+          <div>
+            <SectionHeading
+              id="host-faqs-title"
+              eyebrow="Help centre"
+              title="Hosting questions, answered"
+              flow="host"
+            />
+            <Accordion type="single" collapsible className="mt-8">
+              {faqs.map((f) => (
+                <AccordionItem key={f.q} value={f.q}>
+                  <AccordionTrigger className="text-left text-base font-semibold">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+            <Button asChild variant="host" className="mt-8">
+              <Link to="/help">Visit the help centre</Link>
+            </Button>
+          </div>
+          <Reveal delay={120}>
+            <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-card p-4 shadow-card">
+              <img
+                src={faqHelpIllustration}
+                alt="Help and FAQs illustration showing a phone with questions, chat bubbles, a shield and a location pin"
+                width={1024}
+                height={1024}
+                loading="lazy"
+                className="rounded-2xl"
+              />
+            </div>
+          </Reveal>
         </div>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }}
+        />
       </Section>
 
       <AppPromo
         heading="Manage your hosted rides in the Duri app"
         body="Approvals, Guest messaging, delay alerts and live trip status are app-first Host actions."
       />
-      <FaqSection faqs={faqs} title="Hosting — FAQs" id="host-faqs" />
     </>
   );
 }
