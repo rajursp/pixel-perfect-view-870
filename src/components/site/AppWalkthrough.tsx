@@ -149,6 +149,7 @@ export function AppWalkthrough({
   const go = useCallback(
     (next: number) => {
       setDir(next > index || (index === total - 1 && next === 0) ? 1 : -1);
+      setPrevIndex(index);
       setIndex(((next % total) + total) % total);
     },
     [index, total],
