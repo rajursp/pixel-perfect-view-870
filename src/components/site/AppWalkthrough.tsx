@@ -326,15 +326,22 @@ export function AppWalkthrough({
                             "absolute inset-0 h-full w-full object-contain transition-all duration-[850ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
                             i === index
                               ? "translate-x-0 scale-100 opacity-100"
-                              : cn(
-                                  "pointer-events-none opacity-0",
-                                  // Classic mobile nav: forward pushes next screen in
-                                  // from the right while the old one drifts left (and
-                                  // slightly parallax-scaled), reverse does the opposite.
-                                  dir === 1
-                                    ? "-translate-x-[12%] scale-[0.96]"
-                                    : "translate-x-[12%] scale-[0.96]",
-                                ),
+                              : i === prevIndex
+                                ? cn(
+                                    "pointer-events-none opacity-0",
+                                    // Outgoing screen drifts out opposite the
+                                    // navigation direction (iOS-style push).
+                                    dir === 1
+                                      ? "-translate-x-[14%] scale-[0.96]"
+                                      : "translate-x-[14%] scale-[0.96]",
+                                  )
+                                : cn(
+                                    "pointer-events-none opacity-0",
+                                    // Incoming screen waits at the enter edge.
+                                    dir === 1
+                                      ? "translate-x-[14%] scale-[0.98]"
+                                      : "-translate-x-[14%] scale-[0.98]",
+                                  ),
                           )}
                           style={{ zIndex: i === index ? 2 : 1 }}
                         />
