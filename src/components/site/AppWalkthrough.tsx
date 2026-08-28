@@ -286,38 +286,65 @@ export function AppWalkthrough({
             </div>
           </div>
 
-          {/* Right: one phone, screens crossfading inside it */}
+          {/* Right: one glass phone, screens sliding like real app navigation */}
           <div className="order-1 w-full pt-1 lg:order-2 [perspective:1600px]">
-            <div className="mx-auto w-[min(300px,100%)] transition-transform duration-700 ease-out [transform:rotateY(-9deg)_rotateX(3deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)]">
-              <div className="relative rounded-[3rem] border border-foreground/15 bg-gradient-to-b from-foreground/95 to-foreground/80 p-3 shadow-raised">
-                <div className="pointer-events-none absolute inset-0 rounded-[3rem] bg-gradient-to-tr from-background/0 via-background/20 to-background/0 opacity-40" />
-                <div className="relative overflow-hidden rounded-[2.4rem] bg-background">
-                  <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-foreground/90" />
-                  <div className="relative aspect-[620/1343] w-full">
-                    {steps.map((s, i) => (
-                      <img
-                        key={s.step}
-                        src={s.src}
-                        alt={`Duri app — ${s.title}`}
-                        loading={i === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                        width={620}
-                        height={1343}
-                        aria-hidden={i !== index}
-                        className={cn(
-                          "absolute inset-0 h-full w-full object-contain transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
-                          i === index
-                            ? "translate-x-0 scale-100 opacity-100 blur-0"
-                            : cn(
-                                "scale-[1.03] opacity-0 blur-[3px]",
-                                dir === 1 ? "translate-x-4" : "-translate-x-4",
-                              ),
-                        )}
-                      />
-                    ))}
+            <div className="group mx-auto w-[min(300px,100%)] transition-transform duration-700 ease-out [transform:rotateY(-9deg)_rotateX(3deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)]">
+              {/* Floating glow behind the device */}
+              <div className="absolute left-1/2 top-1/2 -z-10 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-guest/25 blur-3xl transition-opacity duration-700 group-hover:opacity-80" />
+
+              {/* Glass halo ring */}
+              <div className="relative rounded-[3.4rem] bg-gradient-to-br from-foreground/30 via-foreground/10 to-foreground/30 p-[1.5px] shadow-raised">
+                {/* Device body */}
+                <div className="relative rounded-[3.3rem] bg-gradient-to-b from-foreground/95 to-foreground/80 p-3">
+                  {/* Side buttons */}
+                  <div className="absolute -left-[2px] top-24 h-8 w-[3px] rounded-l-md bg-foreground/70" />
+                  <div className="absolute -left-[2px] top-36 h-12 w-[3px] rounded-l-md bg-foreground/70" />
+                  <div className="absolute -right-[2px] top-28 h-16 w-[3px] rounded-r-md bg-foreground/70" />
+
+                  {/* Moving glass sheen */}
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[3.3rem]">
+                    <div className="absolute -inset-y-10 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-[1600ms] ease-out group-hover:translate-x-[220%]" />
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 rounded-[3.3rem] bg-gradient-to-tr from-background/0 via-background/20 to-background/0 opacity-40" />
+
+                  <div className="relative overflow-hidden rounded-[2.4rem] bg-background ring-1 ring-white/20">
+                    <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-foreground/90" />
+                    <div className="relative aspect-[620/1343] w-full">
+                      {steps.map((s, i) => (
+                        <img
+                          key={s.step}
+                          src={s.src}
+                          alt={`Duri app — ${s.title}`}
+                          loading={i === 0 ? "eager" : "lazy"}
+                          decoding="async"
+                          width={620}
+                          height={1343}
+                          aria-hidden={i !== index}
+                          className={cn(
+                            "absolute inset-0 h-full w-full object-contain transition-all duration-[850ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+                            i === index
+                              ? "translate-x-0 scale-100 opacity-100"
+                              : cn(
+                                  "pointer-events-none opacity-0",
+                                  // Classic mobile nav: forward pushes next screen in
+                                  // from the right while the old one drifts left (and
+                                  // slightly parallax-scaled), reverse does the opposite.
+                                  dir === 1
+                                    ? "-translate-x-[12%] scale-[0.96]"
+                                    : "translate-x-[12%] scale-[0.96]",
+                                ),
+                          )}
+                          style={{ zIndex: i === index ? 2 : 1 }}
+                        />
+                      ))}
+                    </div>
+                    {/* Subtle bottom home-indicator */}
+                    <div className="absolute bottom-1.5 left-1/2 z-10 h-1 w-24 -translate-x-1/2 rounded-full bg-foreground/25" />
                   </div>
                 </div>
               </div>
+
+              {/* Floor shadow */}
               <div className="mx-auto mt-6 h-6 w-3/4 rounded-[50%] bg-foreground/15 blur-xl" />
             </div>
           </div>
