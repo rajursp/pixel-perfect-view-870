@@ -233,7 +233,20 @@ function FindARide() {
         </ul>
       </Section>
 
-      <FaqSection faqs={faqs} title="Finding a ride — FAQs" id="find-faqs" />
+      <FaqSection faqs={topFindRideFaqs} title="Finding a ride — top questions" id="find-faqs" />
+
+      <Section labelledBy="more-faqs-title">
+        <SectionHeading
+          id="more-faqs-title"
+          eyebrow="Answers"
+          title="More Find a Ride questions"
+          description="AI search, seat selection, verified Hosts, payments, insurance, cancellation windows and daily commute rides — all answered on the dedicated FAQs page."
+        />
+        <Button asChild variant="guest" className="mt-6">
+          <Link to="/find-a-ride-faqs">View all Find a Ride FAQs</Link>
+        </Button>
+      </Section>
+
     </>
   );
 }
