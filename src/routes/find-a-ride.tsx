@@ -194,12 +194,12 @@ function FindARide() {
       </Section>
 
       <Section labelledBy="find-faqs-title" id="find-faqs" className="border-t border-border">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.85fr]">
           <div>
             <SectionHeading
               id="find-faqs-title"
-              eyebrow="Answers"
-              title="Finding a ride — top questions"
+              eyebrow="Help centre"
+              title="Questions? We've got answers"
             />
             <Accordion type="single" collapsible className="mt-8">
               {topFindRideFaqs.map((f) => (
@@ -218,10 +218,19 @@ function FindARide() {
             </Button>
           </div>
           <Reveal delay={120}>
-            <FaqGraphic />
+            <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-card p-4 shadow-card">
+              <img
+                src={faqHelpIllustration}
+                alt="Help and FAQs illustration showing a phone with questions, chat bubbles, a shield and a location pin"
+                width={1024}
+                height={1024}
+                loading="lazy"
+                className="rounded-2xl"
+              />
+            </div>
             <p className="mt-4 text-center text-xs text-muted-foreground">
-              AI search, seat selection, verified Hosts, payments, insurance, cancellation windows
-              and daily commute rides — all answered on the dedicated FAQs page.
+              From searching and booking to safety, cancellations and commute rides — everything you
+              need to know is answered on the dedicated FAQs page.
             </p>
           </Reveal>
         </div>
