@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { LocationAutocompleteInput } from "@/components/site/LocationAutocompleteInput";
+import { MatchLikelihoodMeter } from "@/components/site/MatchLikelihoodMeter";
 import { setLocationGeography } from "@/services/location/locationMemory";
 import {
   fetchLocationGeography,

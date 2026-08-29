@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { LocationAutocompleteInput } from "@/components/site/LocationAutocompleteInput";
+import { MatchLikelihoodMeter } from "@/components/site/MatchLikelihoodMeter";
 import type { LocationGeography } from "@/services/location/types";
 import { calculateFarePerSeat } from "@/v2/features/offerride/data/offerRide.functions";
 import { OFFER_RIDE_LIMITS } from "@/v2/features/offerride/constants/offerRide.constants";
