@@ -282,6 +282,14 @@ export function RideSearchModes({
             <p className="mt-3 pl-9 text-xs text-muted-foreground">
               Suggestions come from your saved locations, travel history and recent searches.
             </p>
+            <MatchLikelihoodMeter
+              from={pickup}
+              to={drop}
+              variant="guest"
+              seats={seats}
+              extraKey={date}
+              className="mt-4"
+            />
           </div>
 
           {/* Date + seats + submit */}
