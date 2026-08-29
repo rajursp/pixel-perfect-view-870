@@ -210,6 +210,15 @@ export function OfferRideForm({
               />
             </div>
           </div>
+
+          <MatchLikelihoodMeter
+            from={from}
+            to={to}
+            variant="host"
+            seats={seats}
+            extraKey={date}
+            className="mt-4"
+          />
         </div>
 
         {/* Date, seats, fare */}
