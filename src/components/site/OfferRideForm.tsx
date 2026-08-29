@@ -183,15 +183,6 @@ export function OfferRideForm({
           <p className="mt-3 pl-9 text-xs text-muted-foreground">
             Publish the route you're already driving — Guests join along the way.
           </p>
-          <MatchLikelihoodMeter
-            from={from}
-            to={to}
-            variant="host"
-            seats={seats}
-            extraKey={date}
-            className="mt-4"
-          />
-
 
           <div className="mt-4 grid gap-4 pl-9 sm:grid-cols-2">
             <div>
@@ -219,6 +210,15 @@ export function OfferRideForm({
               />
             </div>
           </div>
+
+          <MatchLikelihoodMeter
+            from={from}
+            to={to}
+            variant="host"
+            seats={seats}
+            extraKey={date}
+            className="mt-4"
+          />
         </div>
 
         {/* Date, seats, fare */}
