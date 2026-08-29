@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { LocationAutocompleteInput } from "@/components/site/LocationAutocompleteInput";
+import { MatchLikelihoodMeter } from "@/components/site/MatchLikelihoodMeter";
 import type { LocationGeography } from "@/services/location/types";
 import { calculateFarePerSeat } from "@/v2/features/offerride/data/offerRide.functions";
 import { OFFER_RIDE_LIMITS } from "@/v2/features/offerride/constants/offerRide.constants";
@@ -182,6 +183,15 @@ export function OfferRideForm({
           <p className="mt-3 pl-9 text-xs text-muted-foreground">
             Publish the route you're already driving — Guests join along the way.
           </p>
+          <MatchLikelihoodMeter
+            from={from}
+            to={to}
+            variant="host"
+            seats={seats}
+            extraKey={date}
+            className="mt-4"
+          />
+
 
           <div className="mt-4 grid gap-4 pl-9 sm:grid-cols-2">
             <div>
