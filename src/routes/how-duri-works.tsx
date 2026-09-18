@@ -7,11 +7,11 @@ import heroImage from "@/assets/commute-duo.jpg";
 export const Route = createFileRoute("/how-duri-works")({
   head: () => ({
     meta: [
-      { title: "How Duri Works — Seat Sharing for Guests and Hosts" },
+      { title: "How Duri Works — Trusted Community Mobility" },
       {
         name: "description",
         content:
-          "How Duri ridesharing works step by step: Hosts publish empty seats on journeys they already make, Guests book a seat and contribute to travel costs.",
+          "See how Duri unlocks unused transportation capacity: Hosts share empty seats, Guests join trusted rides and everyone shares to save.",
       },
       { property: "og:title", content: "How Duri Works" },
       {
@@ -61,11 +61,11 @@ function HowItWorks() {
       <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="neutral">How it works</FlowChip>
         <h1 id="page-title" className="mt-4 max-w-3xl text-4xl font-extrabold md:text-5xl">
-          How Duri ridesharing works
+         How the community mobility network works
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Duri is private-car seat sharing. A Host publishes a journey they are already making, and
-          Guests join as co-travellers who contribute to the travel cost.
+           Duri unlocks unused transportation capacity by connecting trusted co-travellers. Hosts
+           share empty seats on journeys already moving; Guests join and everyone shares to save.
         </p>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">

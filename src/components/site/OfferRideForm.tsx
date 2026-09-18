@@ -181,7 +181,7 @@ export function OfferRideForm({
             </div>
           </div>
           <p className="mt-3 pl-9 text-xs text-muted-foreground">
-            Publish the route you're already driving — Guests join along the way.
+            Unlock seats on the route you're already driving — trusted Guests join along the way.
           </p>
 
           <div className="mt-4 grid gap-4 pl-9 sm:grid-cols-2">
@@ -336,10 +336,10 @@ export function OfferRideForm({
           />
 
           <Button type="submit" variant="host" size="lg" disabled className="mt-5 h-12 w-full rounded-xl">
-            Publish ride
+             Share empty seats
           </Button>
           <p className="mt-2 text-xs text-muted-foreground">
-            Publishing goes live in the Duri app once Host verification is complete.
+             Your community ride goes live in the Duri app once Host verification is complete.
           </p>
         </div>
       </div>

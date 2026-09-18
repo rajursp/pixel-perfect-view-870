@@ -83,11 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Duri — Intercity Ridesharing & Daily Commute Carpool" },
+      { title: "Duri — The Community Mobility Network" },
       {
         name: "description",
         content:
-          "Duri is a green mobility platform for intercity ridesharing and daily commute carpooling. Find a ride, offer a ride, or share your daily office commute.",
+          "Duri is the community mobility network that unlocks unused transportation capacity through trusted ridesharing and daily commutes. Share to save.",
       },
       { name: "author", content: "Duri" },
       { property: "og:site_name", content: "Duri" },

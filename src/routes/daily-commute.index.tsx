@@ -68,7 +68,7 @@ function DailyCommute() {
               <Repeat aria-hidden="true" className="size-3.5" /> Recurring commute
             </FlowChip>
             <h1 id="page-title" className="mt-4 text-4xl font-extrabold md:text-5xl">
-              Your Daily Commute, Shared &amp; Stress-Free.
+           Your trusted commute community, ready every day.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
               Set your schedule once. Duri can match recurring trips with verified commuters on your
@@ -93,7 +93,7 @@ function DailyCommute() {
                     <Input id="g-seats" type="number" min={1} max={4} className="mt-1.5 h-11" />
                   </div>
                   <Button type="submit" variant="commute" className="mt-6" disabled>
-                    Find commute matches
+               Find my commute community
                   </Button>
                 </form>
               </TabsContent>
@@ -116,7 +116,7 @@ function DailyCommute() {
                     </div>
                   </div>
                   <Button type="submit" variant="host" className="mt-6" disabled>
-                    Offer commute seats
+                     Share commute seats
                   </Button>
                 </form>
               </TabsContent>
@@ -144,7 +144,7 @@ function DailyCommute() {
         <SectionHeading
           id="how-commute"
           eyebrow="How it works"
-          title="One setup, a week of shared rides"
+           title="One setup, a week of shared savings"
           flow="commute"
         />
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

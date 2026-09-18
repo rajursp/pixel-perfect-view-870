@@ -125,7 +125,7 @@ export const commuteCities = [
 export const homeFaqs = [
   {
     q: "What is Duri?",
-    a: "Duri is a green mobility platform for private-car seat sharing. Hosts share empty seats on journeys they are already making, and Guests join those rides as co-travellers, contributing to travel costs.",
+    a: "Duri is the community mobility network that unlocks unused transportation capacity. Hosts share empty seats on journeys they already make, and trusted Guests join as co-travellers so everyone can share to save.",
   },
   {
     q: "How does Duri ridesharing work?",

@@ -39,17 +39,19 @@ export const Route = createFileRoute("/find-a-ride")({
   }),
   head: () => ({
     meta: [
-      { title: "Find a Ride — Intercity Carpool & Shared Rides | Duri" },
+      { title: "Find a Community Ride & Share to Save | Duri" },
       {
         name: "description",
         content:
-          "Search verified shared rides by pickup, drop, date and seats. Compare Hosts, vehicles and per-seat cost contribution, then book your seat on Duri.",
+          "Find trusted community rides and unlock empty seats already travelling your route. Compare Hosts, vehicles and shared costs with Duri.",
       },
-      { property: "og:title", content: "Find a Ride on Duri" },
+      { property: "og:title", content: "Find a Community Ride on Duri" },
       {
         property: "og:description",
-        content: "Search intercity and city rides by route, date and seats. Book a seat on the web.",
+        content: "Join trusted rides already moving on your route. Unlock an empty seat and share to save.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/find-a-ride" }],
   }),
@@ -67,7 +69,8 @@ function FindARide() {
             Find a Ride
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Connect with verified travelers, reserve your seat, and travel comfortably with your community.
+            Connect with your trusted community mobility network. Unlock an empty seat on a journey
+            already moving, then share to save.
           </p>
         </div>
 
@@ -98,8 +101,8 @@ function FindARide() {
             },
             {
               icon: PiggyBank,
-              title: "Save together",
-              body: "Guests contribute to travel costs rather than paying for an entire vehicle.",
+               title: "Share to save",
+               body: "Join unused capacity and share the travel cost instead of moving another vehicle.",
             },
           ].map((c) => (
             <article key={c.title} className="rounded-xl border border-guest-border bg-guest-soft p-6">
@@ -115,7 +118,7 @@ function FindARide() {
         <SectionHeading
           id="other-ways"
           eyebrow="Ride matching"
-          title="Ranked around how you like to travel."
+           title="Trusted matches for the way you travel."
           flow="guest"
         />
 
@@ -158,11 +161,11 @@ function FindARide() {
                   NO MATCH YET?
                 </span>
                 <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">
-                  Save the ride. Let Duri find it.
+                   Save your route. Let the community answer.
                 </h3>
                 <p className="mt-3 text-sm opacity-80">
-                  Can't find a ride? Just save your travel details. Duri notifies Hosts travelling
-                  that corridor — and the moment one matches, you get notified on WhatsApp and SMS.
+                   Can't find a ride yet? Save your travel details. Duri alerts Hosts already moving
+                   through that corridor and notifies you when trusted capacity becomes available.
                 </p>
               </div>
               <Button asChild variant="secondary" className="mt-8 w-fit">

@@ -33,17 +33,17 @@ import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 export const Route = createFileRoute("/host")({
   head: () => ({
     meta: [
-      { title: "Offer a Ride — Become a Duri Host & Share Travel Costs" },
+      { title: "Share Empty Seats — Unlock Capacity & Save | Duri" },
       {
         name: "description",
         content:
-          "Publish the journey you're already driving, share empty seats with verified Guests and calculate a fair per-seat cost contribution in one tap on Duri.",
+          "Unlock the unused capacity in your car. Share empty seats with a trusted community and split travel costs on journeys you already make.",
       },
-      { property: "og:title", content: "Offer a Ride — Duri Host" },
+      { property: "og:title", content: "Share Empty Seats — Duri Host" },
       {
         property: "og:description",
         content:
-          "Publish your route, share empty car seats with verified Guests and split travel costs as a Duri Host.",
+          "Unlock unused capacity, welcome verified co-travellers and share to save as a Duri Host.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -104,11 +104,11 @@ function HostPage() {
         <div className="max-w-2xl">
           <FlowChip flow="host">Host flow</FlowChip>
           <h1 id="page-title" className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
-            Offer a Ride
+             Share Empty Seats
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Share the empty seats on the journey you're already making. Publish once, calculate a fair
-            per-seat contribution, and travel greener with verified co-travellers.
+             Unlock the unused capacity in your car. Share seats on journeys you already make and
+             join a community mobility network built on trust.
           </p>
         </div>
 
@@ -121,8 +121,8 @@ function HostPage() {
           {[
             {
               icon: Coins,
-              title: "Share travel costs",
-              body: "Guests contribute towards fuel and tolls on a trip you were already driving.",
+               title: "Share to save",
+               body: "Guests contribute towards fuel and tolls while your unused seats become useful mobility.",
             },
             {
               icon: ShieldCheck,
@@ -148,7 +148,7 @@ function HostPage() {
         <SectionHeading
           id="host-steps"
           eyebrow="How hosting works"
-          title="Four steps from empty seat to shared journey."
+           title="Four steps from unused capacity to shared savings."
           flow="host"
         />
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -237,7 +237,7 @@ function HostPage() {
         <SectionHeading
           id="host-trust"
           eyebrow="Trust & safety"
-          title="Verified co-travellers, every trip"
+           title="Trust powers every community ride"
           flow="host"
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">

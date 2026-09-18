@@ -70,11 +70,11 @@ function Safety() {
       <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="rides">Trust &amp; Safety</FlowChip>
         <h1 id="page-title" className="mt-4 max-w-3xl text-4xl font-extrabold md:text-5xl">
-          Safety is a product principle, not a promise
+           Community mobility built on trust
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Duri describes the safety capabilities the platform actually supports, so you can judge a
-          ride on facts. We do not publish incident rates, trust scores or response-time claims.
+           Duri unlocks unused capacity by putting trust at the centre of every journey. We describe
+           the safety capabilities the network actually supports, so you can choose using facts.
         </p>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

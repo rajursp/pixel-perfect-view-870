@@ -363,7 +363,7 @@ export function RideSearchModes({
               ) : (
                 <Search aria-hidden="true" />
               )}
-              {isSearching ? "Searching rides…" : resolving ? "Checking location…" : "Find a Ride"}
+              {isSearching ? "Searching rides…" : resolving ? "Checking location…" : "Find a Ride · Share to Save"}
             </Button>
             {searchError && (
               <p role="alert" className="mt-3 text-xs font-medium text-destructive">

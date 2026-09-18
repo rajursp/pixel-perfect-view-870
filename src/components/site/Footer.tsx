@@ -42,8 +42,8 @@ export function Footer() {
         <div className="lg:col-span-2">
           <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
           <p className="mt-4 max-w-sm text-sm text-footer-muted">
-            Duri is a green mobility platform for intercity ridesharing and daily commute carpooling.
-            Hosts share empty seats; Guests join rides as co-travellers and contribute to travel costs.
+            Duri is the community mobility network that unlocks unused transportation capacity through
+            trusted intercity ridesharing and daily commutes. Share to save.
           </p>
 
           <ul className="mt-6 space-y-2 text-sm">

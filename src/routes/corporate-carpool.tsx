@@ -24,7 +24,7 @@ export const Route = createFileRoute("/corporate-carpool")({
       {
         name: "description",
         content:
-          "Bring verified colleague carpooling to your office. Duri's free Corporate Carpool program helps HR, workplace and sustainability teams cut commute costs and parking demand.",
+           "Build a trusted workplace mobility network. Duri helps colleagues unlock unused commute capacity, share costs and reduce parking demand.",
       },
       { property: "og:title", content: "Free Corporate Carpool Program — Duri" },
       {
@@ -68,8 +68,8 @@ function Corporate() {
               Free Corporate Carpool Program
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Help employees share the commute they already make. Verified colleagues, recurring
-              schedules and shared travel costs — without adding a shuttle fleet.
+               Turn the journeys employees already make into a trusted workplace mobility network.
+               Unlock empty seats, share to save and reduce demand without adding a shuttle fleet.
             </p>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
