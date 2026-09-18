@@ -264,7 +264,10 @@ export function OfferRideForm({
             >
               <Minus aria-hidden="true" className="size-4" />
             </button>
-            <span aria-live="polite" className="w-10 text-center text-xl font-extrabold tabular-nums">
+            <span
+              aria-live="polite"
+              className="w-10 text-center text-xl font-extrabold tabular-nums"
+            >
               {seats}
             </span>
             <button
@@ -335,11 +338,17 @@ export function OfferRideForm({
             className="mt-2 rounded-xl bg-card"
           />
 
-          <Button type="submit" variant="host" size="lg" disabled className="mt-5 h-12 w-full rounded-xl">
-             Share empty seats
+          <Button
+            type="submit"
+            variant="host"
+            size="lg"
+            disabled
+            className="mt-5 h-12 w-full rounded-xl"
+          >
+            Share empty seats
           </Button>
           <p className="mt-2 text-xs text-muted-foreground">
-             Your community ride goes live in the Duri app once Host verification is complete.
+            Your community ride goes live in the Duri app once Host verification is complete.
           </p>
         </div>
       </div>

@@ -141,11 +141,11 @@ function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="guest" size="lg" className="hover-lift">
                 <Link to="/find-a-ride">
-                   Join a Ride <ArrowRight aria-hidden="true" />
+                  Join a Ride <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
               <Button asChild variant="host" size="lg" className="hover-lift">
-                 <Link to="/host">Share Empty Seats</Link>
+                <Link to="/host">Share Empty Seats</Link>
               </Button>
               <Button
                 asChild
@@ -157,7 +157,8 @@ function Home() {
               </Button>
             </div>
             <p className="mt-6 text-sm text-footer-muted">
-              Share to save through private cost sharing between trusted co-travellers — not commercial hire.
+              Share to save through private cost sharing between trusted co-travellers — not
+              commercial hire.
             </p>
           </Reveal>
 
@@ -178,7 +179,11 @@ function Home() {
           />
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Reveal as="article" delay={80} className="hover-lift rounded-3xl border border-guest-border bg-guest-soft p-8">
+          <Reveal
+            as="article"
+            delay={80}
+            className="hover-lift rounded-3xl border border-guest-border bg-guest-soft p-8"
+          >
             <FlowChip flow="guest">
               <Users aria-hidden="true" className="size-3.5" /> Guest — ride seeker
             </FlowChip>
@@ -201,7 +206,11 @@ function Home() {
             </Button>
           </Reveal>
 
-          <Reveal as="article" delay={180} className="hover-lift rounded-3xl border border-host-border bg-host-soft p-8">
+          <Reveal
+            as="article"
+            delay={180}
+            className="hover-lift rounded-3xl border border-host-border bg-host-soft p-8"
+          >
             <FlowChip flow="host">
               <Car aria-hidden="true" className="size-3.5" /> Host — ride provider
             </FlowChip>
@@ -252,7 +261,11 @@ function Home() {
               { k: "Verified people", v: "Identity checks on applicable users" },
               { k: "Live trips", v: "Tracking and in-app trip communication" },
             ].map((s, i) => (
-              <Reveal key={s.k} delay={100 + i * 100} className="glass-panel-dark rounded-2xl p-5 text-left">
+              <Reveal
+                key={s.k}
+                delay={100 + i * 100}
+                className="glass-panel-dark rounded-2xl p-5 text-left"
+              >
                 <p className="text-sm font-bold text-footer-foreground">{s.k}</p>
                 <p className="mt-1 text-sm text-footer-muted">{s.v}</p>
               </Reveal>
@@ -372,7 +385,10 @@ function Home() {
                 "Fuel and toll cost contribution between commuters",
               ].map((l) => (
                 <li key={l} className="flex gap-3">
-                  <CalendarClock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-commute" />
+                  <CalendarClock
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0 text-commute"
+                  />
                   {l}
                 </li>
               ))}
@@ -430,32 +446,34 @@ function Home() {
           />
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {([
+          {(
             [
-              "What is Duri?",
-               "Duri is the community mobility network that unlocks unused transportation capacity by connecting trusted co-travellers.",
-            ],
-            [
-              "How do I find a ride on Duri?",
-              "Enter pickup, drop, date and seats on Find a Ride, then compare available rides and book a seat.",
-            ],
-            [
-              "How do I host a ride?",
-              "Publish the journey you are already making, set seats and a per-seat cost contribution, then accept Guests instantly or by approval.",
-            ],
-            [
-              "Can I use Duri without the app?",
-              "Yes — searching, ride details and web-supported bookings work in the browser. The app adds alerts, live trip communication and Host tools.",
-            ],
-            [
-              "Is Duri cheaper than travelling alone?",
-              "Guests contribute to travel costs instead of paying for a whole vehicle, and Hosts share the cost of a trip they were already making. Actual amounts vary by route.",
-            ],
-            [
-              "Does Duri support corporate commuting?",
-              "Yes. The Corporate Carpool program helps employers set up verified colleague carpools.",
-            ],
-          ] as [string, string][]).map(([q, a], i) => (
+              [
+                "What is Duri?",
+                "Duri is the community mobility network that unlocks unused transportation capacity by connecting trusted co-travellers.",
+              ],
+              [
+                "How do I find a ride on Duri?",
+                "Enter pickup, drop, date and seats on Find a Ride, then compare available rides and book a seat.",
+              ],
+              [
+                "How do I host a ride?",
+                "Publish the journey you are already making, set seats and a per-seat cost contribution, then accept Guests instantly or by approval.",
+              ],
+              [
+                "Can I use Duri without the app?",
+                "Yes — searching, ride details and web-supported bookings work in the browser. The app adds alerts, live trip communication and Host tools.",
+              ],
+              [
+                "Is Duri cheaper than travelling alone?",
+                "Guests contribute to travel costs instead of paying for a whole vehicle, and Hosts share the cost of a trip they were already making. Actual amounts vary by route.",
+              ],
+              [
+                "Does Duri support corporate commuting?",
+                "Yes. The Corporate Carpool program helps employers set up verified colleague carpools.",
+              ],
+            ] as [string, string][]
+          ).map(([q, a], i) => (
             <Reveal key={q} delay={Math.min(i * 70, 350)} className="h-full">
               <AnswerBlock question={q}>{a}</AnswerBlock>
             </Reveal>

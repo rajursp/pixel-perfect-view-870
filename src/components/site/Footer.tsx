@@ -42,8 +42,8 @@ export function Footer() {
         <div className="lg:col-span-2">
           <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
           <p className="mt-4 max-w-sm text-sm text-footer-muted">
-            Duri is the community mobility network that unlocks unused transportation capacity through
-            trusted intercity ridesharing and daily commutes. Share to save.
+            Duri is the community mobility network that unlocks unused transportation capacity
+            through trusted intercity ridesharing and daily commutes. Share to save.
           </p>
 
           <ul className="mt-6 space-y-2 text-sm">
@@ -115,12 +115,36 @@ export function Footer() {
         <nav aria-label="Ride" className="text-sm">
           <h2 className="font-semibold">Ride &amp; Host</h2>
           <ul className="mt-3 space-y-2 text-footer-muted">
-            <li><Link to="/find-a-ride" className="hover:text-footer-foreground">Find a Ride</Link></li>
-            <li><Link to="/rides" className="hover:text-footer-foreground">Available Rides</Link></li>
-            <li><Link to="/host" className="hover:text-footer-foreground">Offer a Ride</Link></li>
-            <li><Link to="/my-rides" className="hover:text-footer-foreground">My Rides</Link></li>
-            <li><Link to="/commute-calculator" className="hover:text-footer-foreground">Commute Calculator</Link></li>
-            <li><Link to="/how-duri-works" className="hover:text-footer-foreground">How Duri Works</Link></li>
+            <li>
+              <Link to="/find-a-ride" className="hover:text-footer-foreground">
+                Find a Ride
+              </Link>
+            </li>
+            <li>
+              <Link to="/rides" className="hover:text-footer-foreground">
+                Available Rides
+              </Link>
+            </li>
+            <li>
+              <Link to="/host" className="hover:text-footer-foreground">
+                Offer a Ride
+              </Link>
+            </li>
+            <li>
+              <Link to="/my-rides" className="hover:text-footer-foreground">
+                My Rides
+              </Link>
+            </li>
+            <li>
+              <Link to="/commute-calculator" className="hover:text-footer-foreground">
+                Commute Calculator
+              </Link>
+            </li>
+            <li>
+              <Link to="/how-duri-works" className="hover:text-footer-foreground">
+                How Duri Works
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -158,24 +182,72 @@ export function Footer() {
         <nav aria-label="Company and legal" className="text-sm">
           <h2 className="font-semibold">Trust &amp; legal</h2>
           <ul className="mt-3 space-y-2 text-footer-muted">
-            <li><Link to="/safety" className="hover:text-footer-foreground">Safety</Link></li>
-            <li><Link to="/corporate-carpool" className="hover:text-footer-foreground">Corporate Carpool</Link></li>
-            <li><Link to="/help" className="hover:text-footer-foreground">Help &amp; Support</Link></li>
-            <li><Link to="/legal" className="hover:text-footer-foreground">Legal &amp; Compliance</Link></li>
-            <li><Link to="/legal/terms" className="hover:text-footer-foreground">Terms &amp; Conditions</Link></li>
-            <li><Link to="/legal/privacy" className="hover:text-footer-foreground">Privacy Policy</Link></li>
-            <li><Link to="/legal/cancellation" className="hover:text-footer-foreground">Cancellation Policy</Link></li>
-            <li><Link to="/download-app" className="hover:text-footer-foreground">Download the app</Link></li>
+            <li>
+              <Link to="/safety" className="hover:text-footer-foreground">
+                Safety
+              </Link>
+            </li>
+            <li>
+              <Link to="/corporate-carpool" className="hover:text-footer-foreground">
+                Corporate Carpool
+              </Link>
+            </li>
+            <li>
+              <Link to="/help" className="hover:text-footer-foreground">
+                Help &amp; Support
+              </Link>
+            </li>
+            <li>
+              <Link to="/legal" className="hover:text-footer-foreground">
+                Legal &amp; Compliance
+              </Link>
+            </li>
+            <li>
+              <Link to="/legal/terms" className="hover:text-footer-foreground">
+                Terms &amp; Conditions
+              </Link>
+            </li>
+            <li>
+              <Link to="/legal/privacy" className="hover:text-footer-foreground">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/legal/cancellation" className="hover:text-footer-foreground">
+                Cancellation Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/download-app" className="hover:text-footer-foreground">
+                Download the app
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <nav aria-label="Resources" className="text-sm">
           <h2 className="font-semibold">Resources</h2>
           <ul className="mt-3 space-y-2 text-footer-muted">
-            <li><Link to="/find-a-ride-faqs" className="hover:text-footer-foreground">Find a Ride FAQs</Link></li>
-            <li><Link to="/how-duri-works" className="hover:text-footer-foreground">How Duri Works</Link></li>
-            <li><Link to="/safety" className="hover:text-footer-foreground">Safety guidelines</Link></li>
-            <li><Link to="/help" className="hover:text-footer-foreground">Help centre</Link></li>
+            <li>
+              <Link to="/find-a-ride-faqs" className="hover:text-footer-foreground">
+                Find a Ride FAQs
+              </Link>
+            </li>
+            <li>
+              <Link to="/how-duri-works" className="hover:text-footer-foreground">
+                How Duri Works
+              </Link>
+            </li>
+            <li>
+              <Link to="/safety" className="hover:text-footer-foreground">
+                Safety guidelines
+              </Link>
+            </li>
+            <li>
+              <Link to="/help" className="hover:text-footer-foreground">
+                Help centre
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
@@ -206,7 +278,12 @@ export function Footer() {
                     aria-label={s.name}
                     className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-footer-border text-footer-muted transition-colors hover:bg-footer-border hover:text-footer-foreground"
                   >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
                       <path d={s.path} />
                     </svg>
                   </a>

@@ -25,8 +25,12 @@ import {
 import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
 import { topFindRideFaqs } from "@/lib/find-ride-faqs";
 
-
-type FindSearch = { from?: string | undefined; to?: string | undefined; date?: string | undefined; seats?: string | undefined };
+type FindSearch = {
+  from?: string | undefined;
+  to?: string | undefined;
+  date?: string | undefined;
+  seats?: string | undefined;
+};
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : undefined);
 
@@ -48,7 +52,8 @@ export const Route = createFileRoute("/find-a-ride")({
       { property: "og:title", content: "Find a Community Ride on Duri" },
       {
         property: "og:description",
-        content: "Join trusted rides already moving on your route. Unlock an empty seat and share to save.",
+        content:
+          "Join trusted rides already moving on your route. Unlock an empty seat and share to save.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -85,8 +90,6 @@ function FindARide() {
           <GreenMobilityAside className="hidden lg:flex" />
         </div>
 
-
-
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
             {
@@ -101,11 +104,14 @@ function FindARide() {
             },
             {
               icon: PiggyBank,
-               title: "Share to save",
-               body: "Join unused capacity and share the travel cost instead of moving another vehicle.",
+              title: "Share to save",
+              body: "Join unused capacity and share the travel cost instead of moving another vehicle.",
             },
           ].map((c) => (
-            <article key={c.title} className="rounded-xl border border-guest-border bg-guest-soft p-6">
+            <article
+              key={c.title}
+              className="rounded-xl border border-guest-border bg-guest-soft p-6"
+            >
               <c.icon aria-hidden="true" className="size-6" />
               <h2 className="mt-3 font-semibold">{c.title}</h2>
               <p className="mt-2 text-sm text-guest-foreground">{c.body}</p>
@@ -118,12 +124,9 @@ function FindARide() {
         <SectionHeading
           id="other-ways"
           eyebrow="Ride matching"
-           title="Trusted matches for the way you travel."
+          title="Trusted matches for the way you travel."
           flow="guest"
         />
-
-
-
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
@@ -161,11 +164,11 @@ function FindARide() {
                   NO MATCH YET?
                 </span>
                 <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">
-                   Save your route. Let the community answer.
+                  Save your route. Let the community answer.
                 </h3>
                 <p className="mt-3 text-sm opacity-80">
-                   Can't find a ride yet? Save your travel details. Duri alerts Hosts already moving
-                   through that corridor and notifies you when trusted capacity becomes available.
+                  Can't find a ride yet? Save your travel details. Duri alerts Hosts already moving
+                  through that corridor and notifies you when trusted capacity becomes available.
                 </p>
               </div>
               <Button asChild variant="secondary" className="mt-8 w-fit">
@@ -182,9 +185,6 @@ function FindARide() {
       </Section>
 
       <AppWalkthrough />
-
-
-
 
       <Section tone="surface" labelledBy="routes-title" className="border-t border-border">
         <SectionHeading
@@ -249,7 +249,6 @@ function FindARide() {
           }}
         />
       </Section>
-
     </>
   );
 }

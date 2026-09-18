@@ -104,11 +104,11 @@ function HostPage() {
         <div className="max-w-2xl">
           <FlowChip flow="host">Host flow</FlowChip>
           <h1 id="page-title" className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
-             Share Empty Seats
+            Share Empty Seats
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-             Unlock the unused capacity in your car. Share seats on journeys you already make and
-             join a community mobility network built on trust.
+            Unlock the unused capacity in your car. Share seats on journeys you already make and
+            join a community mobility network built on trust.
           </p>
         </div>
 
@@ -121,8 +121,8 @@ function HostPage() {
           {[
             {
               icon: Coins,
-               title: "Share to save",
-               body: "Guests contribute towards fuel and tolls while your unused seats become useful mobility.",
+              title: "Share to save",
+              body: "Guests contribute towards fuel and tolls while your unused seats become useful mobility.",
             },
             {
               icon: ShieldCheck,
@@ -135,7 +135,10 @@ function HostPage() {
               body: "Every shared seat means one less car on the same route.",
             },
           ].map((c) => (
-            <article key={c.title} className="rounded-xl border border-host-border bg-host-soft p-6">
+            <article
+              key={c.title}
+              className="rounded-xl border border-host-border bg-host-soft p-6"
+            >
               <c.icon aria-hidden="true" className="size-6 text-host" />
               <h2 className="mt-3 font-semibold">{c.title}</h2>
               <p className="mt-2 text-sm text-foreground/80">{c.body}</p>
@@ -148,7 +151,7 @@ function HostPage() {
         <SectionHeading
           id="host-steps"
           eyebrow="How hosting works"
-           title="Four steps from unused capacity to shared savings."
+          title="Four steps from unused capacity to shared savings."
           flow="host"
         />
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -168,8 +171,9 @@ function HostPage() {
           ))}
         </div>
         <Disclaimer>
-          Cost-contribution figures shown anywhere on Duri are illustrative estimates. Actual results
-          vary by route distance, fuel price, vehicle mileage, tolls, occupancy and other factors.
+          Cost-contribution figures shown anywhere on Duri are illustrative estimates. Actual
+          results vary by route distance, fuel price, vehicle mileage, tolls, occupancy and other
+          factors.
         </Disclaimer>
       </Section>
 
@@ -237,7 +241,7 @@ function HostPage() {
         <SectionHeading
           id="host-trust"
           eyebrow="Trust & safety"
-           title="Trust powers every community ride"
+          title="Trust powers every community ride"
           flow="host"
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -258,7 +262,10 @@ function HostPage() {
               body: "Live tracking and trip communication are available for supported rides.",
             },
           ].map((c) => (
-            <article key={c.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
+            <article
+              key={c.title}
+              className="rounded-xl border border-border bg-card p-6 shadow-card"
+            >
               <c.icon aria-hidden="true" className="size-6 text-host" />
               <h3 className="mt-3 font-semibold">{c.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{c.body}</p>

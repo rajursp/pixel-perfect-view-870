@@ -68,7 +68,7 @@ function DailyCommute() {
               <Repeat aria-hidden="true" className="size-3.5" /> Recurring commute
             </FlowChip>
             <h1 id="page-title" className="mt-4 text-4xl font-extrabold md:text-5xl">
-           Your trusted commute community, ready every day.
+              Your trusted commute community, ready every day.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
               Set your schedule once. Duri can match recurring trips with verified commuters on your
@@ -93,7 +93,7 @@ function DailyCommute() {
                     <Input id="g-seats" type="number" min={1} max={4} className="mt-1.5 h-11" />
                   </div>
                   <Button type="submit" variant="commute" className="mt-6" disabled>
-               Find my commute community
+                    Find my commute community
                   </Button>
                 </form>
               </TabsContent>
@@ -116,7 +116,7 @@ function DailyCommute() {
                     </div>
                   </div>
                   <Button type="submit" variant="host" className="mt-6" disabled>
-                     Share commute seats
+                    Share commute seats
                   </Button>
                 </form>
               </TabsContent>
@@ -130,11 +130,15 @@ function DailyCommute() {
             <PhoneMockup
               flow="commute"
               title="This week's commute"
-              lines={["Mon–Fri · 09:10 pickup", "Return 18:30 · 3 of 5 days booked", "Host running 6 min late"]}
+              lines={[
+                "Mon–Fri · 09:10 pickup",
+                "Return 18:30 · 3 of 5 days booked",
+                "Host running 6 min late",
+              ]}
             />
             <div className="rounded-xl border border-border bg-surface p-5 text-sm text-muted-foreground">
-              Delay alerts, in-ride chat, rescheduling and cancellation notices are delivered through
-              the Duri app.
+              Delay alerts, in-ride chat, rescheduling and cancellation notices are delivered
+              through the Duri app.
             </div>
           </div>
         </div>
@@ -144,17 +148,36 @@ function DailyCommute() {
         <SectionHeading
           id="how-commute"
           eyebrow="How it works"
-           title="One setup, a week of shared savings"
+          title="One setup, a week of shared savings"
           flow="commute"
         />
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: CalendarClock, title: "Set your schedule", body: "Home, office, departure and return times, plus the days you travel." },
-            { icon: Users, title: "Get matched", body: "Duri looks for commuters on your corridor, including Hosts you already know." },
-            { icon: Car, title: "Travel together", body: "Recurring trips with the same verified group along a familiar route." },
-            { icon: Repeat, title: "Manage the week", body: "Reschedule, cancel a day or pause your commute when plans change." },
+            {
+              icon: CalendarClock,
+              title: "Set your schedule",
+              body: "Home, office, departure and return times, plus the days you travel.",
+            },
+            {
+              icon: Users,
+              title: "Get matched",
+              body: "Duri looks for commuters on your corridor, including Hosts you already know.",
+            },
+            {
+              icon: Car,
+              title: "Travel together",
+              body: "Recurring trips with the same verified group along a familiar route.",
+            },
+            {
+              icon: Repeat,
+              title: "Manage the week",
+              body: "Reschedule, cancel a day or pause your commute when plans change.",
+            },
           ].map((c) => (
-            <article key={c.title} className="rounded-xl border border-rides-border bg-commute-soft p-6">
+            <article
+              key={c.title}
+              className="rounded-xl border border-rides-border bg-commute-soft p-6"
+            >
               <c.icon aria-hidden="true" className="size-6 text-commute" />
               <h3 className="mt-3 font-semibold">{c.title}</h3>
               <p className="mt-2 text-sm">{c.body}</p>

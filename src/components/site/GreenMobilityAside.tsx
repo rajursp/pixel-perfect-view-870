@@ -116,7 +116,7 @@ export function GreenMobilityAside({ className }: { className?: string }) {
       </div>
 
       <p className="text-xs text-muted-foreground">
-         Illustrative figures showing how a trusted community can share to save.
+        Illustrative figures showing how a trusted community can share to save.
       </p>
     </aside>
   );
