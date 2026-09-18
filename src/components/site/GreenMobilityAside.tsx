@@ -33,7 +33,7 @@ const stats = [
     icon: Leaf,
     value: "4 seats",
     label: "one cleaner journey",
-    body: "Green mobility starts with using what is already moving — not adding more traffic.",
+    body: "Community mobility starts by unlocking what is already moving — not adding more traffic.",
   },
 ];
 
@@ -64,7 +64,7 @@ export function GreenMobilityAside({ className }: { className?: string }) {
         "flex h-full flex-col gap-4 rounded-3xl border border-guest-border bg-guest-soft p-6",
         className,
       )}
-      aria-label="Why riders choose Duri ridesharing"
+      aria-label="Why people choose Duri community mobility"
     >
       <div className="relative min-h-[128px] overflow-hidden">
         {stats.map((s, idx) => (
@@ -116,7 +116,7 @@ export function GreenMobilityAside({ className }: { className?: string }) {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Illustrative figures shown to encourage shared, low-emission travel.
+        Illustrative figures showing how a trusted community can share to save.
       </p>
     </aside>
   );

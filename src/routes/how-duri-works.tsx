@@ -1,5 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnswerBlock, AppPromo, Breadcrumbs, FaqSection, FlowChip, JsonLd, Section, SectionHeading } from "@/components/site/Bits";
+import {
+  AnswerBlock,
+  AppPromo,
+  Breadcrumbs,
+  FaqSection,
+  FlowChip,
+  JsonLd,
+  Section,
+  SectionHeading,
+} from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
 import { homeFaqs } from "@/lib/duri-data";
 import heroImage from "@/assets/commute-duo.jpg";
@@ -7,11 +16,11 @@ import heroImage from "@/assets/commute-duo.jpg";
 export const Route = createFileRoute("/how-duri-works")({
   head: () => ({
     meta: [
-      { title: "How Duri Works — Seat Sharing for Guests and Hosts" },
+      { title: "How Duri Works — Trusted Community Mobility" },
       {
         name: "description",
         content:
-          "How Duri ridesharing works step by step: Hosts publish empty seats on journeys they already make, Guests book a seat and contribute to travel costs.",
+          "See how Duri unlocks unused transportation capacity: Hosts share empty seats, Guests join trusted rides and everyone shares to save.",
       },
       { property: "og:title", content: "How Duri Works" },
       {
@@ -26,9 +35,15 @@ export const Route = createFileRoute("/how-duri-works")({
 
 const guest = [
   { t: "Search your route", b: "Enter pickup, drop, date and seats on Find a Ride." },
-  { t: "Compare rides", b: "Review timing, Host verification, vehicle, seats and cost contribution." },
+  {
+    t: "Compare rides",
+    b: "Review timing, Host verification, vehicle, seats and cost contribution.",
+  },
   { t: "Book a seat", b: "Instant-book rides confirm immediately; others need Host approval." },
-  { t: "Travel and track", b: "Live tracking and trip communication are available for supported trips." },
+  {
+    t: "Travel and track",
+    b: "Live tracking and trip communication are available for supported trips.",
+  },
 ];
 
 const host = [
@@ -42,7 +57,11 @@ const comparison = [
   ["Role", "Guest", "Host"],
   ["Purpose", "Find a seat on a route you need", "Share empty seats on your own journey"],
   ["Web support", "Search, ride details, supported booking", "Publish basics, review requests"],
-  ["App-first actions", "Alerts, trip chat, live tracking", "Approvals, delay alerts, trip management"],
+  [
+    "App-first actions",
+    "Alerts, trip chat, live tracking",
+    "Approvals, delay alerts, trip management",
+  ],
   ["Money", "Contributes to travel cost", "Receives a share of travel cost"],
 ];
 
@@ -61,11 +80,11 @@ function HowItWorks() {
       <Section labelledBy="page-title" image={heroImage}>
         <FlowChip flow="neutral">How it works</FlowChip>
         <h1 id="page-title" className="mt-4 max-w-3xl text-4xl font-extrabold md:text-5xl">
-          How Duri ridesharing works
+          How the community mobility network works
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Duri is private-car seat sharing. A Host publishes a journey they are already making, and
-          Guests join as co-travellers who contribute to the travel cost.
+          Duri unlocks unused transportation capacity by connecting trusted co-travellers. Hosts
+          share empty seats on journeys already moving; Guests join and everyone shares to save.
         </p>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
@@ -148,12 +167,12 @@ function HowItWorks() {
             Host actions such as approvals and delay alerts.
           </AnswerBlock>
           <AnswerBlock question="Is Duri available in my city?">
-            Duri focuses on intercity corridors and commute corridors where real Hosts and Guests are
-            travelling. Route and city pages show where sharing is active.
+            Duri focuses on intercity corridors and commute corridors where real Hosts and Guests
+            are travelling. Route and city pages show where sharing is active.
           </AnswerBlock>
           <AnswerBlock question="What does Duri charge?">
-            Guests contribute to the Host's travel cost for the seat they book. Duri does not present
-            this as commercial fare.
+            Guests contribute to the Host's travel cost for the seat they book. Duri does not
+            present this as commercial fare.
           </AnswerBlock>
         </div>
       </Section>

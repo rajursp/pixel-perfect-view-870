@@ -32,7 +32,6 @@ import { useFindRidePlaceAutocomplete } from "@/v2/features/findride/hooks/useFi
 import { useFindRideSearch } from "@/v2/features/findride/hooks/useFindRideSearch";
 import { mapGeographyToPlaceEndpoint } from "@/v2/features/findride/utils/mapGeographyToPlaceEndpoint";
 
-
 type OtherMode = "ai" | "rider" | "rideId";
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -43,7 +42,14 @@ const tomorrow = () => {
   return iso(d);
 };
 
-const otherModes: { key: OtherMode; n: string; label: string; blurb: string; icon: typeof Search; tag: string }[] = [
+const otherModes: {
+  key: OtherMode;
+  n: string;
+  label: string;
+  blurb: string;
+  icon: typeof Search;
+  tag: string;
+}[] = [
   {
     key: "ai",
     n: "02",
@@ -159,7 +165,6 @@ export function RideSearchModes({
     void resolveLabel(field, label);
   };
 
-
   const useCurrentLocation = async () => {
     setPickup("Locating…");
     const place = await detect();
@@ -183,7 +188,6 @@ export function RideSearchModes({
     { label: "Today", value: today() },
     { label: "Tomorrow", value: tomorrow() },
   ];
-
 
   return (
     <div id={id} className="space-y-4">
@@ -237,8 +241,12 @@ export function RideSearchModes({
                       .filter((s) => s !== "Current location")
                       .slice(0, 4)
                       .map((s) => (
-                        <button key={s} type="button" onClick={() => selectLocal("pickup", s)}
-                          className={chipClass}>
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => selectLocal("pickup", s)}
+                          className={chipClass}
+                        >
                           {s}
                         </button>
                       ))}
@@ -271,8 +279,12 @@ export function RideSearchModes({
                   />
                   <div className="mt-2 flex flex-wrap gap-2">
                     {dropSuggestions.slice(0, 4).map((s) => (
-                      <button key={s} type="button" onClick={() => selectLocal("drop", s)}
-                        className={chipClass}>
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => selectLocal("drop", s)}
+                        className={chipClass}
+                      >
                         {s}
                       </button>
                     ))}
@@ -336,7 +348,10 @@ export function RideSearchModes({
               >
                 <Minus aria-hidden="true" className="size-4" />
               </button>
-              <span aria-live="polite" className="w-10 text-center text-xl font-extrabold tabular-nums">
+              <span
+                aria-live="polite"
+                className="w-10 text-center text-xl font-extrabold tabular-nums"
+              >
                 {seats}
               </span>
               <button
@@ -363,7 +378,11 @@ export function RideSearchModes({
               ) : (
                 <Search aria-hidden="true" />
               )}
-              {isSearching ? "Searching rides…" : resolving ? "Checking location…" : "Find a Ride"}
+              {isSearching
+                ? "Searching rides…"
+                : resolving
+                  ? "Checking location…"
+                  : "Find a Ride · Share to Save"}
             </Button>
             {searchError && (
               <p role="alert" className="mt-3 text-xs font-medium text-destructive">
@@ -405,8 +424,12 @@ export function RideSearchModes({
                     {m.n}
                   </span>
                 </span>
-                <span className="mt-2 block text-base font-extrabold tracking-tight">{m.label}</span>
-                <span className={cn("mt-1 block text-xs", on ? "opacity-80" : "text-muted-foreground")}>
+                <span className="mt-2 block text-base font-extrabold tracking-tight">
+                  {m.label}
+                </span>
+                <span
+                  className={cn("mt-1 block text-xs", on ? "opacity-80" : "text-muted-foreground")}
+                >
                   {m.blurb}
                 </span>
                 <span
@@ -433,8 +456,9 @@ export function RideSearchModes({
               AI Mode lives in the Duri app
             </h3>
             <p className="mt-2 max-w-xl text-sm text-guest-foreground">
-              Describe your trip in plain language — “Tirupati to Kanipakam tomorrow morning, 2 seats”
-              — and Duri AI builds the search for you. On the web, Easy Mode gets you the same results.
+              Describe your trip in plain language — “Tirupati to Kanipakam tomorrow morning, 2
+              seats” — and Duri AI builds the search for you. On the web, Easy Mode gets you the
+              same results.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="guest" size="lg" className="h-12 rounded-xl">
@@ -458,7 +482,10 @@ export function RideSearchModes({
             aria-label="Search by Host phone number"
             onSubmit={(e) => {
               e.preventDefault();
-              void navigate({ to: "/rides", search: { mode: "rider", phone, seats: String(seats) } });
+              void navigate({
+                to: "/rides",
+                search: { mode: "rider", phone, seats: String(seats) },
+              });
             }}
             className="mt-5 grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-[1fr_auto]"
           >

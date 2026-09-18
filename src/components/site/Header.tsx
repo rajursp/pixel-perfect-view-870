@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const nav = [
   { label: "Find a Ride", to: "/find-a-ride" },
-  { label: "Offer a Ride", to: "/host" },
+  { label: "Share Seats", to: "/host" },
   { label: "Daily Commute", to: "/daily-commute" },
   { label: "My Rides", to: "/my-rides" },
   { label: "Safety", to: "/safety" },
@@ -64,7 +64,11 @@ export function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             className="inline-flex size-11 items-center justify-center rounded-md border border-border xl:hidden"
           >
-            {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+            {open ? (
+              <X aria-hidden="true" className="size-5" />
+            ) : (
+              <Menu aria-hidden="true" className="size-5" />
+            )}
           </button>
         </div>
       </div>
@@ -87,12 +91,12 @@ export function Header() {
           <div className="mt-3 flex gap-2">
             <Button asChild variant="guest" className="flex-1">
               <Link to="/find-a-ride" onClick={() => setOpen(false)}>
-                Find a Ride
+                Join a Ride
               </Link>
             </Button>
             <Button asChild variant="host" className="flex-1">
               <Link to="/host" onClick={() => setOpen(false)}>
-                Offer a Ride
+                Share Seats
               </Link>
             </Button>
           </div>

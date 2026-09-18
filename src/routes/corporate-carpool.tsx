@@ -24,12 +24,13 @@ export const Route = createFileRoute("/corporate-carpool")({
       {
         name: "description",
         content:
-          "Bring verified colleague carpooling to your office. Duri's free Corporate Carpool program helps HR, workplace and sustainability teams cut commute costs and parking demand.",
+          "Build a trusted workplace mobility network. Duri helps colleagues unlock unused commute capacity, share costs and reduce parking demand.",
       },
       { property: "og:title", content: "Free Corporate Carpool Program — Duri" },
       {
         property: "og:description",
-        content: "Employee carpooling with verified colleagues, live tracking and less parking pressure.",
+        content:
+          "Employee carpooling with verified colleagues, live tracking and less parking pressure.",
       },
     ],
     links: [{ rel: "canonical", href: "/corporate-carpool" }],
@@ -68,20 +69,47 @@ function Corporate() {
               Free Corporate Carpool Program
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Help employees share the commute they already make. Verified colleagues, recurring
-              schedules and shared travel costs — without adding a shuttle fleet.
+              Turn the journeys employees already make into a trusted workplace mobility network.
+              Unlock empty seats, share to save and reduce demand without adding a shuttle fleet.
             </p>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               {[
-                { icon: Wallet, title: "Employee commute savings", body: "Colleagues share fuel and toll costs on trips they already make." },
-                { icon: Users, title: "Verified colleagues", body: "Commute matching prioritises verified users on your office corridors." },
-                { icon: ParkingCircle, title: "Lower parking demand", body: "Shared cars mean fewer vehicles arriving at the same campus." },
-                { icon: Leaf, title: "Sustainability & CSR", body: "Shared mobility supports commute-related sustainability reporting." },
-                { icon: Smile, title: "Better employee experience", body: "Predictable, less stressful commutes with familiar co-travellers." },
-                { icon: Building2, title: "Multi-site friendly", body: "Set up corridors per office location and shift timing." },
+                {
+                  icon: Wallet,
+                  title: "Employee commute savings",
+                  body: "Colleagues share fuel and toll costs on trips they already make.",
+                },
+                {
+                  icon: Users,
+                  title: "Verified colleagues",
+                  body: "Commute matching prioritises verified users on your office corridors.",
+                },
+                {
+                  icon: ParkingCircle,
+                  title: "Lower parking demand",
+                  body: "Shared cars mean fewer vehicles arriving at the same campus.",
+                },
+                {
+                  icon: Leaf,
+                  title: "Sustainability & CSR",
+                  body: "Shared mobility supports commute-related sustainability reporting.",
+                },
+                {
+                  icon: Smile,
+                  title: "Better employee experience",
+                  body: "Predictable, less stressful commutes with familiar co-travellers.",
+                },
+                {
+                  icon: Building2,
+                  title: "Multi-site friendly",
+                  body: "Set up corridors per office location and shift timing.",
+                },
               ].map((c) => (
-                <article key={c.title} className="rounded-xl border border-host-border bg-host-soft p-5">
+                <article
+                  key={c.title}
+                  className="rounded-xl border border-host-border bg-host-soft p-5"
+                >
                   <c.icon aria-hidden="true" className="size-6 text-host" />
                   <h2 className="mt-3 font-semibold">{c.title}</h2>
                   <p className="mt-2 text-sm">{c.body}</p>
@@ -91,8 +119,8 @@ function Corporate() {
 
             <Disclaimer>
               Any savings example shown by Duri is illustrative and depends on assumptions such as
-              route distance, fuel price, vehicle mileage, tolls and occupancy. Duri does not publish
-              guaranteed savings, participation rates or emission-reduction claims.
+              route distance, fuel price, vehicle mileage, tolls and occupancy. Duri does not
+              publish guaranteed savings, participation rates or emission-reduction claims.
             </Disclaimer>
           </div>
 
@@ -120,11 +148,22 @@ function Corporate() {
               </div>
               <div>
                 <Label htmlFor="c-email">Work email</Label>
-                <Input id="c-email" type="email" required autoComplete="email" className="mt-1.5 h-11" />
+                <Input
+                  id="c-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  className="mt-1.5 h-11"
+                />
               </div>
               <div>
                 <Label htmlFor="c-company">Company</Label>
-                <Input id="c-company" required autoComplete="organization" className="mt-1.5 h-11" />
+                <Input
+                  id="c-company"
+                  required
+                  autoComplete="organization"
+                  className="mt-1.5 h-11"
+                />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -152,13 +191,19 @@ function Corporate() {
                   required
                 />
                 <Label htmlFor="c-consent" className="text-xs font-normal leading-relaxed">
-                  I agree that Duri may contact me about the Corporate Carpool program and process my
-                  details as described in the Privacy Policy.
+                  I agree that Duri may contact me about the Corporate Carpool program and process
+                  my details as described in the Privacy Policy.
                 </Label>
               </div>
             </div>
 
-            <Button type="submit" variant="host" size="lg" className="mt-6 w-full" disabled={!consent}>
+            <Button
+              type="submit"
+              variant="host"
+              size="lg"
+              className="mt-6 w-full"
+              disabled={!consent}
+            >
               Bring Duri to Your Office
             </Button>
           </form>
@@ -166,7 +211,12 @@ function Corporate() {
       </Section>
 
       <Section tone="surface" labelledBy="rollout">
-        <SectionHeading id="rollout" eyebrow="How rollout works" title="Four steps to a working office carpool" flow="host" />
+        <SectionHeading
+          id="rollout"
+          eyebrow="How rollout works"
+          title="Four steps to a working office carpool"
+          flow="host"
+        />
         <ol className="mt-8 grid gap-5 md:grid-cols-4">
           {[
             "Share your office locations, shift timings and main commute corridors.",
