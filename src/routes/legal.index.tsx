@@ -4,6 +4,8 @@ import { Breadcrumbs, FlowChip, Section } from "@/components/site/Bits";
 export const Route = createFileRoute("/legal/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Legal & Compliance — Terms, Privacy & Policies | Duri" },
       {
         name: "description",

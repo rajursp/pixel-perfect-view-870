@@ -15,6 +15,8 @@ export const Route = createFileRoute("/rideshare/$route")({
     const label = route ? `${route.from} to ${route.to}` : "Route";
     return {
       meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
         { title: `${label} Carpool & Ridesharing — Book a Seat | Duri` },
         {
           name: "description",

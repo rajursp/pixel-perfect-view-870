@@ -4,6 +4,8 @@ import { Breadcrumbs, Section } from "@/components/site/Bits";
 export const Route = createFileRoute("/legal/privacy")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Privacy Policy | Duri" },
       {
         name: "description",

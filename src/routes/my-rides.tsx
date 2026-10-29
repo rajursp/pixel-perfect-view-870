@@ -17,6 +17,8 @@ import heroImage from "@/assets/city-night.jpg";
 export const Route = createFileRoute("/my-rides")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "My Rides — Bookings, Tracking, Receipts & Support | Duri" },
       {
         name: "description",

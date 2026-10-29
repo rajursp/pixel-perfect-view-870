@@ -16,6 +16,8 @@ import heroImage from "@/assets/commute-duo.jpg";
 export const Route = createFileRoute("/how-duri-works")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "How Duri Works — Trusted Community Mobility" },
       {
         name: "description",
