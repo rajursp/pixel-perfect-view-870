@@ -37,7 +37,7 @@ const urls = USE_PROD_API_URLS ? API_BASE_URLS_PROD : API_BASE_URLS_TEST;
 export const AUTH_API_BASE = normalize(urls.auth);
 export const OFFER_API_BASE = normalize(urls.offer);
 export const CORE_API_BASE = OFFER_API_BASE;
-export const SEARCH_API_BASE_URL = CORE_API_BASE;
+export const SEARCH_API_BASE_URL = normalize(urls.search);
 export const FARE_ENGINE_API_BASE = normalize(urls.fareEngine);
 export const ADMIN_API_BASE = normalize(urls.admin);
 
