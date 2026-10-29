@@ -6,6 +6,7 @@
 type ApiBaseUrls = {
   auth: string;
   offer: string;
+  search: string;
   fareEngine: string;
   admin: string;
 };
@@ -13,6 +14,7 @@ type ApiBaseUrls = {
 const API_BASE_URLS_TEST: ApiBaseUrls = {
   auth: "https://auth-server-app.azurewebsites.net",
   offer: "https://chaloapp-server-api.azurewebsites.net",
+  search: "https://duri-test-search-api.greenmushroom-6e319197.eastasia.azurecontainerapps.io",
   fareEngine: "https://chaloapp-fe-api.azurewebsites.net",
   admin: "https://chaloapp-test-admin-apiapp.azurewebsites.net",
 };
@@ -20,6 +22,7 @@ const API_BASE_URLS_TEST: ApiBaseUrls = {
 const API_BASE_URLS_PROD: ApiBaseUrls = {
   auth: "https://duri-prod-auth-apiapp.azurewebsites.net",
   offer: "https://duri-prod-core-apiapp.azurewebsites.net",
+  search: "https://duri-prod-search-api.jollysky-bd2991cd.centralindia.azurecontainerapps.io",
   fareEngine: "https://duri-prod-fe-apiapp.azurewebsites.net",
   admin: "https://duri-prod-admin-apiapp.azurewebsites.net",
 };
