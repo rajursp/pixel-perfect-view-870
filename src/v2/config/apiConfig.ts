@@ -41,5 +41,8 @@ export const SEARCH_API_BASE_URL = CORE_API_BASE;
 export const FARE_ENGINE_API_BASE = normalize(urls.fareEngine);
 export const ADMIN_API_BASE = normalize(urls.admin);
 
+/** Dedicated Search API host — used by all Progressive search (Find Ride) calls. */
+export const SEARCH_API_BASE = normalize(urls.search);
+
 /** Guest phone used by the universal (test) token endpoint. */
 export const GUEST_AUTH_PHONE = "9381570951";
