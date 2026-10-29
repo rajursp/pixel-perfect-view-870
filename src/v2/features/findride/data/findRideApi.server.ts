@@ -32,7 +32,7 @@ export async function requestSearchRides(
   body: ProgressiveSearchRequest,
   accessToken: string,
 ): Promise<{ status: number; body: ProgressiveSearchResponse | null }> {
-  const url = new URL(`${SEARCH_API_BASE_URL}${FIND_RIDE_PATHS.searchRides}`);
+  const url = new URL(`${SEARCH_API_BASE}${FIND_RIDE_PATHS.searchRides}`);
 
   const res = await fetch(url, {
     method: "POST",
