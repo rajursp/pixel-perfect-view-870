@@ -8,6 +8,7 @@ type ApiBaseUrls = {
   offer: string;
   fareEngine: string;
   admin: string;
+  search: string;
 };
 
 const API_BASE_URLS_TEST: ApiBaseUrls = {
