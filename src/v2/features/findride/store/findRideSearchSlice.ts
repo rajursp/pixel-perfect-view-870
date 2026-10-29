@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { PlaceEndpoint } from "../types/placeEndpoint";
 import type { RideCardModel } from "../types/rideCard";
 import { FIND_RIDE_LIMITS, FIND_RIDE_STORAGE_KEYS } from "../constants/findRide.constants";
+import type { SearchProgress } from "../types/progressiveSearch";
 
 export type FindRideSearchState = {
   leavingFrom: PlaceEndpoint | null;
@@ -15,6 +16,7 @@ export type FindRideSearchState = {
   searchResults: RideCardModel[];
   totalRides: number;
   hasSearched: boolean;
+  searchProgress: SearchProgress | null;
 };
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
@@ -31,6 +33,7 @@ const initialState: FindRideSearchState = {
   searchResults: [],
   totalRides: 0,
   hasSearched: false,
+  searchProgress: null,
 };
 
 export const findRideSearchSlice = createSlice({
@@ -59,7 +62,16 @@ export const findRideSearchSlice = createSlice({
     },
     setSearching(state, action: PayloadAction<boolean>) {
       state.isSearching = action.payload;
-      if (action.payload) state.searchError = null;
+      if (action.payload) {
+        state.searchError = null;
+        state.searchProgress = null;
+        state.searchResults = [];
+        state.totalRides = 0;
+        state.hasSearched = true;
+      }
+    },
+    setSearchProgress(state, action: PayloadAction<SearchProgress>) {
+      state.searchProgress = action.payload;
     },
     setSearchError(state, action: PayloadAction<string | null>) {
       state.searchError = action.payload;
@@ -89,6 +101,7 @@ export const {
   setDetectingLocation,
   setLocationError,
   setSearching,
+  setSearchProgress,
   setSearchError,
   setSearchResults,
   hydrateFindRideSearch,

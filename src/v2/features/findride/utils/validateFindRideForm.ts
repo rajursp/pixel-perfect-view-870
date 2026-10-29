@@ -2,7 +2,7 @@ import { FIND_RIDE_LIMITS } from "../constants/findRide.constants";
 import type { PlaceEndpoint } from "../types/placeEndpoint";
 
 const isComplete = (p: PlaceEndpoint | null): p is PlaceEndpoint =>
-  Boolean(p && p.formlocation && p.lat != null && p.lng != null);
+  Boolean(p && p.formlocation && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180);
 
 /** Returns an error message, or null when the form is valid. */
 export function validateFindRideForm(input: {
@@ -19,9 +19,11 @@ export function validateFindRideForm(input: {
     input.goingTo.formlocation.trim().toLowerCase()
   )
     return "“Leaving from” and “Going to” cannot be the same location.";
-  if (!input.travelDate) return "Choose your travel date.";
+  const parsed = new Date(`${input.travelDate}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.travelDate) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.travelDate)
+    return "Choose a valid travel date.";
   if (
-    input.seatsNeeded < FIND_RIDE_LIMITS.minSeats ||
+    !Number.isInteger(input.seatsNeeded) || input.seatsNeeded < FIND_RIDE_LIMITS.minSeats ||
     input.seatsNeeded > FIND_RIDE_LIMITS.maxSeats
   )
     return `Seats needed must be between ${FIND_RIDE_LIMITS.minSeats} and ${FIND_RIDE_LIMITS.maxSeats}.`;

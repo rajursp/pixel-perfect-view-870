@@ -1,6 +1,6 @@
 export const FIND_RIDE_PATHS = {
   universalToken: "/api/test/show-token",
-  searchRides: "/rides",
+  searchRides: "/api/Search/progressive",
 } as const;
 
 export const FIND_RIDE_STORAGE_KEYS = {
