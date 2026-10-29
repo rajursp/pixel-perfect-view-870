@@ -14,7 +14,7 @@ type ApiBaseUrls = {
 const API_BASE_URLS_TEST: ApiBaseUrls = {
   auth: "https://duri-test-auth-api.greenmushroom-6e319197.eastasia.azurecontainerapps.io",
   offer: "https://duri-test-server-api.greenmushroom-6e319197.eastasia.azurecontainerapps.io",
-  fareEngine: "https://chaloapp-fe-api.azurewebsites.net",
+  fareEngine: "https://duri-test-fe-api.greenmushroom-6e319197.eastasia.azurecontainerapps.io",
   admin: "https://chaloapp-test-admin-apiapp.azurewebsites.net",
   search: "https://duri-test-search-api.greenmushroom-6e319197.eastasia.azurecontainerapps.io",
 };
