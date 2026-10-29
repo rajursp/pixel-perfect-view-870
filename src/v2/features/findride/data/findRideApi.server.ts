@@ -13,12 +13,14 @@ export async function requestUniversalToken(phone: string = GUEST_AUTH_PHONE) {
   const url = new URL(`${AUTH_API_BASE}${FIND_RIDE_PATHS.universalToken}`);
   url.searchParams.set("phone", phone);
 
-  const res = await fetch(url, { headers: { accept: "*/*" }, signal: AbortSignal.timeout(15000) });
+  const res = await fetch(url, { headers: { accept: "*/*" }, signal: AbortSignal.timeout(15000) }).catch(() => {
+    throw new Error("We couldn’t connect to the ride service. Please try again.");
+  });
   if (!res.ok) throw new Error("We couldn’t start your search. Please try again.");
 
   const data = (await res.json()) as UniversalTokenResponse;
   const accessToken = data.accessToken ?? data.access_token;
-  if (!accessToken) throw new Error("Universal token response had no access token");
+  if (!accessToken) throw new Error("We couldn’t start your search. Please try again.");
 
   return {
     accessToken,
@@ -42,6 +44,8 @@ export async function requestSearchRides(
       Authorization: `Bearer ${accessToken}`,
       lang: "en",
     },
+  }).catch(() => {
+    throw new Error("We couldn’t connect to the ride service. Please try again.");
   });
 
   if (res.status === 401) return { status: 401, body: null };

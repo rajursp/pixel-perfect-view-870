@@ -13,3 +13,4 @@
 - Keep request schemas/types and payload builders client-safe within the feature; HTTP and response validation belong in server-only services, iteration orchestration in pure logic, token retries in the repository, and UI state in the hook/store, to prevent duplication and keep progressive search independently testable.
 - Use the centralized API configuration for all feature hosts; search aliases Core so test/production switching stays consistent.
 - Progressive search is click-only, sequential and bounded; immutable criteria and repeated-token detection prevent duplicate requests and runaway loops.
+- Feature tests live in tests/findride and run with Bun so test-runner types never enter the production source compilation.
