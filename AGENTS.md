@@ -14,3 +14,4 @@
 - Use the centralized API configuration for all feature hosts; search aliases Core so test/production switching stays consistent.
 - Progressive search is click-only, sequential and bounded; immutable criteria and repeated-token detection prevent duplicate requests and runaway loops.
 - Feature tests live in tests/findride and run with Bun so test-runner types never enter the production source compilation.
+- Expected external service outages return typed success/failure data from server functions; the repository converts failures into locally handled form errors so RPC failures cannot blank the page.
