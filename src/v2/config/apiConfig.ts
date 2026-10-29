@@ -8,7 +8,6 @@ type ApiBaseUrls = {
   offer: string;
   fareEngine: string;
   admin: string;
-  search: string;
 };
 
 const API_BASE_URLS_TEST: ApiBaseUrls = {
@@ -16,7 +15,6 @@ const API_BASE_URLS_TEST: ApiBaseUrls = {
   offer: "https://chaloapp-server-api.azurewebsites.net",
   fareEngine: "https://chaloapp-fe-api.azurewebsites.net",
   admin: "https://chaloapp-test-admin-apiapp.azurewebsites.net",
-  search: "https://duri-test-search-api.greenmushroom-6e319197.eastasia.azurecontainerapps.io",
 };
 
 const API_BASE_URLS_PROD: ApiBaseUrls = {
@@ -24,7 +22,6 @@ const API_BASE_URLS_PROD: ApiBaseUrls = {
   offer: "https://duri-prod-core-apiapp.azurewebsites.net",
   fareEngine: "https://duri-prod-fe-apiapp.azurewebsites.net",
   admin: "https://duri-prod-admin-apiapp.azurewebsites.net",
-  search: "https://duri-prod-search-api.jollysky-bd2991cd.centralindia.azurecontainerapps.io",
 };
 
 /** Single flip: false = TEST stack, true = PROD stack. */
@@ -37,11 +34,9 @@ const urls = USE_PROD_API_URLS ? API_BASE_URLS_PROD : API_BASE_URLS_TEST;
 export const AUTH_API_BASE = normalize(urls.auth);
 export const OFFER_API_BASE = normalize(urls.offer);
 export const CORE_API_BASE = OFFER_API_BASE;
+export const SEARCH_API_BASE_URL = CORE_API_BASE;
 export const FARE_ENGINE_API_BASE = normalize(urls.fareEngine);
 export const ADMIN_API_BASE = normalize(urls.admin);
-
-/** Dedicated Search API host — used by all Progressive search (Find Ride) calls. */
-export const SEARCH_API_BASE = normalize(urls.search);
 
 /** Guest phone used by the universal (test) token endpoint. */
 export const GUEST_AUTH_PHONE = "9381570951";
