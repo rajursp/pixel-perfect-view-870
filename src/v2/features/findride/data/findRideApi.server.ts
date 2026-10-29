@@ -2,7 +2,7 @@
  * Server-side HTTP for Find Ride (Universal Token + Search Rides).
  * Hosts always come from @/v2/config/apiConfig — never hardcoded here.
  */
-import { AUTH_API_BASE, GUEST_AUTH_PHONE, SEARCH_API_BASE_URL } from "@/v2/config/apiConfig";
+import { AUTH_API_BASE, GUEST_AUTH_PHONE, SEARCH_API_BASE } from "@/v2/config/apiConfig";
 import { FIND_RIDE_PATHS } from "../constants/findRide.constants";
 import type { UniversalTokenResponse } from "../types/findRideSearch";
 import { progressiveResponseSchema, type ProgressiveSearchRequest, type ProgressiveSearchResponse } from "../types/progressiveSearch";
