@@ -12,7 +12,7 @@ type Options = {
 /** Sequential, bounded iterations; stop immediately when actual rides become available. */
 export async function runProgressiveSearch(initial: ProgressiveSearchRequest, options: Options): Promise<FindRideSearchResult> {
   const seenTokens = new Set<string>();
-  let body = { ...initial, iterationToken: null };
+  let body: ProgressiveSearchRequest = { ...initial, iterationToken: null };
   const wait = options.wait ?? (() => new Promise<void>((resolve) => setTimeout(resolve, 1100)));
   for (let iteration = 1; iteration <= MAX_SEARCH_ITERATIONS; iteration++) {
     const response = progressiveResponseSchema.parse(await options.request(body));
