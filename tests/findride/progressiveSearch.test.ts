@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { runProgressiveSearch, MAX_SEARCH_ITERATIONS } from "./progressiveSearch";
-import { buildProgressiveRequest } from "../utils/buildProgressiveRequest";
-import { validateFindRideForm } from "../utils/validateFindRideForm";
-import type { ProgressiveSearchResponse } from "../types/progressiveSearch";
+import { runProgressiveSearch, MAX_SEARCH_ITERATIONS } from "../../src/v2/features/findride/logic/progressiveSearch";
+import { buildProgressiveRequest } from "../../src/v2/features/findride/utils/buildProgressiveRequest";
+import { validateFindRideForm } from "../../src/v2/features/findride/utils/validateFindRideForm";
+import type { ProgressiveSearchResponse } from "../../src/v2/features/findride/types/progressiveSearch";
 
 const criteria = {
   leavingFrom: { formlocation: "Origin", city: "", area: "", state: null, lat: 17.4435, lng: 78.3772 },
