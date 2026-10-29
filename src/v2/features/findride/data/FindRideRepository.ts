@@ -38,7 +38,9 @@ export async function ensureUniversalToken(force = false): Promise<string> {
     const existing = readToken();
     if (existing) return existing;
   }
-  const token = await fetchUniversalToken({});
+  const response = await fetchUniversalToken({});
+  if (!response.ok) throw new Error(response.error);
+  const token = response.data;
   writeToken(token.accessToken, token.refreshToken);
   return token.accessToken;
 }
@@ -52,10 +54,14 @@ export async function searchRides(
   return runProgressiveSearch(initial, {
     ...(onProgress ? { onProgress } : {}),
     request: async (body) => {
-      let res = await searchRidesRequest({ data: { body, accessToken: token } });
+      let response = await searchRidesRequest({ data: { body, accessToken: token } });
+      if (!response.ok) throw new Error(response.error);
+      let res = response.data;
       if (res.status === 401) {
         token = await ensureUniversalToken(true);
-        res = await searchRidesRequest({ data: { body, accessToken: token } });
+        response = await searchRidesRequest({ data: { body, accessToken: token } });
+        if (!response.ok) throw new Error(response.error);
+        res = response.data;
       }
       if (!res.json) throw new Error("Your search session expired. Please try again.");
       return progressiveResponseSchema.parse(JSON.parse(res.json));
