@@ -54,6 +54,7 @@ export async function searchRides(
   return runProgressiveSearch(initial, {
     ...(onProgress ? { onProgress } : {}),
     request: async (body) => {
+      console.info("[ProgressiveSearch] request", body);
       let response = await searchRidesRequest({ data: { body, accessToken: token } });
       if (!response.ok) throw new Error(response.error);
       let res = response.data;
@@ -63,6 +64,7 @@ export async function searchRides(
         if (!response.ok) throw new Error(response.error);
         res = response.data;
       }
+      console.info("[ProgressiveSearch] response", response);
       if (!res.json) throw new Error("Your search session expired. Please try again.");
       return progressiveResponseSchema.parse(JSON.parse(res.json));
     },

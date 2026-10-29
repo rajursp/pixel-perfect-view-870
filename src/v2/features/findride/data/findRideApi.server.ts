@@ -33,6 +33,8 @@ export async function requestSearchRides(
   accessToken: string,
 ): Promise<{ status: number; body: ProgressiveSearchResponse | null }> {
   const url = new URL(`${SEARCH_API_BASE}${FIND_RIDE_PATHS.searchRides}`);
+  const startedAt = Date.now();
+  console.info("[ProgressiveSearch] → REQUEST", JSON.stringify({ url: url.toString(), method: "POST", auth: `Bearer …${accessToken.slice(-6)}`, body }));
 
   const res = await fetch(url, {
     method: "POST",
@@ -44,14 +46,30 @@ export async function requestSearchRides(
       Authorization: `Bearer ${accessToken}`,
       lang: "en",
     },
-  }).catch(() => {
+  }).catch((err: unknown) => {
+    console.error("[ProgressiveSearch] ✕ NETWORK ERROR", url.toString(), err instanceof Error ? `${err.name}: ${err.message}` : err);
     throw new Error("We couldn’t connect to the ride service. Please try again.");
   });
+
+  const rawText = await res.text();
+  console.info("[ProgressiveSearch] ← RESPONSE", JSON.stringify({ status: res.status, ms: Date.now() - startedAt, body: rawText.slice(0, 4000) }));
 
   if (res.status === 401) return { status: 401, body: null };
   if (!res.ok) {
     console.error(`Progressive search failed [${res.status}]`);
     throw new Error(res.status === 400 ? "Please check your travel details and try again." : "Rides are temporarily unavailable. Please try again.");
   }
-  return { status: res.status, body: progressiveResponseSchema.parse(await res.json()) };
+  let json: unknown;
+  try {
+    json = JSON.parse(rawText);
+  } catch {
+    console.error("[ProgressiveSearch] ✕ Response is not valid JSON");
+    throw new Error("Rides are temporarily unavailable. Please try again.");
+  }
+  const parsed = progressiveResponseSchema.safeParse(json);
+  if (!parsed.success) {
+    console.error("[ProgressiveSearch] ✕ Response shape mismatch", JSON.stringify(parsed.error.issues));
+    throw new Error("Rides are temporarily unavailable. Please try again.");
+  }
+  return { status: res.status, body: parsed.data };
 }
