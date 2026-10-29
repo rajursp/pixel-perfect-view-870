@@ -16,6 +16,7 @@ const API_BASE_URLS_TEST: ApiBaseUrls = {
   offer: "https://chaloapp-server-api.azurewebsites.net",
   fareEngine: "https://chaloapp-fe-api.azurewebsites.net",
   admin: "https://chaloapp-test-admin-apiapp.azurewebsites.net",
+  search: "https://duri-test-search-api.greenmushroom-6e319197.eastasia.azurecontainerapps.io",
 };
 
 const API_BASE_URLS_PROD: ApiBaseUrls = {
@@ -23,6 +24,7 @@ const API_BASE_URLS_PROD: ApiBaseUrls = {
   offer: "https://duri-prod-core-apiapp.azurewebsites.net",
   fareEngine: "https://duri-prod-fe-apiapp.azurewebsites.net",
   admin: "https://duri-prod-admin-apiapp.azurewebsites.net",
+  search: "https://duri-prod-search-api.jollysky-bd2991cd.centralindia.azurecontainerapps.io",
 };
 
 /** Single flip: false = TEST stack, true = PROD stack. */
