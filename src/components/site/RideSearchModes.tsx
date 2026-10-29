@@ -107,7 +107,7 @@ export function RideSearchModes({
   const { detect, isDetecting, locationError } = useFindRideCurrentLocation({
     autoDetectOnce: !defaultPickup,
   });
-  const { submit, isSearching, searchError } = useFindRideSearch();
+  const { submit, isSearching, searchError, searchProgress } = useFindRideSearch();
 
   const [pickup, setPickup] = useState(defaultPickup);
   const [drop, setDrop] = useState(defaultDrop);
@@ -384,6 +384,13 @@ export function RideSearchModes({
                   ? "Checking location…"
                   : "Find a Ride · Share to Save"}
             </Button>
+            {isSearching && (
+              <p role="status" aria-live="polite" className="mt-3 text-xs text-muted-foreground">
+                {searchProgress
+                  ? `Searching nearby rides · Step ${searchProgress.iteration}${searchProgress.searchedRadiusKm != null ? ` · ${searchProgress.searchedRadiusKm} km searched` : ""}${searchProgress.nextSearchableRadiusKm != null ? ` · Next: ${searchProgress.nextSearchableRadiusKm} km` : ""}`
+                  : "Looking for rides on your route…"}
+              </p>
+            )}
             {searchError && (
               <p role="alert" className="mt-3 text-xs font-medium text-destructive">
                 {searchError}

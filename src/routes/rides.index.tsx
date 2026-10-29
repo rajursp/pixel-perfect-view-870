@@ -44,6 +44,8 @@ export const Route = createFileRoute("/rides/")({
           "Browse available Duri rides with seats, Host verification status, vehicle details and per-seat cost contribution. Filter by time, fare and preferences.",
       },
       { property: "og:title", content: "Available Rides on Duri" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Compare shared rides by time, seats, fare and Host verification status.",
@@ -65,7 +67,7 @@ function AvailableRides() {
   const [rideId, setRideId] = useState(search.rideId ?? "");
 
   const live = useSelectSearchResults();
-  const useLive = live.hasSearched;
+  const useLive = search.mode === "easy" || (live.hasSearched && !search.mode);
 
   const phoneQuery = search.mode === "rider" ? digits(search.phone ?? "") : "";
 
@@ -187,7 +189,7 @@ function AvailableRides() {
             {useLive ? (
               liveRides.length === 0 ? (
                 <div className="rounded-xl border border-border bg-surface p-8 text-center">
-                  <h2 className="text-lg font-semibold">No rides available for this search</h2>
+                  <h2 className="text-lg font-semibold">No rides found</h2>
                   <p className="mt-2 text-sm text-muted-foreground">
                     Duri never manufactures availability. Try another date, widen your filters, or
                     save your travel details so Hosts on this corridor get notified.

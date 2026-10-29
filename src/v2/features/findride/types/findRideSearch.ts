@@ -7,7 +7,6 @@ export type FindRideSearchCriteria = {
   /** YYYY-MM-DD */
   travelDate: string;
   seatsNeeded: number;
-  time?: string;
 };
 
 /** Raw ride item from GET {OFFER_API_BASE}/rides (keys vary). */

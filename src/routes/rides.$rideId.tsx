@@ -13,6 +13,8 @@ export const Route = createFileRoute("/rides/$rideId")({
   },
   head: ({ params }) => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: `Ride ${params.rideId} — Ride Details | Duri` },
       {
         name: "description",

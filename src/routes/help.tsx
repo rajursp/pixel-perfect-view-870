@@ -11,6 +11,8 @@ import heroImage from "@/assets/safety-wheel.jpg";
 export const Route = createFileRoute("/help")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Help & Support — Report an Issue or Raise a Grievance | Duri" },
       {
         name: "description",

@@ -21,6 +21,8 @@ import heroImage from "@/assets/commute-duo.jpg";
 export const Route = createFileRoute("/daily-commute/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Daily Commute Carpool — Office Commute Sharing | Duri" },
       {
         name: "description",

@@ -14,6 +14,8 @@ export const Route = createFileRoute("/daily-commute/$city")({
     const name = city?.name ?? "City";
     return {
       meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
         { title: `${name} Daily Commute Carpool — Office Ride Sharing | Duri` },
         {
           name: "description",

@@ -3,14 +3,14 @@
  * No React and no host strings here.
  */
 import { FIND_RIDE_STORAGE_KEYS } from "../constants/findRide.constants";
-import { mapSearchRidesResponse } from "../logic/responseMapper";
-import { buildFindRideQuery } from "../utils/buildFindRideQuery";
+import { runProgressiveSearch } from "../logic/progressiveSearch";
+import { buildProgressiveRequest } from "../utils/buildProgressiveRequest";
 import type {
-  ApiSearchRidesResponse,
   FindRideSearchCriteria,
   FindRideSearchResult,
 } from "../types/findRideSearch";
 import { fetchUniversalToken, searchRidesRequest } from "./findRide.functions";
+import { progressiveResponseSchema, type SearchProgress } from "../types/progressiveSearch";
 
 const readToken = () => {
   if (typeof window === "undefined") return null;
@@ -38,24 +38,33 @@ export async function ensureUniversalToken(force = false): Promise<string> {
     const existing = readToken();
     if (existing) return existing;
   }
-  const token = await fetchUniversalToken({});
+  const response = await fetchUniversalToken({});
+  if (!response.ok) throw new Error(response.error);
+  const token = response.data;
   writeToken(token.accessToken, token.refreshToken);
   return token.accessToken;
 }
 
 export async function searchRides(
   criteria: FindRideSearchCriteria,
+  onProgress?: (progress: SearchProgress) => void,
 ): Promise<FindRideSearchResult> {
-  const query = buildFindRideQuery(criteria);
-
+  const initial = buildProgressiveRequest(criteria);
   let token = await ensureUniversalToken();
-  let res = await searchRidesRequest({ data: { query, accessToken: token } });
-
-  if (res.status === 401) {
-    token = await ensureUniversalToken(true);
-    res = await searchRidesRequest({ data: { query, accessToken: token } });
-  }
-  if (!res.json) throw new Error("Search rides was not authorised. Please try again.");
-
-  return mapSearchRidesResponse(JSON.parse(res.json) as ApiSearchRidesResponse);
+  return runProgressiveSearch(initial, {
+    ...(onProgress ? { onProgress } : {}),
+    request: async (body) => {
+      let response = await searchRidesRequest({ data: { body, accessToken: token } });
+      if (!response.ok) throw new Error(response.error);
+      let res = response.data;
+      if (res.status === 401) {
+        token = await ensureUniversalToken(true);
+        response = await searchRidesRequest({ data: { body, accessToken: token } });
+        if (!response.ok) throw new Error(response.error);
+        res = response.data;
+      }
+      if (!res.json) throw new Error("Your search session expired. Please try again.");
+      return progressiveResponseSchema.parse(JSON.parse(res.json));
+    },
+  });
 }

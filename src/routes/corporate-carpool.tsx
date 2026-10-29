@@ -20,6 +20,8 @@ import heroImage from "@/assets/city-night.jpg";
 export const Route = createFileRoute("/corporate-carpool")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Free Corporate Carpool Program for Employers | Duri" },
       {
         name: "description",

@@ -8,6 +8,8 @@ import heroImage from "@/assets/hero-highway.jpg";
 export const Route = createFileRoute("/download-app")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Download the Duri App — Ride Alerts & Live Trip Updates" },
       {
         name: "description",

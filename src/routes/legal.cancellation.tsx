@@ -4,6 +4,8 @@ import { Breadcrumbs, Disclaimer, Section } from "@/components/site/Bits";
 export const Route = createFileRoute("/legal/cancellation")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Cancellation Policy | Duri" },
       {
         name: "description",
