@@ -30,3 +30,6 @@
 - [x] Rebuild the page from the old site's content, with the Cyberabad carpool context from the press.
 - [x] Confirm the Hindu article used is the intended one.
 - [ ] Deliver enquiry form submissions to the corporate team — waits on where enquiries should go.
+
+# Route section cleanup
+- [x] Remove popular routes and city commute guides from Daily Commute and Corporate Carpool pages.

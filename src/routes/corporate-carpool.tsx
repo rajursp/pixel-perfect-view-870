@@ -19,7 +19,6 @@ import {
   ParkingCircle,
   Presentation,
   Quote,
-  Route as RouteIcon,
   Smartphone,
   TrafficCone,
   Users,
@@ -39,7 +38,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { intercityRoutes } from "@/lib/duri-data";
 import heroPhoto from "@/assets/hyderabad-roads.webp.asset.json";
 
 export const Route = createFileRoute("/corporate-carpool")({
@@ -794,40 +792,6 @@ function Corporate() {
             </Button>
           </form>
         </div>
-      </Section>
-
-      <Section
-        tone="surface"
-        labelledBy="popular-rides"
-        className="border-t border-border !py-14 md:!py-16"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="popular-rides" className="text-2xl font-bold tracking-normal md:text-3xl">
-            Popular rides
-          </h2>
-          <Link
-            to="/find-a-ride"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-host underline-offset-4 hover:underline"
-          >
-            All routes <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {intercityRoutes.slice(0, 8).map((r) => (
-            <li key={r.slug}>
-              <Link
-                to="/rideshare/$route"
-                params={{ route: r.slug }}
-                className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold shadow-card transition-colors hover:bg-host-soft"
-              >
-                <RouteIcon className="size-4 shrink-0 text-host" aria-hidden="true" />
-                <span className="min-w-0 truncate">
-                  {r.from} ↔ {r.to}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <FaqSection faqs={faqs} title="Corporate Carpool — FAQs" id="corp-faqs" />

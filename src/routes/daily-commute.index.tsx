@@ -31,7 +31,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { AppStoreIcon, GooglePlayIcon } from "@/components/site/StoreIcons";
 import { Button } from "@/components/ui/button";
 import { DURI_APP_STORES } from "@/lib/app-stores";
-import { commuteCities } from "@/lib/duri-data";
 import heroPhoto from "@/assets/hyderabad-professionals.webp.asset.json";
 
 export const Route = createFileRoute("/daily-commute/")({
@@ -122,17 +121,6 @@ const guestSteps = [
   "Save trusted Hosts in Know My Hosts — Duri matches them first.",
   "Get a confirmed seat for the entire week, auto-renewed every Sunday.",
   "Pay only your fuel share. Chat, reschedule or cancel anytime.",
-];
-
-const popularCorridors = [
-  { from: "Gachibowli", to: "HITEC City", time: "25 min" },
-  { from: "Whitefield", to: "Electronic City", time: "55 min" },
-  { from: "Hinjewadi", to: "Magarpatta", time: "45 min" },
-  { from: "OMR", to: "Tidel Park", time: "30 min" },
-  { from: "Cyber City", to: "Connaught Place", time: "40 min" },
-  { from: "Powai", to: "BKC", time: "35 min" },
-  { from: "Madhapur", to: "Kondapur", time: "20 min" },
-  { from: "Marathahalli", to: "Manyata Tech Park", time: "50 min" },
 ];
 
 const companies = [
@@ -425,64 +413,6 @@ function DailyCommute() {
               </span>
               <h3 className="mt-4 text-lg font-semibold tracking-normal">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section labelledBy="corridors-title" className="!py-14 md:!py-20">
-        <div className="max-w-2xl">
-          <h2 id="corridors-title" className="text-3xl font-bold tracking-normal md:text-4xl">
-            Popular commute routes
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            The in-city corridors where Duri commuters are saving the most.
-          </p>
-        </div>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {popularCorridors.map(({ from, to, time }) => (
-            <li
-              key={`${from}-${to}`}
-              className="rounded-xl border border-border bg-card p-5 shadow-card"
-            >
-              <div className="flex gap-3">
-                <div className="flex flex-col items-center pt-1.5" aria-hidden="true">
-                  <span className="size-2.5 rounded-full border-2 border-commute" />
-                  <span className="my-1 w-px flex-1 border-l border-dashed border-commute" />
-                  <span className="size-2.5 rounded-full bg-commute" />
-                </div>
-                <div className="min-w-0 space-y-3">
-                  <p className="truncate font-semibold">{from}</p>
-                  <p className="truncate font-semibold">{to}</p>
-                </div>
-              </div>
-              <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-commute">
-                <Clock3 className="size-3.5" aria-hidden="true" /> {time}
-              </p>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="mt-12 text-xl font-semibold tracking-normal">City commute guides</h3>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Daily carpool hubs by city — office zones and the corridors commuters share.
-        </p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {commuteCities.map((c) => (
-            <li key={c.slug}>
-              <Link
-                to="/daily-commute/$city"
-                params={{ city: c.slug }}
-                className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:bg-commute-soft"
-              >
-                <Building2 className="mt-0.5 size-5 shrink-0 text-commute" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className="block font-semibold">{c.name} daily commute</span>
-                  <span className="mt-1 block text-xs text-muted-foreground">
-                    {c.corridors.join(" · ")}
-                  </span>
-                </span>
-              </Link>
             </li>
           ))}
         </ul>
