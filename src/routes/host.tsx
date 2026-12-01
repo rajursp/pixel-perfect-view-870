@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs, FlowChip, JsonLd, Section } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
+import { HostDemandToolbox } from "@/components/site/HostDemandToolbox";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -110,35 +111,38 @@ function HostPage() {
     <>
       <Breadcrumbs items={[{ label: "Share a Ride" }]} />
       <Section labelledBy="page-title" className="!py-10 md:!py-12" reveal={false}>
-        <div className="mx-auto max-w-3xl text-center">
-          <img
-            src={mark.url}
-            alt="Duri app"
-            width={48}
-            height={48}
-            className="mx-auto mb-4 size-12"
-          />
-          <FlowChip flow="host">
-            <Smartphone className="size-3.5" aria-hidden="true" /> Only in the Duri app
-          </FlowChip>
-          <h1 id="page-title" className="mt-4 text-4xl font-bold tracking-normal md:text-5xl">
-            Share a Ride
-          </h1>
-          <p className="mt-4 text-xl font-medium">Your journey. Our community. Share to save.</p>
-          <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-            Already making the trip? Welcome co-travellers and share travel costs. Start with a
-            quick, one-time setup in the app.
-          </p>
-          <Button asChild variant="host" size="lg" className="mt-6">
-            <Link to={HOST_ACTION_DESTINATIONS.share}>
-              <Smartphone aria-hidden="true" /> Share a Ride in the app{" "}
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-          <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="size-4 shrink-0 text-host" aria-hidden="true" /> App-only for
-            security and easy online validation.
-          </p>
+        <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <HostDemandToolbox className="order-2 lg:order-2" />
+          <div className="order-1 mx-auto max-w-3xl text-center lg:order-1 lg:mx-0 lg:text-left">
+            <img
+              src={mark.url}
+              alt="Duri app"
+              width={48}
+              height={48}
+              className="mx-auto mb-4 size-12 lg:mx-0"
+            />
+            <FlowChip flow="host">
+              <Smartphone className="size-3.5" aria-hidden="true" /> Only in the Duri app
+            </FlowChip>
+            <h1 id="page-title" className="mt-4 text-4xl font-bold tracking-normal md:text-5xl">
+              Share a Ride
+            </h1>
+            <p className="mt-4 text-xl font-medium">Your journey. Our community. Share to save.</p>
+            <p className="mx-auto mt-3 max-w-xl text-muted-foreground lg:mx-0">
+              Already making the trip? Welcome co-travellers and share travel costs. Start with a
+              quick, one-time setup in the app.
+            </p>
+            <Button asChild variant="host" size="lg" className="mt-6">
+              <Link to={HOST_ACTION_DESTINATIONS.share}>
+                <Smartphone aria-hidden="true" /> Share a Ride in the app{" "}
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground lg:justify-start">
+              <ShieldCheck className="size-4 shrink-0 text-host" aria-hidden="true" /> App-only for
+              security and easy online validation.
+            </p>
+          </div>
         </div>
       </Section>
 

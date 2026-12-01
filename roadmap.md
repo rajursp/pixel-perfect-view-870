@@ -12,3 +12,6 @@
 - [x] Rename Host actions throughout the site to Share a Ride.
 - [x] Replace the Host web form with app-only guidance, one-time verification and two-step ride setup.
 - [x] Verify desktop/mobile layouts and app-only action destinations.
+# Host toolbox
+- [x] Add a demand toolbox at the top of Share a Ride: route and date in, Guests looking, seat occupancy and cost saving out, with default community stats.
+- [ ] Replace indicative figures with real demand data — waits on a demand data source.
