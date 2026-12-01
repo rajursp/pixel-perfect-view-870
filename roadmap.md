@@ -38,7 +38,7 @@
 - [x] Add a routes footer (Popular Routes, Daily Commutes) above the main footer and regroup the main footer into Company, Ride & Host, Commute, Trust & Legal, Help & Support.
 - [x] Build About Us, News and Duri Benefits pages and link them from the footer.
 - [ ] Give My Support Tickets its own page — waits on a support ticket system.
-- [x] Phone footer: only Company and Trust & Legal, shown on expansion.
+- [x] Phone footer: all six sections, each shown on expansion.
 - [x] Add Green Mobility footer section (Partners, Rewards, Members, Admin) with a page each, plus a Green Mobility overview page.
 
 # Find a Ride on phones

@@ -119,9 +119,8 @@ const sections: { title: string; items: FooterItem[] }[] = [
 
 const linkClass = "hover:text-footer-foreground";
 
-/** Phones show only these sections, collapsed until tapped. */
-const mobileSectionTitles = ["Company", "Trust & Legal"];
-const mobileSections = sections.filter((s) => mobileSectionTitles.includes(s.title));
+/** Phones show every section, each collapsed until tapped. */
+const mobileSections = sections;
 
 function FooterLink({ item }: { item: FooterItem }) {
   if ("href" in item) {

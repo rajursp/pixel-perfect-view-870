@@ -24,5 +24,5 @@
 - Expected external service outages return typed success/failure data from server functions; the repository converts failures into locally handled form errors so RPC failures cannot blank the page.
 
 ## Footer
-- Footer sections come from one list in the Footer component; the phone footer renders a filtered subset as native collapsed disclosures, so desktop and phone links cannot drift.
+- Footer sections come from one list in the Footer component; the phone footer renders that same list as native collapsed disclosures, so desktop and phone links cannot drift.
 - Green Mobility topic pages (Partners, Rewards, Members, Admin) share one layout component and pass only their copy; this keeps the four pages visually identical.
