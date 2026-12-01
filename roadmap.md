@@ -16,3 +16,8 @@
 # Host toolbox
 - [x] Add a demand toolbox at the top of Share a Ride: route and date in, Guests looking, seat occupancy and cost saving out, with default community stats.
 - [ ] Replace indicative figures with real demand data — waits on a demand data source.
+
+# Emergency wording and photography
+- [x] Replace SOS site-wide with in-route emergency calling to nearby police and hospitals.
+- [x] Reduce black image overlays and show photographs at full opacity.
+- [x] Verify emergency copy and clear backgrounds on desktop and mobile.

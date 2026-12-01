@@ -91,7 +91,7 @@ function Help() {
           <div className="space-y-5">
             {[
               { t: "Ride & booking help", b: "Booking status, seat changes, cancellations and receipts.", to: "/my-rides", cta: "Open My Rides" },
-              { t: "Safety & emergency", b: "Verification, tracking, SOS support and reporting a user.", to: "/safety", cta: "Safety at Duri" },
+              { t: "Safety & emergency", b: "Verification, tracking, in-route emergency calling to nearby police and hospitals, and reporting a user.", to: "/safety", cta: "Safety at Duri" },
               { t: "Hosting help", b: "Publishing rides, approvals, seats and cost contribution.", to: "/host", cta: "Host guide" },
               { t: "Legal, privacy & account deletion", b: "Terms, privacy, cancellation policy and deleting your account.", to: "/legal", cta: "Legal hub" },
             ].map((c) => (

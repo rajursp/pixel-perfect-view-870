@@ -81,8 +81,8 @@ const trustItems = [
   },
   {
     icon: ShieldCheck,
-    title: "SOS & emergency support",
-    body: "SOS and emergency support are available through supported flows.",
+    title: "In-Route Emergency Calling",
+    body: "Call nearby police and hospitals during supported trips in the Duri app.",
   },
   {
     icon: Users,
@@ -113,11 +113,11 @@ function Home() {
           alt="An Andhra Pradesh highway beside green hills, paddy fields and palm trees"
           width={1792}
           height={1008}
-          className="absolute inset-0 size-full object-cover opacity-80 slow-zoom"
+          className="absolute inset-0 size-full object-cover slow-zoom"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-br from-footer/95 via-footer/70 to-footer/40"
+          className="absolute inset-0 bg-linear-to-r from-footer/65 via-footer/25 to-footer/5"
         />
         <div className="container-duri relative grid gap-12 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <Reveal>
@@ -134,7 +134,7 @@ function Home() {
               <br />
               <span className="text-host">Move Together.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-footer-muted md:text-xl">
+            <p className="mt-6 max-w-xl text-lg text-footer-foreground md:text-xl">
               Duri is the community mobility network that unlocks unused transportation capacity.
               Join trusted co-travellers on routes already moving.
             </p>
@@ -156,7 +156,7 @@ function Home() {
                 <Link to="/daily-commute">Plan My Daily Commute</Link>
               </Button>
             </div>
-            <p className="mt-6 text-sm text-footer-muted">
+            <p className="mt-6 text-sm text-footer-foreground">
               Share to save through private cost sharing between trusted co-travellers — not
               commercial hire.
             </p>
@@ -251,7 +251,7 @@ function Home() {
           >
             Every empty seat is capacity the community can use.
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-footer-muted">
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-footer-foreground">
             Duri connects trusted people with cars already travelling — unlocking unused capacity,
             sharing costs and making every journey more useful.
           </p>
@@ -293,19 +293,19 @@ function Home() {
               loading="lazy"
               width={1472}
               height={1104}
-              className="absolute inset-0 size-full object-cover opacity-75"
+              className="absolute inset-0 size-full object-cover"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-footer via-footer/60 to-transparent"
+              className="absolute inset-0 bg-linear-to-t from-footer/80 via-footer/15 to-transparent"
             />
             <div className="relative flex h-full min-h-[22rem] flex-col justify-end p-8">
               <ShieldCheck aria-hidden="true" className="size-7 text-host" />
               <h3 className="mt-4 text-2xl font-bold text-footer-foreground">
                 Designed around trust, not chance
               </h3>
-              <p className="mt-2 text-sm text-footer-muted">
-                Verification, tracking, SOS pathways and community conduct rules work together on
+              <p className="mt-2 text-sm text-footer-foreground">
+                Verification, tracking, in-route emergency calling and community conduct rules work together on
                 supported trips.
               </p>
               <Button

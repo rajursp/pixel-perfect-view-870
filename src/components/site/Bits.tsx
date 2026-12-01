@@ -116,11 +116,11 @@ export function ImageBand({
         src={image}
         alt={alt}
         loading="lazy"
-        className="absolute inset-0 size-full object-cover opacity-70 slow-zoom"
+        className="absolute inset-0 size-full object-cover slow-zoom"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-footer/85 via-footer/55 to-footer/90"
+        className="absolute inset-0 bg-linear-to-b from-footer/45 via-footer/30 to-footer/50"
       />
       <div
         className={cn(

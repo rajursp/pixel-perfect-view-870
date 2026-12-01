@@ -137,7 +137,7 @@ function RideDetails() {
                       : "Live tracking is not available for this trip"}
                   </li>
                   <li>Secure in-app communication with your Host</li>
-                  <li>SOS and emergency support through supported flows</li>
+                  <li>In-Route Emergency Calling to nearby police and hospitals through supported flows</li>
                 </ul>
               </article>
             </div>

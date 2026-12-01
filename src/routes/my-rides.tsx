@@ -132,8 +132,8 @@ function MyRides() {
                   <ShieldAlert aria-hidden="true" className="size-6 text-destructive" />
                   <h2 className="mt-3 font-semibold">Emergency during a trip</h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    SOS and emergency support are available through supported flows in the Duri app
-                    while a trip is active.
+                    Use In-Route Emergency Calling to call nearby police and hospitals through
+                    supported flows in the Duri app while a trip is active.
                   </p>
                   <Button asChild variant="outline" size="sm" className="mt-4">
                     <Link to="/safety">Safety &amp; emergency support</Link>
@@ -147,7 +147,7 @@ function MyRides() {
             <PhoneMockup
               flow="rides"
               title="Live trip"
-              lines={["Trip started · ETA 11:15", "Share my live location", "SOS available in-trip"]}
+              lines={["Trip started · ETA 11:15", "Share my live location", "In-Route Emergency Calling", "Nearby police & hospitals"]}
             />
           </div>
         </div>

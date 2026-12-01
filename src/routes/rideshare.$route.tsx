@@ -118,7 +118,8 @@ function RoutePage() {
             <h2 className="font-semibold">Safety on this route</h2>
             <p className="mt-2 text-sm">
               Verification is required for applicable users, live tracking is available for
-              supported trips, and SOS support is available through supported flows.
+              supported trips, and in-route emergency calling to nearby police and hospitals is
+              available through supported flows in the app.
             </p>
             <Link to="/safety" className="mt-3 inline-block text-sm font-medium underline">
               How Duri handles safety

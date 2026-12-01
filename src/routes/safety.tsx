@@ -26,17 +26,17 @@ export const Route = createFileRoute("/safety")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Safety at Duri — Verification, Live Tracking & SOS Support" },
+      { title: "Safety at Duri — Verification, Tracking & In-Route Emergency Calling" },
       {
         name: "description",
         content:
-          "How Duri approaches rideshare safety: identity and phone verification, live tracking for supported trips, secure communication, SOS support, reporting and privacy controls.",
+          "How Duri approaches rideshare safety: verification, live tracking for supported trips, secure communication, in-route emergency calling to nearby police and hospitals, reporting and privacy controls.",
       },
       { property: "og:title", content: "Safety at Duri" },
       {
         property: "og:description",
         content:
-          "Verification, live tracking, secure communication, SOS support and a clear reporting pathway.",
+          "Verification, live tracking, secure communication, in-route emergency calling to nearby police and hospitals, and a clear reporting pathway.",
       },
     ],
     links: [{ rel: "canonical", href: "/safety" }],
@@ -72,8 +72,8 @@ const capabilities = [
   },
   {
     icon: ShieldAlert,
-    title: "SOS & emergency support",
-    body: "SOS and emergency support are available through supported flows during a trip.",
+    title: "In-Route Emergency Calling",
+    body: "Call nearby police and hospitals through supported flows in the Duri app during a trip.",
   },
   {
     icon: Eye,
@@ -98,7 +98,7 @@ const faqs = [
   },
   {
     q: "What should I do in an emergency during a ride?",
-    a: "Use the SOS and emergency support available through supported flows in the Duri app while the trip is active, and contact local emergency services where needed.",
+    a: "Use In-Route Emergency Calling in the Duri app to call nearby police and hospitals during supported trips. Contact local emergency services directly whenever immediate help is needed.",
   },
   {
     q: "How do I report a user or a ride?",
