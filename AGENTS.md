@@ -9,6 +9,9 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
+## App downloads
+- Keep store destinations and device detection in a client-safe utility; invoke automatic redirects only in the Download App route's effect so SSR and all other pages remain unchanged.
+
 ## Find Ride architecture
 - Keep request schemas/types and payload builders client-safe within the feature; HTTP and response validation belong in server-only services, iteration orchestration in pure logic, token retries in the repository, and UI state in the hook/store, to prevent duplication and keep progressive search independently testable.
 - Use the centralized API configuration for all feature hosts; search aliases Core so test/production switching stays consistent.
