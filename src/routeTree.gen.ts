@@ -17,6 +17,7 @@ import { Route as CorporateCarpoolRouteImport } from './routes/corporate-carpool
 import { Route as DownloadAppRouteImport } from './routes/download-app'
 import { Route as FindARideRouteImport } from './routes/find-a-ride'
 import { Route as FindARideFaqsRouteImport } from './routes/find-a-ride-faqs'
+import { Route as GreenMobilityRouteImport } from './routes/green-mobility'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as HostRouteImport } from './routes/host'
 import { Route as HowDuriWorksRouteImport } from './routes/how-duri-works'
@@ -71,6 +72,11 @@ const FindARideRoute = FindARideRouteImport.update({
 const FindARideFaqsRoute = FindARideFaqsRouteImport.update({
   id: '/find-a-ride-faqs',
   path: '/find-a-ride-faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GreenMobilityRoute = GreenMobilityRouteImport.update({
+  id: '/green-mobility',
+  path: '/green-mobility',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HelpRoute = HelpRouteImport.update({
@@ -158,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/download-app': typeof DownloadAppRoute
   '/find-a-ride': typeof FindARideRoute
   '/find-a-ride-faqs': typeof FindARideFaqsRoute
+  '/green-mobility': typeof GreenMobilityRoute
   '/help': typeof HelpRoute
   '/host': typeof HostRoute
   '/how-duri-works': typeof HowDuriWorksRoute
@@ -183,6 +190,7 @@ export interface FileRoutesByTo {
   '/download-app': typeof DownloadAppRoute
   '/find-a-ride': typeof FindARideRoute
   '/find-a-ride-faqs': typeof FindARideFaqsRoute
+  '/green-mobility': typeof GreenMobilityRoute
   '/help': typeof HelpRoute
   '/host': typeof HostRoute
   '/how-duri-works': typeof HowDuriWorksRoute
@@ -209,6 +217,7 @@ export interface FileRoutesById {
   '/download-app': typeof DownloadAppRoute
   '/find-a-ride': typeof FindARideRoute
   '/find-a-ride-faqs': typeof FindARideFaqsRoute
+  '/green-mobility': typeof GreenMobilityRoute
   '/help': typeof HelpRoute
   '/host': typeof HostRoute
   '/how-duri-works': typeof HowDuriWorksRoute
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/download-app'
     | '/find-a-ride'
     | '/find-a-ride-faqs'
+    | '/green-mobility'
     | '/help'
     | '/host'
     | '/how-duri-works'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/download-app'
     | '/find-a-ride'
     | '/find-a-ride-faqs'
+    | '/green-mobility'
     | '/help'
     | '/host'
     | '/how-duri-works'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/download-app'
     | '/find-a-ride'
     | '/find-a-ride-faqs'
+    | '/green-mobility'
     | '/help'
     | '/host'
     | '/how-duri-works'
@@ -312,6 +324,7 @@ export interface RootRouteChildren {
   DownloadAppRoute: typeof DownloadAppRoute
   FindARideRoute: typeof FindARideRoute
   FindARideFaqsRoute: typeof FindARideFaqsRoute
+  GreenMobilityRoute: typeof GreenMobilityRoute
   HelpRoute: typeof HelpRoute
   HostRoute: typeof HostRoute
   HowDuriWorksRoute: typeof HowDuriWorksRoute
@@ -385,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/find-a-ride-faqs'
       fullPath: '/find-a-ride-faqs'
       preLoaderRoute: typeof FindARideFaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/green-mobility': {
+      id: '/green-mobility'
+      path: '/green-mobility'
+      fullPath: '/green-mobility'
+      preLoaderRoute: typeof GreenMobilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/help': {
@@ -504,6 +524,7 @@ const rootRouteChildren: RootRouteChildren = {
   DownloadAppRoute: DownloadAppRoute,
   FindARideRoute: FindARideRoute,
   FindARideFaqsRoute: FindARideFaqsRoute,
+  GreenMobilityRoute: GreenMobilityRoute,
   HelpRoute: HelpRoute,
   HostRoute: HostRoute,
   HowDuriWorksRoute: HowDuriWorksRoute,

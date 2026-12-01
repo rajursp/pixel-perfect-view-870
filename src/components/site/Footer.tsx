@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, Phone, Clock, MessageCircle } from "lucide-react";
+import { ChevronDown, Mail, Phone, Clock, MessageCircle } from "lucide-react";
 import logoDark from "@/assets/duri-logo-dark.png.asset.json";
 import { intercityRoutes, commuteCities } from "@/lib/duri-data";
 import { AppStoreIcon, GooglePlayIcon } from "@/components/site/StoreIcons";
@@ -37,6 +37,7 @@ const whatsappUrl =
   encodeURIComponent("Hi Duri support, I need help with my ride.");
 
 type FooterPath =
+  | "/green-mobility"
   | "/about"
   | "/news"
   | "/benefits"
@@ -54,8 +55,7 @@ type FooterPath =
   | "/help";
 
 type FooterItem =
-  | { label: string; to: FooterPath; hash?: string }
-  | { label: string; href: string };
+  { label: string; to: FooterPath; hash?: string } | { label: string; href: string };
 
 const sections: { title: string; items: FooterItem[] }[] = [
   {
@@ -85,6 +85,15 @@ const sections: { title: string; items: FooterItem[] }[] = [
     ],
   },
   {
+    title: "Green Mobility",
+    items: [
+      { label: "Partners", to: "/green-mobility", hash: "partners" },
+      { label: "Rewards", to: "/green-mobility", hash: "rewards" },
+      { label: "Members", to: "/green-mobility", hash: "members" },
+      { label: "Admin", to: "/green-mobility", hash: "admin" },
+    ],
+  },
+  {
     title: "Trust & Legal",
     items: [
       { label: "Terms and Conditions", to: "/legal/terms" },
@@ -107,10 +116,29 @@ const sections: { title: string; items: FooterItem[] }[] = [
 
 const linkClass = "hover:text-footer-foreground";
 
+/** Phones show only these sections, collapsed until tapped. */
+const mobileSectionTitles = ["Company", "Trust & Legal"];
+const mobileSections = sections.filter((s) => mobileSectionTitles.includes(s.title));
+
+function FooterLink({ item }: { item: FooterItem }) {
+  if ("href" in item) {
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+        {item.label}
+      </a>
+    );
+  }
+  return (
+    <Link to={item.to} {...(item.hash ? { hash: item.hash } : {})} className={linkClass}>
+      {item.label}
+    </Link>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="bg-footer text-footer-foreground">
-      <div className="border-b border-footer-border" data-testid="routes-footer">
+      <div className="hidden border-b border-footer-border md:block" data-testid="routes-footer">
         <div className="container-duri grid gap-10 py-12 text-sm lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <nav aria-label="Popular routes">
             <h2 className="font-semibold">Popular Routes</h2>
@@ -139,7 +167,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-duri py-14" data-testid="main-footer">
+      <div className="container-duri py-10 md:py-14" data-testid="main-footer">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] md:items-start">
           <div>
             <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
@@ -149,7 +177,7 @@ export function Footer() {
             </p>
           </div>
 
-          <ul className="space-y-2 text-sm">
+          <ul className="hidden space-y-2 text-sm md:block">
             <li>
               <a
                 href="mailto:contact@hansaitechnosoft.com"
@@ -211,31 +239,39 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-footer-border pt-10 text-sm md:grid-cols-3 lg:grid-cols-5">
+        <div
+          className="mt-8 border-t border-footer-border text-sm md:hidden"
+          data-testid="mobile-footer-sections"
+        >
+          {mobileSections.map((section) => (
+            <details key={section.title} className="group border-b border-footer-border">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-semibold [&::-webkit-details-marker]:hidden">
+                {section.title}
+                <ChevronDown
+                  size={18}
+                  aria-hidden="true"
+                  className="shrink-0 text-footer-muted transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <ul className="space-y-3 pb-5 text-footer-muted">
+                {section.items.map((item) => (
+                  <li key={item.label}>
+                    <FooterLink item={item} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+
+        <div className="mt-12 hidden gap-x-6 gap-y-10 border-t border-footer-border pt-10 text-sm md:grid md:grid-cols-3 lg:grid-cols-6">
           {sections.map((section) => (
             <nav key={section.title} aria-label={section.title}>
               <h2 className="font-semibold">{section.title}</h2>
               <ul className="mt-3 space-y-2 text-footer-muted">
                 {section.items.map((item) => (
                   <li key={item.label}>
-                    {"href" in item ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={linkClass}
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link
-                        to={item.to}
-                        {...(item.hash ? { hash: item.hash } : {})}
-                        className={linkClass}
-                      >
-                        {item.label}
-                      </Link>
-                    )}
+                    <FooterLink item={item} />
                   </li>
                 ))}
               </ul>

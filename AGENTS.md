@@ -22,3 +22,6 @@
 - Progressive search is click-only, sequential and bounded; immutable criteria and repeated-token detection prevent duplicate requests and runaway loops.
 - Feature tests live in tests/findride and run with Bun so test-runner types never enter the production source compilation.
 - Expected external service outages return typed success/failure data from server functions; the repository converts failures into locally handled form errors so RPC failures cannot blank the page.
+
+## Footer
+- Footer sections come from one list in the Footer component; the phone footer renders a filtered subset as native collapsed disclosures, so desktop and phone links cannot drift.
