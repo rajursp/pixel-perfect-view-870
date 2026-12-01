@@ -51,9 +51,9 @@ export function Header() {
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link to="/help">Sign In</Link>
           </Button>
-          <Button asChild variant="host" size="sm" className="hidden sm:inline-flex">
+          <Button asChild variant="host" size="sm" className="shrink-0">
             <Link to="/download-app">
-              <Smartphone aria-hidden="true" /> Get the App
+              <Smartphone aria-hidden="true" /> Download App
             </Link>
           </Button>
           <button

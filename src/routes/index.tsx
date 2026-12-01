@@ -26,10 +26,10 @@ import {
 import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { homeFaqs, popularRoutes, commuteCities } from "@/lib/duri-data";
-import heroHighway from "@/assets/hero-highway.jpg";
-import cityNight from "@/assets/city-night.jpg";
-import commuteDuo from "@/assets/commute-duo.jpg";
-import safetyWheel from "@/assets/safety-wheel.jpg";
+import heroHighway from "@/assets/andhra-highway.webp.asset.json";
+import cityNight from "@/assets/hyderabad-roads.webp.asset.json";
+import commuteDuo from "@/assets/hyderabad-professionals.webp.asset.json";
+import safetyWheel from "@/assets/hyderabad-safe-drive.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -109,10 +109,10 @@ function Home() {
       {/* HERO — cinematic contrast stage */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-footer">
         <img
-          src={heroHighway}
-          alt="Two co-travellers sharing a car on an open highway at sunset"
-          width={1920}
-          height={1088}
+          src={heroHighway.url}
+          alt="An Andhra Pradesh highway beside green hills, paddy fields and palm trees"
+          width={1792}
+          height={1008}
           className="absolute inset-0 size-full object-cover opacity-80 slow-zoom"
         />
         <div
@@ -237,8 +237,8 @@ function Home() {
 
       {/* CONTRAST BAND — green mobility statement */}
       <ImageBand
-        image={cityNight}
-        alt="Night aerial view of a city expressway with traffic light trails"
+        image={cityNight.url}
+        alt="Hyderabad's Durgam Cheruvu bridge and HITEC City skyline at blue hour"
         labelledBy="impact-title"
       >
         <Reveal>
@@ -288,11 +288,11 @@ function Home() {
         <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:grid-rows-2">
           <Reveal className="relative isolate overflow-hidden rounded-3xl bg-footer lg:row-span-2">
             <img
-              src={safetyWheel}
-              alt="Hands on a steering wheel at dusk with glowing dashboard lights"
+              src={safetyWheel.url}
+              alt="An office commuter driving along a tree-lined Hyderabad tech-district road"
               loading="lazy"
-              width={1280}
-              height={960}
+              width={1472}
+              height={1104}
               className="absolute inset-0 size-full object-cover opacity-75"
             />
             <div
@@ -408,11 +408,11 @@ function Home() {
           <Reveal delay={140} className="space-y-5">
             <div className="overflow-hidden rounded-3xl shadow-raised">
               <img
-                src={commuteDuo}
-                alt="Two colleagues sharing a car on their morning commute"
+                src={commuteDuo.url}
+                alt="Two Hyderabad IT professionals sharing their morning commute with seatbelts fastened"
                 loading="lazy"
-                width={1280}
-                height={1280}
+                width={1472}
+                height={1104}
                 className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
@@ -511,8 +511,8 @@ function Home() {
 
       {/* FINAL CTA */}
       <ImageBand
-        image={heroHighway}
-        alt="Sunset highway seen from inside a shared car"
+        image={heroHighway.url}
+        alt="A shared journey through Andhra Pradesh's green highway landscape"
         labelledBy="final-cta"
       >
         <Reveal>

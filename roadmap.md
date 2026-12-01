@@ -5,6 +5,7 @@
 - [ ] Verify successful live progressive responses and returned ride cards — blocked by DNS failure for the configured auth service (auth-server-app.azurewebsites.net).
 
 # Download App
+- [x] Replace homepage photos with Andhra Pradesh/Hyderabad scenes and IT professionals; verify the Download App header button on mobile and desktop.
 - [x] Add Download App-only device redirects and working store links.
 - [x] Present Guest and Host app advantages with icons and real app screens.
 - [x] Test redirects and verify desktop/mobile layouts and other-page behavior.
