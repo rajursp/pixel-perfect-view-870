@@ -14,6 +14,7 @@
 - Share marketplace SVG icons between the footer and download controls to prevent visual drift.
 - Host demand outlook figures come from one pure client-safe estimator in src/lib, shown with an "indicative" note; this keeps a later swap to a real demand service to one file.
 - Keep the Host route as an app-onboarding guide, with verification and publishing destinations centralized in a client-safe action map; this avoids presenting a web publishing workflow for app-only actions.
+- Keep the Daily Commute route as an app-only guide with no web setup form, and send its actions to the Download App route; commute setup and matching exist only in the app.
 
 ## Find Ride architecture
 - Keep request schemas/types and payload builders client-safe within the feature; HTTP and response validation belong in server-only services, iteration orchestration in pure logic, token retries in the repository, and UI state in the hook/store, to prevent duplication and keep progressive search independently testable.

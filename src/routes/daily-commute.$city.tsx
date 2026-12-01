@@ -105,7 +105,7 @@ function CityCommute() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="commute" size="lg">
-            <Link to="/daily-commute">Set up my commute</Link>
+            <Link to="/download-app">Set up my commute in the app</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
             <Link to="/commute-calculator">Estimate my commute cost</Link>

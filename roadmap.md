@@ -21,3 +21,7 @@
 - [x] Replace SOS site-wide with in-route emergency calling to nearby police and hospitals.
 - [x] Reduce black image overlays and show photographs at full opacity.
 - [x] Verify emergency copy and clear backgrounds on desktop and mobile.
+
+# Daily Commute
+- [x] Rebuild Daily Commute as an app-only guide from the old site's content, with step-by-step visuals for Guests and Hosts.
+- [ ] Add real company logos to the companies list — waits on logo files and permission to use them.
