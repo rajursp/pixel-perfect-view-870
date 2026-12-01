@@ -25,3 +25,8 @@
 # Daily Commute
 - [x] Rebuild Daily Commute as an app-only guide from the old site's content, with step-by-step visuals for Guests and Hosts.
 - [ ] Add real company logos to the companies list — waits on logo files and permission to use them.
+
+# Corporate Carpool
+- [x] Rebuild the page from the old site's content, with the Cyberabad carpool context from the press.
+- [x] Confirm the Hindu article used is the intended one.
+- [ ] Deliver enquiry form submissions to the corporate team — waits on where enquiries should go.
