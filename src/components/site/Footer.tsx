@@ -37,7 +37,10 @@ const whatsappUrl =
   encodeURIComponent("Hi Duri support, I need help with my ride.");
 
 type FooterPath =
-  | "/green-mobility"
+  | "/partners"
+  | "/rewards"
+  | "/members"
+  | "/admin"
   | "/about"
   | "/news"
   | "/benefits"
@@ -87,10 +90,10 @@ const sections: { title: string; items: FooterItem[] }[] = [
   {
     title: "Green Mobility",
     items: [
-      { label: "Partners", to: "/green-mobility", hash: "partners" },
-      { label: "Rewards", to: "/green-mobility", hash: "rewards" },
-      { label: "Members", to: "/green-mobility", hash: "members" },
-      { label: "Admin", to: "/green-mobility", hash: "admin" },
+      { label: "Partners", to: "/partners" },
+      { label: "Rewards", to: "/rewards" },
+      { label: "Members", to: "/members" },
+      { label: "Admin", to: "/admin" },
     ],
   },
   {

@@ -25,3 +25,4 @@
 
 ## Footer
 - Footer sections come from one list in the Footer component; the phone footer renders a filtered subset as native collapsed disclosures, so desktop and phone links cannot drift.
+- Green Mobility topic pages (Partners, Rewards, Members, Admin) share one layout component and pass only their copy; this keeps the four pages visually identical.

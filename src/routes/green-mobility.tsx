@@ -30,7 +30,7 @@ type Block = {
   icon: LucideIcon;
   title: string;
   body: string;
-  cta: { label: string; to: "/corporate-carpool" | "/benefits" | "/download-app"; hash?: string };
+  cta: { label: string; to: "/partners" | "/rewards" | "/members" | "/admin" };
 };
 
 const blocks: Block[] = [
@@ -39,28 +39,28 @@ const blocks: Block[] = [
     icon: Handshake,
     title: "Partners",
     body: "Companies and communities that encourage their people to share rides with Duri. The Corporate Carpool program is free for employers.",
-    cta: { label: "Become a partner", to: "/corporate-carpool", hash: "lets-talk" },
+    cta: { label: "About partners", to: "/partners" },
   },
   {
     id: "rewards",
     icon: Gift,
     title: "Rewards",
     body: "Every shared seat is rewarded with a shared cost, less traffic and a cleaner journey for everyone on the route.",
-    cta: { label: "See Duri benefits", to: "/benefits" },
+    cta: { label: "About rewards", to: "/rewards" },
   },
   {
     id: "members",
     icon: Users,
     title: "Members",
     body: "Guests and Hosts who join the network through the Duri app. Hosts verify their identity, vehicle and driving licence once.",
-    cta: { label: "Join in the app", to: "/download-app" },
+    cta: { label: "About members", to: "/members" },
   },
   {
     id: "admin",
     icon: Settings2,
     title: "Admin",
     body: "For coordinators who run a carpool program for their company or community. Talk to us to get your program set up.",
-    cta: { label: "Talk to us", to: "/corporate-carpool", hash: "lets-talk" },
+    cta: { label: "About admin", to: "/admin" },
   },
 ];
 
@@ -93,9 +93,7 @@ function GreenMobilityPage() {
               </div>
               <p className="mt-3 text-muted-foreground">{body}</p>
               <Button asChild variant="outline" className="mt-6 self-start">
-                <Link to={cta.to} {...(cta.hash ? { hash: cta.hash } : {})}>
-                  {cta.label}
-                </Link>
+                <Link to={cta.to}>{cta.label}</Link>
               </Button>
             </li>
           ))}
