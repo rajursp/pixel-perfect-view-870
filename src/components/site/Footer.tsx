@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, Clock, MessageCircle } from "lucide-react";
 import logoDark from "@/assets/duri-logo-dark.png.asset.json";
-import { popularRoutes, commuteCities } from "@/lib/duri-data";
+import { intercityRoutes, commuteCities } from "@/lib/duri-data";
 import { AppStoreIcon, GooglePlayIcon } from "@/components/site/StoreIcons";
 
 const socials = [
@@ -36,18 +36,118 @@ const whatsappUrl =
   "https://wa.me/917680938741?text=" +
   encodeURIComponent("Hi Duri support, I need help with my ride.");
 
+type FooterPath =
+  | "/corporate-carpool"
+  | "/how-duri-works"
+  | "/download-app"
+  | "/find-a-ride"
+  | "/host"
+  | "/my-rides"
+  | "/daily-commute"
+  | "/commute-calculator"
+  | "/legal"
+  | "/legal/terms"
+  | "/legal/privacy"
+  | "/legal/cancellation"
+  | "/help";
+
+type FooterItem =
+  | { label: string; to: FooterPath; hash?: string }
+  | { label: string; href: string };
+
+const sections: { title: string; items: FooterItem[] }[] = [
+  {
+    title: "Company",
+    items: [
+      { label: "About Us", href: "https://www.hansaitechnosoft.com" },
+      { label: "News", to: "/corporate-carpool", hash: "cyberabad" },
+      { label: "How Duri Works", to: "/how-duri-works" },
+      { label: "Duri Benefits", to: "/download-app", hash: "guest-benefits" },
+    ],
+  },
+  {
+    title: "Ride & Host",
+    items: [
+      { label: "Find a Ride", to: "/find-a-ride" },
+      { label: "Share a Ride", to: "/host" },
+      { label: "My Rides", to: "/my-rides" },
+    ],
+  },
+  {
+    title: "Commute",
+    items: [
+      { label: "Daily Commute", to: "/daily-commute" },
+      { label: "Corporate Carpool", to: "/corporate-carpool" },
+      { label: "Commute Calculator", to: "/commute-calculator" },
+      { label: "Add Company", to: "/corporate-carpool", hash: "lets-talk" },
+    ],
+  },
+  {
+    title: "Trust & Legal",
+    items: [
+      { label: "Terms and Conditions", to: "/legal/terms" },
+      { label: "Privacy Policy", to: "/legal/privacy" },
+      { label: "Cancellation Policy", to: "/legal/cancellation" },
+      { label: "Account Deletion", to: "/legal", hash: "account-deletion" },
+      { label: "Trip Insurance", to: "/legal", hash: "trip-insurance" },
+      { label: "Payment Terms and Conditions", to: "/legal", hash: "payment-terms" },
+    ],
+  },
+  {
+    title: "Help & Support",
+    items: [
+      { label: "Report an Issue", to: "/help", hash: "report-title" },
+      { label: "My Support Tickets", to: "/help" },
+      { label: "WhatsApp Support", href: whatsappUrl },
+    ],
+  },
+];
+
+const linkClass = "hover:text-footer-foreground";
+
 export function Footer() {
   return (
     <footer className="bg-footer text-footer-foreground">
-      <div className="container-duri grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-6">
-        <div className="lg:col-span-2">
-          <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
-          <p className="mt-4 max-w-sm text-sm text-footer-muted">
-            Duri is the community mobility network that unlocks unused transportation capacity
-            through trusted intercity ridesharing and daily commutes. Share to save.
-          </p>
+      <div className="border-b border-footer-border" data-testid="routes-footer">
+        <div className="container-duri grid gap-10 py-12 text-sm lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <nav aria-label="Popular routes">
+            <h2 className="font-semibold">Popular Routes</h2>
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-footer-muted sm:grid-cols-2 md:grid-cols-3">
+              {intercityRoutes.map((r) => (
+                <li key={r.slug}>
+                  <Link to="/rideshare/$route" params={{ route: r.slug }} className={linkClass}>
+                    {r.from} to {r.to}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Daily commutes">
+            <h2 className="font-semibold">Daily Commutes</h2>
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-footer-muted sm:grid-cols-2 lg:grid-cols-1">
+              {commuteCities.map((c) => (
+                <li key={c.slug}>
+                  <Link to="/daily-commute/$city" params={{ city: c.slug }} className={linkClass}>
+                    {c.name} commute carpool
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
 
-          <ul className="mt-6 space-y-2 text-sm">
+      <div className="container-duri py-14" data-testid="main-footer">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] md:items-start">
+          <div>
+            <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
+            <p className="mt-4 max-w-sm text-sm text-footer-muted">
+              Duri is the community mobility network that unlocks unused transportation capacity
+              through trusted intercity ridesharing and daily commutes. Share to save.
+            </p>
+          </div>
+
+          <ul className="space-y-2 text-sm">
             <li>
               <a
                 href="mailto:contact@hansaitechnosoft.com"
@@ -64,7 +164,7 @@ export function Footer() {
                 <Phone size={16} aria-hidden="true" /> +91 76809 38741
               </a>
             </li>
-            <li className="inline-flex items-center gap-2 text-footer-muted">
+            <li className="flex items-center gap-2 text-footer-muted">
               <Clock size={16} aria-hidden="true" /> Available hrs: 8 AM to 10 PM IST
             </li>
             <li>
@@ -79,7 +179,7 @@ export function Footer() {
             </li>
           </ul>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-stretch">
             <a
               href="https://play.google.com/store/apps/details?id=com.hst.duriapp"
               target="_blank"
@@ -109,144 +209,37 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Ride" className="text-sm">
-          <h2 className="font-semibold">Ride &amp; Host</h2>
-          <ul className="mt-3 space-y-2 text-footer-muted">
-            <li>
-              <Link to="/find-a-ride" className="hover:text-footer-foreground">
-                Find a Ride
-              </Link>
-            </li>
-            <li>
-              <Link to="/rides" className="hover:text-footer-foreground">
-                Available Rides
-              </Link>
-            </li>
-            <li>
-              <Link to="/host" className="hover:text-footer-foreground">
-                Share a Ride
-              </Link>
-            </li>
-            <li>
-              <Link to="/my-rides" className="hover:text-footer-foreground">
-                My Rides
-              </Link>
-            </li>
-            <li>
-              <Link to="/commute-calculator" className="hover:text-footer-foreground">
-                Commute Calculator
-              </Link>
-            </li>
-            <li>
-              <Link to="/how-duri-works" className="hover:text-footer-foreground">
-                How Duri Works
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Popular routes" className="text-sm">
-          <h2 className="font-semibold">Popular routes</h2>
-          <ul className="mt-3 space-y-2 text-footer-muted">
-            {popularRoutes.slice(0, 6).map((r) => (
-              <li key={r.slug}>
-                <Link
-                  to="/rideshare/$route"
-                  params={{ route: r.slug }}
-                  className="hover:text-footer-foreground"
-                >
-                  {r.from} to {r.to}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <h2 className="mt-6 font-semibold">Daily commute</h2>
-          <ul className="mt-3 space-y-2 text-footer-muted">
-            {commuteCities.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  to="/daily-commute/$city"
-                  params={{ city: c.slug }}
-                  className="hover:text-footer-foreground"
-                >
-                  {c.name} commute carpool
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Company and legal" className="text-sm">
-          <h2 className="font-semibold">Trust &amp; legal</h2>
-          <ul className="mt-3 space-y-2 text-footer-muted">
-            <li>
-              <Link to="/safety" className="hover:text-footer-foreground">
-                Safety
-              </Link>
-            </li>
-            <li>
-              <Link to="/corporate-carpool" className="hover:text-footer-foreground">
-                Corporate Carpool
-              </Link>
-            </li>
-            <li>
-              <Link to="/help" className="hover:text-footer-foreground">
-                Help &amp; Support
-              </Link>
-            </li>
-            <li>
-              <Link to="/legal" className="hover:text-footer-foreground">
-                Legal &amp; Compliance
-              </Link>
-            </li>
-            <li>
-              <Link to="/legal/terms" className="hover:text-footer-foreground">
-                Terms &amp; Conditions
-              </Link>
-            </li>
-            <li>
-              <Link to="/legal/privacy" className="hover:text-footer-foreground">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/legal/cancellation" className="hover:text-footer-foreground">
-                Cancellation Policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/download-app" className="hover:text-footer-foreground">
-                Download the app
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Resources" className="text-sm">
-          <h2 className="font-semibold">Resources</h2>
-          <ul className="mt-3 space-y-2 text-footer-muted">
-            <li>
-              <Link to="/find-a-ride-faqs" className="hover:text-footer-foreground">
-                Find a Ride FAQs
-              </Link>
-            </li>
-            <li>
-              <Link to="/how-duri-works" className="hover:text-footer-foreground">
-                How Duri Works
-              </Link>
-            </li>
-            <li>
-              <Link to="/safety" className="hover:text-footer-foreground">
-                Safety guidelines
-              </Link>
-            </li>
-            <li>
-              <Link to="/help" className="hover:text-footer-foreground">
-                Help centre
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-footer-border pt-10 text-sm md:grid-cols-3 lg:grid-cols-5">
+          {sections.map((section) => (
+            <nav key={section.title} aria-label={section.title}>
+              <h2 className="font-semibold">{section.title}</h2>
+              <ul className="mt-3 space-y-2 text-footer-muted">
+                {section.items.map((item) => (
+                  <li key={item.label}>
+                    {"href" in item ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkClass}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        to={item.to}
+                        {...(item.hash ? { hash: item.hash } : {})}
+                        className={linkClass}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
 
       <div className="border-t border-footer-border">

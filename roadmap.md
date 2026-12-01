@@ -33,3 +33,7 @@
 
 # Route section cleanup
 - [x] Remove popular routes and city commute guides from Daily Commute and Corporate Carpool pages.
+
+# Footer
+- [x] Add a routes footer (Popular Routes, Daily Commutes) above the main footer and regroup the main footer into Company, Ride & Host, Commute, Trust & Legal, Help & Support.
+- [ ] Give About Us, News, Duri Benefits and My Support Tickets their own pages — waits on the user's choice and content.

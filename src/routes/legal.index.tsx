@@ -30,10 +30,10 @@ const docs = [
 ];
 
 const pending = [
-  { t: "Payment Terms & Conditions", b: "Terms covering cost contribution handling and payment processing." },
-  { t: "Trip Insurance", b: "Where trip insurance applies and what it covers." },
-  { t: "Account Deletion", b: "How to request deletion of your Duri account and associated data." },
-  { t: "Grievance / Report an Issue", b: "The pathway for raising a formal grievance about a ride or user." },
+  { id: "payment-terms", t: "Payment Terms & Conditions", b: "Terms covering cost contribution handling and payment processing." },
+  { id: "trip-insurance", t: "Trip Insurance", b: "Where trip insurance applies and what it covers." },
+  { id: "account-deletion", t: "Account Deletion", b: "How to request deletion of your Duri account and associated data." },
+  { id: "grievance", t: "Grievance / Report an Issue", b: "The pathway for raising a formal grievance about a ride or user." },
 ];
 
 function LegalHub() {
@@ -71,7 +71,7 @@ function LegalHub() {
         </p>
         <ul className="mt-6 grid gap-5 md:grid-cols-2">
           {pending.map((d) => (
-            <li key={d.t} className="rounded-xl border border-dashed border-border bg-surface p-6">
+            <li key={d.t} id={d.id} className="scroll-mt-24 rounded-xl border border-dashed border-border bg-surface p-6">
               <h3 className="font-semibold">{d.t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{d.b}</p>
             </li>
