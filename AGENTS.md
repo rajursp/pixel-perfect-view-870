@@ -12,6 +12,7 @@
 ## App downloads
 - Keep store destinations and device detection in a client-safe utility; invoke automatic redirects only in the Download App route's effect so SSR and all other pages remain unchanged.
 - Share marketplace SVG icons between the footer and download controls to prevent visual drift.
+- Keep the Host route as an app-onboarding guide, with verification and publishing destinations centralized in a client-safe action map; this avoids presenting a web publishing workflow for app-only actions.
 
 ## Find Ride architecture
 - Keep request schemas/types and payload builders client-safe within the feature; HTTP and response validation belong in server-only services, iteration orchestration in pure logic, token retries in the repository, and UI state in the hook/store, to prevent duplication and keep progressive search independently testable.

@@ -161,7 +161,7 @@ export const commuteCities = [
 export const homeFaqs = [
   {
     q: "What is Duri?",
-    a: "Duri is the community mobility network that unlocks unused transportation capacity. Hosts share empty seats on journeys they already make, and trusted Guests join as co-travellers so everyone can share to save.",
+    a: "Duri is the community mobility network that unlocks unused transportation capacity. Hosts share rides on journeys they already make, and trusted Guests join as co-travellers so everyone can share to save.",
   },
   {
     q: "How does Duri ridesharing work?",

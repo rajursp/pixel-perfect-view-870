@@ -22,7 +22,7 @@ export const Route = createFileRoute("/how-duri-works")({
       {
         name: "description",
         content:
-          "See how Duri unlocks unused transportation capacity: Hosts share empty seats, Guests join trusted rides and everyone shares to save.",
+          "See how Duri unlocks unused transportation capacity: Hosts share rides, Guests join trusted journeys and everyone shares to save.",
       },
       { property: "og:title", content: "How Duri Works" },
       {
@@ -49,16 +49,23 @@ const guest = [
 ];
 
 const host = [
-  { t: "Publish your journey", b: "Add route, date, time, vehicle and the seats you can share." },
-  { t: "Set the contribution", b: "Choose a per-seat contribution towards fuel and tolls." },
+  {
+    t: "Get verified once in the app",
+    b: "Verify your identity, register your vehicle and validate your driving licence online.",
+  },
+  { t: "Share a Ride", b: "In the app, select from and to, then date, time and seats." },
   { t: "Choose who travels", b: "Accept instantly or approve each Guest request." },
   { t: "Share the cost", b: "Travel the route you were already driving, with the cost shared." },
 ];
 
 const comparison = [
   ["Role", "Guest", "Host"],
-  ["Purpose", "Find a seat on a route you need", "Share empty seats on your own journey"],
-  ["Web support", "Search, ride details, supported booking", "Publish basics, review requests"],
+  ["Purpose", "Find a seat on a route you need", "Share a Ride on your own journey"],
+  [
+    "Web support",
+    "Search, ride details, supported booking",
+    "Learn how to Share a Ride; setup and publishing are app-only",
+  ],
   [
     "App-first actions",
     "Alerts, trip chat, live tracking",
@@ -86,7 +93,7 @@ function HowItWorks() {
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
           Duri unlocks unused transportation capacity by connecting trusted co-travellers. Hosts
-          share empty seats on journeys already moving; Guests join and everyone shares to save.
+          share rides on journeys already moving; Guests join and everyone shares to save.
         </p>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2">
@@ -126,7 +133,7 @@ function HowItWorks() {
               ))}
             </ol>
             <Button asChild variant="host" className="mt-6">
-              <Link to="/host">Offer a ride</Link>
+              <Link to="/host">Share a Ride</Link>
             </Button>
           </div>
         </div>

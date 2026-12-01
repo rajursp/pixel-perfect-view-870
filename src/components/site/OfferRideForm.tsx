@@ -345,7 +345,7 @@ export function OfferRideForm({
             disabled
             className="mt-5 h-12 w-full rounded-xl"
           >
-            Share empty seats
+            Share a Ride
           </Button>
           <p className="mt-2 text-xs text-muted-foreground">
             Your community ride goes live in the Duri app once Host verification is complete.

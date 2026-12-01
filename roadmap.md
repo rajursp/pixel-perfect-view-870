@@ -8,3 +8,7 @@
 - [x] Add Download App-only device redirects and working store links.
 - [x] Present Guest and Host app advantages with icons and real app screens.
 - [x] Test redirects and verify desktop/mobile layouts and other-page behavior.
+# Share a Ride
+- [x] Rename Host actions throughout the site to Share a Ride.
+- [x] Replace the Host web form with app-only guidance, one-time verification and two-step ride setup.
+- [x] Verify desktop/mobile layouts and app-only action destinations.

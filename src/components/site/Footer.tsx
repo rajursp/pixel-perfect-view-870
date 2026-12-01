@@ -124,7 +124,7 @@ export function Footer() {
             </li>
             <li>
               <Link to="/host" className="hover:text-footer-foreground">
-                Offer a Ride
+                Share a Ride
               </Link>
             </li>
             <li>

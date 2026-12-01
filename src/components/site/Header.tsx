@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const nav = [
   { label: "Find a Ride", to: "/find-a-ride" },
-  { label: "Share Seats", to: "/host" },
+  { label: "Share a Ride", to: "/host" },
   { label: "Daily Commute", to: "/daily-commute" },
   { label: "My Rides", to: "/my-rides" },
   { label: "Safety", to: "/safety" },
@@ -96,7 +96,7 @@ export function Header() {
             </Button>
             <Button asChild variant="host" className="flex-1">
               <Link to="/host" onClick={() => setOpen(false)}>
-                Share Seats
+                Share a Ride
               </Link>
             </Button>
           </div>

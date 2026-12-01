@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Unlock unused transportation capacity with Duri. Join trusted community rides for intercity travel and daily commutes. Share empty seats to save together.",
+          "Unlock unused transportation capacity with Duri. Join trusted community rides for intercity travel and daily commutes. Share a Ride to save together.",
       },
       { property: "og:title", content: "Duri — The Community Mobility Network" },
       {
@@ -62,8 +62,8 @@ const guestSteps = [
 ];
 
 const hostSteps = [
-  "Publish your journey with route, date and seats.",
-  "Set a per-seat cost contribution.",
+  "Complete one-time identity, vehicle and licence verification in the app.",
+  "Share a Ride in the app with from/to, date, time and seats.",
   "Choose instant booking or approve each Guest.",
   "Travel together and share travel costs.",
 ];
@@ -145,7 +145,7 @@ function Home() {
                 </Link>
               </Button>
               <Button asChild variant="host" size="lg" className="hover-lift">
-                <Link to="/host">Share Empty Seats</Link>
+                <Link to="/host">Share a Ride</Link>
               </Button>
               <Button
                 asChild
@@ -214,9 +214,9 @@ function Home() {
             <FlowChip flow="host">
               <Car aria-hidden="true" className="size-3.5" /> Host — ride provider
             </FlowChip>
-            <h3 className="mt-5 text-3xl font-bold">Unlock your empty seats</h3>
+            <h3 className="mt-5 text-3xl font-bold">Share a Ride. Share to save.</h3>
             <p className="mt-2 text-foreground">
-              Hosts are vehicle owners sharing seats on journeys they are already making.
+              Hosts are vehicle owners sharing rides on journeys they are already making.
             </p>
             <ol className="mt-6 space-y-3 text-sm">
               {hostSteps.map((s, i) => (
@@ -229,7 +229,7 @@ function Home() {
               ))}
             </ol>
             <Button asChild variant="host" className="mt-7">
-              <Link to="/host">Offer a ride</Link>
+              <Link to="/host">Share a Ride</Link>
             </Button>
           </Reveal>
         </div>
@@ -457,12 +457,12 @@ function Home() {
                 "Enter pickup, drop, date and seats on Find a Ride, then compare available rides and book a seat.",
               ],
               [
-                "How do I host a ride?",
-                "Publish the journey you are already making, set seats and a per-seat cost contribution, then accept Guests instantly or by approval.",
+                "How do I Share a Ride?",
+                "Complete one-time identity, vehicle and driving licence validation in the Duri app. Then select from and to, date, time and seats to share your journey.",
               ],
               [
                 "Can I use Duri without the app?",
-                "Yes — searching, ride details and web-supported bookings work in the browser. The app adds alerts, live trip communication and Host tools.",
+                "Yes — searching, ride details and web-supported bookings work in the browser. Share a Ride and Host verification are available only in the app, alongside alerts and live trip communication.",
               ],
               [
                 "Is Duri cheaper than travelling alone?",
@@ -523,15 +523,15 @@ function Home() {
             Ready to unlock your next journey?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-footer-muted">
-            Join a trusted ride as a Guest, or unlock empty seats as a Host. Move together and share
-            to save.
+            Join a trusted ride as a Guest, or Share a Ride as a Host. Move together and share to
+            save.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Button asChild variant="guest" size="lg" className="hover-lift">
               <Link to="/find-a-ride">Join a Ride</Link>
             </Button>
             <Button asChild variant="host" size="lg" className="hover-lift">
-              <Link to="/host">Share Empty Seats</Link>
+              <Link to="/host">Share a Ride</Link>
             </Button>
           </div>
         </Reveal>

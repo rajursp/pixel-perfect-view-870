@@ -88,7 +88,7 @@ const hostBenefits = [
   },
   {
     icon: CalendarDays,
-    title: "Share seats ahead of time",
+    title: "Share a Ride ahead of time",
     body: "Schedule future rides and set up your regular daily commute.",
   },
   {
@@ -279,7 +279,7 @@ function DownloadApp() {
             Move together with Duri.
           </h2>
           <p className="mb-6 mt-3 text-muted-foreground">
-            Join a ride. Share an empty seat. Make your next journey count.
+            Join a ride. Share a Ride. Make your next journey count.
           </p>
           <StoreLinks />
           <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">

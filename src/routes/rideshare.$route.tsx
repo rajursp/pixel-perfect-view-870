@@ -1,5 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Breadcrumbs, Disclaimer, FaqSection, FlowChip, JsonLd, Section, SectionHeading } from "@/components/site/Bits";
+import {
+  Breadcrumbs,
+  Disclaimer,
+  FaqSection,
+  FlowChip,
+  JsonLd,
+  Section,
+  SectionHeading,
+} from "@/components/site/Bits";
 import { RideCard } from "@/components/site/RideCard";
 import { Button } from "@/components/ui/button";
 import { mockRides, popularRoutes } from "@/lib/duri-data";
@@ -15,17 +23,17 @@ export const Route = createFileRoute("/rideshare/$route")({
     const label = route ? `${route.from} to ${route.to}` : "Route";
     return {
       meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
         { title: `${label} Carpool & Ridesharing — Book a Seat | Duri` },
         {
           name: "description",
-          content: `Share a car seat between ${label}. Compare Duri rides, Host verification status and per-seat cost contribution, or offer seats on this route yourself.`,
+          content: `Share a Ride between ${label}. Compare Duri rides, Host verification status and per-seat cost contribution, or share your own ride in the app.`,
         },
         { property: "og:title", content: `${label} carpool on Duri` },
         {
           property: "og:description",
-          content: `Find or offer shared car seats on the ${label} route with Duri.`,
+          content: `Find or Share a Ride on the ${label} route with Duri.`,
         },
       ],
       links: [{ rel: "canonical", href: `/rideshare/${params.route}` }],
@@ -46,8 +54,8 @@ function RoutePage() {
       a: `Search this route with your date and seat count on Duri. Available rides show the Host, vehicle, seats and per-seat cost contribution so you can compare before booking.`,
     },
     {
-      q: `Can I offer seats from ${route.from} to ${route.to}?`,
-      a: `Yes. If you are already driving this route, publish the journey as a Host, set the seats you can share and a per-seat cost contribution.`,
+      q: `Can I Share a Ride from ${route.from} to ${route.to}?`,
+      a: `Yes. If you are already driving this route, complete one-time Host verification in the Duri app. Then select your route, date, time and seats to Share a Ride.`,
     },
     {
       q: "Is a Duri ride on this route a taxi?",
@@ -58,7 +66,10 @@ function RoutePage() {
   return (
     <>
       <Breadcrumbs
-        items={[{ label: "Find a Ride", to: "/find-a-ride" }, { label: `${route.from} → ${route.to}` }]}
+        items={[
+          { label: "Find a Ride", to: "/find-a-ride" },
+          { label: `${route.from} → ${route.to}` },
+        ]}
       />
       <JsonLd
         data={{
@@ -80,20 +91,20 @@ function RoutePage() {
           {route.from} to {route.to} carpool &amp; ridesharing
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Travelling between {route.from} and {route.to}? Join a Host who is already making the trip,
-          or share your own empty seats on the same corridor.
+          Travelling between {route.from} and {route.to}? Join a Host who is already making the
+          trip, or Share a Ride on the same corridor.
         </p>
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           <article className="rounded-xl border border-border bg-card p-6 shadow-card">
             <h2 className="font-semibold">Route overview</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              A frequently shared corridor on Duri, used for both one-off intercity trips and regular
-              travel between {route.from} and {route.to}.
+              A frequently shared corridor on Duri, used for both one-off intercity trips and
+              regular travel between {route.from} and {route.to}.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
-              Distance, highway and typical timing are shown only where Duri has sourced data for this
-              route.
+              Distance, highway and typical timing are shown only where Duri has sourced data for
+              this route.
             </p>
           </article>
           <article className="rounded-xl border border-border bg-card p-6 shadow-card">
@@ -106,8 +117,8 @@ function RoutePage() {
           <article className="rounded-xl border border-rides-border bg-rides-soft p-6">
             <h2 className="font-semibold">Safety on this route</h2>
             <p className="mt-2 text-sm">
-              Verification is required for applicable users, live tracking is available for supported
-              trips, and SOS support is available through supported flows.
+              Verification is required for applicable users, live tracking is available for
+              supported trips, and SOS support is available through supported flows.
             </p>
             <Link to="/safety" className="mt-3 inline-block text-sm font-medium underline">
               How Duri handles safety
@@ -135,8 +146,8 @@ function RoutePage() {
           <div className="mt-8 rounded-xl border border-border bg-card p-8">
             <h3 className="text-lg font-semibold">No rides are listed for this route right now</h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              Duri never manufactures availability. Search your specific date, or post a ride request
-              so Hosts travelling this corridor can see your travel need.
+              Duri never manufactures availability. Search your specific date, or post a ride
+              request so Hosts travelling this corridor can see your travel need.
             </p>
           </div>
         )}
@@ -151,7 +162,7 @@ function RoutePage() {
             </Link>
           </Button>
           <Button asChild variant="host" size="lg">
-            <Link to="/host">Offer a ride on this route</Link>
+            <Link to="/host">Share a Ride on this route</Link>
           </Button>
         </div>
         <Disclaimer>

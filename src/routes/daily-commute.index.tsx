@@ -80,7 +80,7 @@ function DailyCommute() {
             <Tabs defaultValue="guest" className="mt-8">
               <TabsList>
                 <TabsTrigger value="guest">I need a commute seat</TabsTrigger>
-                <TabsTrigger value="host">I can share seats</TabsTrigger>
+                <TabsTrigger value="host">Share a Ride</TabsTrigger>
               </TabsList>
 
               <TabsContent value="guest">
@@ -118,7 +118,7 @@ function DailyCommute() {
                     </div>
                   </div>
                   <Button type="submit" variant="host" className="mt-6" disabled>
-                    Share commute seats
+                    Share a Ride
                   </Button>
                 </form>
               </TabsContent>
