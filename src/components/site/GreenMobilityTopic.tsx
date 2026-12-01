@@ -18,14 +18,6 @@ export type GreenMobilityTopicProps = {
   secondaryCta?: GreenMobilityCta;
 };
 
-function CtaLink({ cta }: { cta: GreenMobilityCta }) {
-  return (
-    <Link to={cta.to} {...(cta.hash ? { hash: cta.hash } : {})}>
-      {cta.label}
-    </Link>
-  );
-}
-
 /** Shared layout for the Green Mobility pages (Partners, Rewards, Members, Admin). */
 export function GreenMobilityTopic({
   label,
@@ -46,11 +38,18 @@ export function GreenMobilityTopic({
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="guest">
-            <CtaLink cta={cta} />
+            <Link to={cta.to} {...(cta.hash ? { hash: cta.hash } : {})}>
+              {cta.label}
+            </Link>
           </Button>
           {secondaryCta ? (
             <Button asChild variant="outline">
-              <CtaLink cta={secondaryCta} />
+              <Link
+                to={secondaryCta.to}
+                {...(secondaryCta.hash ? { hash: secondaryCta.hash } : {})}
+              >
+                {secondaryCta.label}
+              </Link>
             </Button>
           ) : null}
         </div>
