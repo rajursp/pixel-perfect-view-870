@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Apple,
-  ArrowDownToLine,
   Bell,
   CalendarClock,
   CalendarDays,
@@ -22,6 +20,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs, FlowChip, Section } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
+import { AppStoreIcon, GooglePlayIcon } from "@/components/site/StoreIcons";
 import { DURI_APP_STORES, getAppStoreRedirect } from "@/lib/app-stores";
 import mark from "@/assets/duri-mark.png.asset.json";
 import searchScreen from "@/assets/1-Find-a-ride-EasyMode.webp.asset.json";
@@ -132,12 +131,12 @@ function StoreLinks() {
     <div className="flex flex-wrap justify-center gap-3">
       <Button asChild size="lg">
         <a href={DURI_APP_STORES.ios}>
-          <Apple aria-hidden="true" /> App Store
+          <AppStoreIcon /> App Store
         </a>
       </Button>
       <Button asChild size="lg" variant="host">
         <a href={DURI_APP_STORES.android}>
-          <ArrowDownToLine aria-hidden="true" /> Google Play
+          <GooglePlayIcon /> Google Play
         </a>
       </Button>
     </div>
