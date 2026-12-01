@@ -68,18 +68,18 @@ function FindARide() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Find a Ride" }]} />
-      <Section labelledBy="page-title">
+      <Section labelledBy="page-title" className="max-md:pt-8! max-md:pb-12!">
         <div className="max-w-2xl">
           <h1 id="page-title" className="text-4xl font-extrabold tracking-tight md:text-5xl">
             Find a Ride
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <p className="mt-3 text-base text-muted-foreground md:mt-4 md:text-lg">
             Connect with your trusted community mobility network. Unlock an empty seat on a journey
             already moving, then share to save.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-stretch">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 md:mt-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-stretch">
           <RideSearchModes
             id="search"
             {...(search.from ? { defaultPickup: search.from } : {})}
@@ -90,7 +90,7 @@ function FindARide() {
           <GreenMobilityAside className="hidden lg:flex" />
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-3 md:grid-cols-3 md:gap-5">
           {[
             {
               icon: ShieldCheck,
@@ -110,11 +110,13 @@ function FindARide() {
           ].map((c) => (
             <article
               key={c.title}
-              className="rounded-xl border border-guest-border bg-guest-soft p-6"
+              className="flex gap-4 rounded-xl border border-guest-border bg-guest-soft p-4 md:block md:p-6"
             >
-              <c.icon aria-hidden="true" className="size-6" />
-              <h2 className="mt-3 font-semibold">{c.title}</h2>
-              <p className="mt-2 text-sm text-guest-foreground">{c.body}</p>
+              <c.icon aria-hidden="true" className="size-6 shrink-0" />
+              <div className="min-w-0">
+                <h2 className="font-semibold md:mt-3">{c.title}</h2>
+                <p className="mt-1 text-sm text-guest-foreground md:mt-2">{c.body}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -130,9 +132,11 @@ function FindARide() {
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
-            <div className="h-full rounded-3xl border border-border bg-card p-8 shadow-card">
-              <FlowChip flow="guest">Ride matching</FlowChip>
-              <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">
+            <div className="h-full md:rounded-3xl md:border md:border-border md:bg-card md:p-8 md:shadow-card">
+              <span className="hidden md:inline">
+                <FlowChip flow="guest">Ride matching</FlowChip>
+              </span>
+              <h3 className="text-2xl md:mt-4 font-extrabold tracking-tight md:text-3xl">
                 Matched by companion &amp; ride preferences
               </h3>
               <p className="mt-3 max-w-xl text-muted-foreground">
@@ -158,7 +162,7 @@ function FindARide() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-border bg-foreground p-8 text-background shadow-raised">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-border bg-foreground p-6 text-background shadow-raised md:p-8">
               <div>
                 <span className="font-display text-xs font-bold tracking-[0.24em] opacity-70">
                   NO MATCH YET?
@@ -221,7 +225,7 @@ function FindARide() {
             </Button>
           </div>
           <Reveal delay={120}>
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-border bg-card p-4 shadow-card">
+            <div className="mx-auto w-full max-w-md md:rounded-3xl md:border md:border-border md:bg-card md:p-4 md:shadow-card">
               <img
                 src={faqHelpIllustration}
                 alt="Help and FAQs illustration showing a phone with questions, chat bubbles, a shield and a location pin"

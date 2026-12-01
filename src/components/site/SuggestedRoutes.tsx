@@ -57,7 +57,7 @@ function RouteColumn({
   const Icon = variant === "intercity" ? RouteIcon : CarFront;
 
   return (
-    <div className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-card md:p-8">
+    <div className="flex h-full flex-col md:rounded-3xl md:border md:border-border md:bg-card md:p-8 md:shadow-card">
       <RouteGraphic variant={variant} />
       <div className="mt-5 flex items-center gap-2.5">
         <span className={`grid size-9 place-items-center rounded-xl bg-surface ${iconCls}`}>

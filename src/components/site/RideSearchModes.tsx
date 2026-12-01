@@ -79,8 +79,11 @@ const otherModes: {
 const fieldClass =
   "mt-2 h-12 rounded-xl border-border bg-surface text-base transition-all duration-300 focus-visible:bg-card focus-visible:ring-4 focus-visible:ring-host/15";
 const labelClass = "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
+/** One swipeable line on phones, wrapping from tablet up. */
+const chipRowClass =
+  "mt-2 flex gap-2 overflow-x-auto [scrollbar-width:none] md:flex-wrap md:overflow-visible";
 const chipClass =
-  "inline-flex min-h-9 items-center rounded-full border border-guest-border bg-guest-soft px-3 py-1 text-xs font-semibold text-guest-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent";
+  "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-guest-border bg-guest-soft px-3 py-1 text-xs font-semibold text-guest-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent";
 
 export function RideSearchModes({
   id = "search",
@@ -190,22 +193,22 @@ export function RideSearchModes({
   ];
 
   return (
-    <div id={id} className="space-y-4">
+    <div id={id} className="min-w-0 space-y-8 md:space-y-4">
       {/* Easy Mode — primary */}
       <form
         onSubmit={submitEasy}
         aria-label="Find a ride — Easy Mode"
-        className="rounded-3xl border border-border bg-card p-5 shadow-card md:p-8"
+        className="md:rounded-3xl md:border md:border-border md:bg-card md:p-8 md:shadow-card"
       >
-        <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:gap-5 lg:grid-cols-[1.35fr_1fr]">
           {/* Route with dotted path */}
-          <div className="relative rounded-2xl border border-border bg-surface p-4">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[1.85rem] top-[3.4rem] h-[calc(100%-6.6rem)] border-l-2 border-dotted border-host/50"
-            />
-            <div className="grid gap-4">
-              <div className="flex items-start gap-3">
+          <div className="md:rounded-2xl md:border md:border-border md:bg-surface md:p-4">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+              <div className="relative flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-13 left-[0.7rem] top-[3.9rem] border-l-2 border-dotted border-host/50"
+                />
                 <span className="mt-9 grid size-6 shrink-0 place-items-center rounded-full bg-host/15 text-host">
                   <Circle aria-hidden="true" className="size-2.5 fill-current" />
                 </span>
@@ -223,13 +226,13 @@ export function RideSearchModes({
                     required
                     className={cn(fieldClass, "bg-card")}
                   />
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className={chipRowClass}>
                     <button
                       type="button"
                       onClick={() => void useCurrentLocation()}
                       disabled={locating}
                       aria-busy={locating}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-host/30 bg-host/10 px-3 py-1 text-xs font-semibold text-host transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60"
+                      className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-host/30 bg-host/10 px-3 py-1 text-xs font-semibold text-host transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60"
                     >
                       <LocateFixed
                         aria-hidden="true"
@@ -277,7 +280,7 @@ export function RideSearchModes({
                     required
                     className={cn(fieldClass, "bg-card")}
                   />
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className={chipRowClass}>
                     {dropSuggestions.slice(0, 4).map((s) => (
                       <button
                         key={s}
@@ -292,7 +295,7 @@ export function RideSearchModes({
                 </div>
               </div>
             </div>
-            <p className="mt-3 pl-9 text-xs text-muted-foreground">
+            <p className="mt-3 hidden pl-9 text-xs text-muted-foreground md:block">
               Suggestions come from your saved locations, travel history and recent searches.
             </p>
             <MatchLikelihoodMeter
@@ -306,7 +309,7 @@ export function RideSearchModes({
           </div>
 
           {/* Date + seats + submit */}
-          <div className="rounded-2xl border border-border bg-surface p-4">
+          <div className="max-md:border-t max-md:border-border max-md:pt-6 md:rounded-2xl md:border md:border-border md:bg-surface md:p-4">
             <span className={labelClass}>When are you travelling?</span>
             <div className="mt-2 flex flex-wrap gap-2">
               {dateChoices.map((c) => (
@@ -326,7 +329,10 @@ export function RideSearchModes({
                 </button>
               ))}
             </div>
-            <Label htmlFor="date" className={cn(labelClass, "mt-4 flex items-center gap-1.5")}>
+            <Label
+              htmlFor="date"
+              className={cn(labelClass, "mt-4 flex items-center gap-1.5 max-md:sr-only")}
+            >
               <CalendarDays aria-hidden="true" className="size-3.5" /> Travel Date
             </Label>
             <Input
@@ -338,31 +344,40 @@ export function RideSearchModes({
               className={cn(fieldClass, "bg-card")}
             />
 
-            <span className={cn(labelClass, "mt-5 block")}>Seats Needed</span>
-            <div className="mt-2 flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Remove a seat"
-                onClick={() => setSeats(seats - 1)}
-                className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
-              >
-                <Minus aria-hidden="true" className="size-4" />
-              </button>
-              <span
-                aria-live="polite"
-                className="w-10 text-center text-xl font-extrabold tabular-nums"
-              >
-                {seats}
+            <div className="mt-5 flex items-center justify-between gap-3 md:block">
+              <span className={cn(labelClass, "block")}>
+                Seats Needed
+                <span className="block pt-1 font-normal normal-case tracking-normal md:hidden">
+                  Max 6 per booking
+                </span>
               </span>
-              <button
-                type="button"
-                aria-label="Add a seat"
-                onClick={() => setSeats(seats + 1)}
-                className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
-              >
-                <Plus aria-hidden="true" className="size-4" />
-              </button>
-              <span className="text-xs text-muted-foreground">Max 6 per booking</span>
+              <div className="flex items-center gap-3 md:mt-2">
+                <button
+                  type="button"
+                  aria-label="Remove a seat"
+                  onClick={() => setSeats(seats - 1)}
+                  className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
+                >
+                  <Minus aria-hidden="true" className="size-4" />
+                </button>
+                <span
+                  aria-live="polite"
+                  className="w-10 text-center text-xl font-extrabold tabular-nums"
+                >
+                  {seats}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Add a seat"
+                  onClick={() => setSeats(seats + 1)}
+                  className="grid size-11 place-items-center rounded-full border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
+                >
+                  <Plus aria-hidden="true" className="size-4" />
+                </button>
+                <span className="hidden text-xs text-muted-foreground md:inline">
+                  Max 6 per booking
+                </span>
+              </div>
             </div>
 
             <Button
@@ -371,7 +386,7 @@ export function RideSearchModes({
               size="lg"
               disabled={isSearching || resolving !== null}
               aria-busy={isSearching || resolving !== null}
-              className="mt-5 h-12 w-full rounded-xl"
+              className="mt-6 h-13 w-full rounded-xl text-base md:mt-5 md:h-12 md:text-sm"
             >
               {isSearching ? (
                 <Loader2 aria-hidden="true" className="animate-spin" />
@@ -401,7 +416,7 @@ export function RideSearchModes({
       </form>
 
       {/* Other 3 ways */}
-      <div className="rounded-3xl border border-border bg-card p-5 shadow-card md:p-7">
+      <div className="max-md:border-t max-md:border-border max-md:pt-6 md:rounded-3xl md:border md:border-border md:bg-card md:p-7 md:shadow-card">
         <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
           Other ways to search
         </h2>
@@ -419,7 +434,7 @@ export function RideSearchModes({
                 aria-expanded={on}
                 onClick={() => setOpen(on ? null : m.key)}
                 className={cn(
-                  "rounded-2xl border p-5 text-left transition-all duration-500",
+                  "rounded-2xl border p-4 text-left transition-all duration-500 md:p-5",
                   on
                     ? "border-foreground bg-foreground text-background shadow-raised"
                     : "border-border bg-surface hover:-translate-y-1 hover:shadow-card",

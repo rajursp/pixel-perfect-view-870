@@ -40,3 +40,6 @@
 - [ ] Give My Support Tickets its own page — waits on a support ticket system.
 - [x] Phone footer: only Company and Trust & Legal, shown on expansion.
 - [x] Add Green Mobility footer section (Partners, Rewards, Members, Admin) with a page each, plus a Green Mobility overview page.
+
+# Find a Ride on phones
+- [x] Flatten the phone layout: no boxes inside boxes, easier controls.
