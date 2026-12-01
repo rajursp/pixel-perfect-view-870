@@ -36,4 +36,5 @@
 
 # Footer
 - [x] Add a routes footer (Popular Routes, Daily Commutes) above the main footer and regroup the main footer into Company, Ride & Host, Commute, Trust & Legal, Help & Support.
-- [ ] Give About Us, News, Duri Benefits and My Support Tickets their own pages — waits on the user's choice and content.
+- [x] Build About Us, News and Duri Benefits pages and link them from the footer.
+- [ ] Give My Support Tickets its own page — waits on a support ticket system.

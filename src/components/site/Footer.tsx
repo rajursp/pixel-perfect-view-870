@@ -37,9 +37,11 @@ const whatsappUrl =
   encodeURIComponent("Hi Duri support, I need help with my ride.");
 
 type FooterPath =
+  | "/about"
+  | "/news"
+  | "/benefits"
   | "/corporate-carpool"
   | "/how-duri-works"
-  | "/download-app"
   | "/find-a-ride"
   | "/host"
   | "/my-rides"
@@ -59,10 +61,10 @@ const sections: { title: string; items: FooterItem[] }[] = [
   {
     title: "Company",
     items: [
-      { label: "About Us", href: "https://www.hansaitechnosoft.com" },
-      { label: "News", to: "/corporate-carpool", hash: "cyberabad" },
+      { label: "About Us", to: "/about" },
+      { label: "News", to: "/news" },
       { label: "How Duri Works", to: "/how-duri-works" },
-      { label: "Duri Benefits", to: "/download-app", hash: "guest-benefits" },
+      { label: "Duri Benefits", to: "/benefits" },
     ],
   },
   {
