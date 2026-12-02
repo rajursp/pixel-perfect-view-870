@@ -60,9 +60,9 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
+      {...(!image && tone !== "ink" ? { "data-tone": tone } : {})}
       className={cn(
-        "relative isolate py-20 md:py-28",
-        tone === "surface" && "bg-surface",
+        "relative isolate py-14 md:py-28",
         tone === "ink" && "ink-panel",
         image && "overflow-hidden bg-surface",
         className,

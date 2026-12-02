@@ -30,3 +30,6 @@
 
 ## Community figures
 - Community rider counts and the first-year growth trend come from one client-safe module in src/lib, read by the header meter and the anniversary chart; this keeps a later swap to a live count service to one file.
+
+## Section banding
+- Section tone is a `data-tone` attribute and alternate bands on every page except home are painted by position in src/styles.css (`main[data-banded]`); this keeps pages readable without each route choosing its own tints.

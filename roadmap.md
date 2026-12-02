@@ -65,3 +65,9 @@
 - [x] Phone Find a Ride: icons before the From/To labels, no vertical path line
 - [x] Anniversary graph sits directly on the photo without a blurred panel
 - [x] Remove the "I know my Rider" search option from the Find a Ride page (chosen after the question was skipped)
+
+## Section backgrounds and Find a Ride cleanup
+- [x] Remove the "Your routes" section from Find a Ride
+- [x] Alternate plain and tinted section backgrounds on every page except home
+- [x] FAQs start closed on every page (already the case; verified on all pages)
+- [x] Phone check of every page: no sideways scrolling, tighter section spacing

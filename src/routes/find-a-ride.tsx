@@ -12,7 +12,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
-import { SuggestedRoutes } from "@/components/site/SuggestedRoutes";
 import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 
 import { Button } from "@/components/ui/button";
@@ -22,7 +21,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { intercityRoutes, commuteRoutes } from "@/lib/duri-data";
 import { topFindRideFaqs } from "@/lib/find-ride-faqs";
 
 type FindSearch = {
@@ -189,16 +187,6 @@ function FindARide() {
       </Section>
 
       <AppWalkthrough />
-
-      <Section tone="surface" labelledBy="routes-title" className="border-t border-border">
-        <SectionHeading
-          id="routes-title"
-          eyebrow="Your routes"
-          title="Ridesharing & Daily Commute routes, picked for you"
-          flow="guest"
-        />
-        <SuggestedRoutes intercity={intercityRoutes} commute={commuteRoutes} />
-      </Section>
 
       <Section labelledBy="find-faqs-title" id="find-faqs" className="border-t border-border">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.85fr]">

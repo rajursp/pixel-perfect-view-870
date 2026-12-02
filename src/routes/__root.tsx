@@ -139,7 +139,7 @@ function RootComponent() {
           Skip to main content
         </a>
         <Header />
-        <main id="main">
+        <main id="main" {...(pathname !== "/" ? { "data-banded": "" } : {})}>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <div key={pathname} className="page-enter">
             <Outlet />

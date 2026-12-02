@@ -100,6 +100,12 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.21 0.015 260);
   --surface: oklch(0.982 0.004 250);
+  --gradient-band: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--host-soft) 80%, var(--background)) 0%,
+    var(--surface) 45%,
+    color-mix(in oklab, var(--guest-soft) 70%, var(--background)) 100%
+  );
   --surface-foreground: oklch(0.21 0.015 260);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.015 260);
@@ -319,3 +325,19 @@
   }
 }
 
+
+/* ---------- Section banding ----------
+   Section tone is a data attribute so pages other than home can alternate
+   plain and tinted bands purely by position (see AGENTS.md). */
+@layer components {
+  section[data-tone="surface"] {
+    background-color: var(--surface);
+  }
+  main[data-banded] .page-enter > section[data-tone]:nth-of-type(odd) {
+    background: var(--background);
+  }
+  main[data-banded] .page-enter > section[data-tone]:nth-of-type(even) {
+    background: var(--gradient-band);
+    border-block: 1px solid color-mix(in oklab, var(--host) 14%, transparent);
+  }
+}
