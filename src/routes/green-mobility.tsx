@@ -38,7 +38,7 @@ const blocks: Block[] = [
     id: "partners",
     icon: Handshake,
     title: "Partners",
-    body: "Companies and communities that encourage their people to share rides with Duri. The Corporate Carpool program is free for employers.",
+    body: "Companies and communities that encourage their people to share rides with Duri. The Corporate Carpool program is free* (Limited time only) for employers.",
     cta: { label: "About partners", to: "/partners" },
   },
   {

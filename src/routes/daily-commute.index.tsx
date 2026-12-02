@@ -277,7 +277,7 @@ function DailyCommute() {
             every weekday. Save fuel, beat traffic, cut CO₂.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <AppButton>Get the App — Free</AppButton>
+            <AppButton>Get the App — Free*</AppButton>
             <Button asChild variant="outline" size="lg">
               <Link to="/commute-calculator">
                 <Calculator aria-hidden="true" /> See how much you can save
@@ -285,6 +285,7 @@ function DailyCommute() {
             </Button>
           </div>
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">*Free offer: Limited time only.</p>
         <dl className="mt-10 grid grid-cols-2 gap-3 md:max-w-3xl md:grid-cols-4">
           {heroStats.map(({ icon: Icon, value, label }) => (
             <div key={label} className="glass-panel rounded-xl p-4">

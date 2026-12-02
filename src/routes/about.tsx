@@ -67,7 +67,7 @@ const offerings: {
   },
   {
     title: "Corporate Carpool",
-    body: "A free program that helps employers launch carpooling among their own colleagues.",
+    body: "A free* (Limited time only) program that helps employers launch carpooling among their own colleagues.",
     to: "/corporate-carpool",
   },
 ];

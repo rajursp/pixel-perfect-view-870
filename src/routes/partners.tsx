@@ -11,7 +11,7 @@ export const Route = createFileRoute("/partners")({
       {
         name: "description",
         content:
-          "Partner with Duri to bring trusted carpooling to your employees or community. The Corporate Carpool program is free for employers.",
+          "Partner with Duri to bring trusted carpooling to your employees or community. The Corporate Carpool program is free* (Limited time only) for employers.",
       },
       { property: "og:title", content: "Duri Partners" },
       {
@@ -29,7 +29,7 @@ function PartnersPage() {
     <GreenMobilityTopic
       label="Partners"
       title="Partner with Duri for greener commutes"
-      intro="Partners are companies and communities that encourage their people to share rides. Duri helps you launch, at no cost to the employer."
+      intro="Partners are companies and communities that encourage their people to share rides. Duri helps you launch, at no cost* to the employer (Limited time only)."
       cards={[
         {
           icon: Building2,
@@ -53,7 +53,7 @@ function PartnersPage() {
           icon: Leaf,
           title: "What partners gain",
           points: [
-            "₹0 setup for employers",
+            "₹0* setup for employers (Limited time only)",
             "Reduced parking pressure near offices",
             "A credible green-mobility story for CSR",
           ],

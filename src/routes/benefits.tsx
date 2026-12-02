@@ -62,9 +62,9 @@ const groups: Group[] = [
   {
     icon: Building2,
     title: "For Companies",
-    intro: "A free carpool program for your employees.",
+    intro: "A free* (Limited time only) carpool program for your employees.",
     points: [
-      "₹0 setup for employers",
+      "₹0* setup for employers (Limited time only)",
       "Colleagues carpool with verified colleagues",
       "Reduced parking pressure near offices",
       "A credible green-mobility story for CSR",

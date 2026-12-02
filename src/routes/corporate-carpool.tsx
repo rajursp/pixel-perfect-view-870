@@ -43,17 +43,17 @@ import heroPhoto from "@/assets/hyderabad-roads.webp.asset.json";
 export const Route = createFileRoute("/corporate-carpool")({
   head: () => ({
     meta: [
-      { title: "Free Corporate Carpool Program for Employers | Duri" },
+      { title: "Free* (Limited time only) Corporate Carpool Program for Employers | Duri" },
       {
         name: "description",
         content:
-          "Smarter employee commutes at zero cost to your company. Verified colleagues, live GPS tracking, less parking pressure and support for CSR and ESG goals.",
+          "Smarter employee commutes at zero cost* to your company (Limited time only). Verified colleagues, live GPS tracking, less parking pressure and support for CSR and ESG goals.",
       },
-      { property: "og:title", content: "Free Corporate Carpool Program — Duri" },
+      { property: "og:title", content: "Free* (Limited time only) Corporate Carpool Program — Duri" },
       {
         property: "og:description",
         content:
-          "Cyberabad Police are asking corporates to promote employee carpooling. Duri helps your office launch it free, with verified colleagues and live tracking.",
+          "Cyberabad Police are asking corporates to promote employee carpooling. Duri helps your office launch it free* (Limited time only), with verified colleagues and live tracking.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,7 +69,7 @@ const heroPoints: { icon: LucideIcon; label: string }[] = [
   { icon: Wallet, label: "Up to ₹79,200 saved / year" },
   { icon: BadgeCheck, label: "Verified colleagues only" },
   { icon: MapPin, label: "Live GPS tracking" },
-  { icon: Building2, label: "100% free for companies" },
+  { icon: Building2, label: "100% free* (Limited time only) for companies" },
   { icon: MessageSquareOff, label: "No WhatsApp groups needed" },
 ];
 
@@ -126,7 +126,7 @@ const employeePoints = [
 ];
 
 const employerPoints = [
-  "Free on-site presentation & webinar",
+  "Free* (Limited time only) on-site presentation & webinar",
   "Less parking demand on campus",
   "Supports CSR & ESG reporting",
   "Happier, more affordable commuting",
@@ -196,7 +196,7 @@ const faqs = [
   },
   {
     q: "Does it cost the employer anything?",
-    a: "No. The Corporate Carpool program is free for companies, with zero setup cost. Commuters share travel costs between themselves.",
+    a: "No. The Corporate Carpool program is free* (Limited time only) for companies, with zero setup cost* (Limited time only). Commuters share travel costs between themselves.",
   },
   {
     q: "Why are Hyderabad companies being asked to promote carpooling?",
@@ -326,11 +326,12 @@ function Corporate() {
             <Building2 aria-hidden="true" className="size-3.5" /> For employers
           </FlowChip>
           <h1 id="page-title" className="mt-5 text-4xl font-extrabold tracking-tight md:text-6xl">
-            Free Corporate Carpool Program
+            Free* Corporate Carpool Program
           </h1>
           <p className="mt-4 text-xl font-semibold md:text-2xl">
-            Smarter employee commutes. Zero cost to your company.
+            Smarter employee commutes. Zero cost* to your company.
           </p>
+          <p className="mt-3 text-sm text-muted-foreground">*Limited time only.</p>
           <p className="mt-4 text-lg text-muted-foreground">
             Cut fuel spend, ease parking pressure, lower CO₂, and power your CSR &amp; ESG goals —
             while employees save thousands every month.
@@ -493,8 +494,8 @@ function Corporate() {
             </span>
             <h3 className="mt-4 text-xl font-semibold tracking-normal">For employers</h3>
             <div className="mt-4 rounded-xl bg-host-soft p-3">
-              <p className="text-2xl font-extrabold tracking-tight">₹0</p>
-              <p className="text-xs text-muted-foreground">setup cost for your organisation</p>
+              <p className="text-2xl font-extrabold tracking-tight">₹0*</p>
+              <p className="text-xs text-muted-foreground">setup cost for your organisation (Limited time only)</p>
             </div>
             <TickList items={employerPoints} tone="host" />
           </Reveal>
@@ -579,7 +580,7 @@ function Corporate() {
           </h2>
           <p className="mt-3 text-muted-foreground">
             Corporate carpool is a practical sustainability lever — measurable for ESG, meaningful
-            for employees, and free to launch with Duri.
+            for employees, and free* (Limited time only) to launch with Duri.
           </p>
         </div>
         <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -667,12 +668,12 @@ function Corporate() {
               and sustainability stops being a slide in a deck.
             </p>
             <p className="mt-3 text-muted-foreground">
-              Duri’s corporate program is designed to be free, simple and colleague-first —
+              Duri’s corporate program is designed to be free* (Limited time only), simple and colleague-first —
               verified riders, live tracking, and no messy group chats.
             </p>
 
             <div className="mt-7 rounded-2xl border border-host-border bg-host-soft p-6">
-              <p className="font-semibold">What’s included at no cost</p>
+              <p className="font-semibold">What’s included at no cost* (Limited time only)</p>
               <TickList items={included} tone="host" />
             </div>
 
@@ -686,7 +687,7 @@ function Corporate() {
                 planet.”
               </blockquote>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                If you’re ready to bring a free corporate carpool program to your workplace, we’d
+                If you’re ready to bring a free* (Limited time only) corporate carpool program to your workplace, we’d
                 love to partner with your HR and sustainability teams. Share a few details and
                 we’ll reach out with next steps.
               </p>
@@ -712,7 +713,7 @@ function Corporate() {
               Connect with our corporate team
             </h2>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              Tell us about your organisation. We’ll help you launch a free corporate carpool
+              Tell us about your organisation. We’ll help you launch a free* (Limited time only) corporate carpool
               program for your employees.
             </p>
 

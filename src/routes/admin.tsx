@@ -37,7 +37,7 @@ function AdminPage() {
           points: [
             "Tell us about your company",
             "Agree a launch plan with Duri",
-            "₹0 setup for employers",
+            "₹0* setup for employers (Limited time only)",
           ],
         },
         {

@@ -49,3 +49,8 @@
 
 # How Duri Works and footer headings
 - [x] Move Trust & Safety and Why Duri from Home to How Duri Works; add matching icons to every footer section heading and verify phone disclosures start collapsed.
+
+# Home anniversary and limited-time offers
+- [x] Remove Corporate Carpool and the Duri app promotion from Home.
+- [x] Add a concise first-anniversary community celebration with a meaningful image and join action.
+- [x] Qualify monetary free and zero-cost offers site-wide with an asterisk and a limited-time disclaimer; verify desktop and phone pages.

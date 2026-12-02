@@ -46,7 +46,7 @@ function CityCommute() {
     },
     {
       q: "Can my employer set this up for the whole office?",
-      a: "Yes — the free Corporate Carpool program helps HR and workplace teams roll out verified colleague carpools.",
+      a: "Yes — the free* (Limited time only) Corporate Carpool program helps HR and workplace teams roll out verified colleague carpools.",
     },
   ];
 

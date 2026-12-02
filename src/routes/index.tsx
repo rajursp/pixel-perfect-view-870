@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Building2,
   CalendarClock,
   Car,
   Leaf,
@@ -10,7 +9,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  AppPromo,
   FaqSection,
   FlowChip,
   ImageBand,
@@ -23,6 +21,7 @@ import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { homeFaqs, commuteCities } from "@/lib/duri-data";
 import heroHighway from "@/assets/andhra-highway.webp.asset.json";
 import cityNight from "@/assets/hyderabad-roads.webp.asset.json";
+import anniversaryPhoto from "@/assets/duri-anniversary.webp.asset.json";
 import commuteDuo from "@/assets/hyderabad-professionals.webp.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -138,6 +137,35 @@ function Home() {
           <Reveal delay={140}>
             <RideSearchForm layout="stack" />
           </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="anniversary-title" className="relative isolate overflow-hidden bg-footer">
+        <img
+          src={anniversaryPhoto.url}
+          alt="Hyderabad carpool commuters celebrating together beside their cars, holding a sapling"
+          width={1672}
+          height={941}
+          loading="lazy"
+          className="aspect-video w-full object-cover md:absolute md:inset-0 md:size-full md:aspect-auto"
+        />
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-footer/80 via-footer/30 to-transparent md:block" />
+        <div className="container-duri relative flex items-center py-10 md:min-h-[30rem] md:py-16">
+          <div className="max-w-md text-footer-foreground">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold">
+              <Leaf aria-hidden="true" className="size-5 text-host" /> Duri · 1st Anniversary
+            </span>
+            <h2 id="anniversary-title" className="mt-4 text-4xl font-bold md:text-5xl">
+              One year.<br />Countless shared journeys.
+            </h2>
+            <p className="mt-5 max-w-sm text-base leading-relaxed">
+              Proud of our Green Community Riders. Thank you for every journey shared — then, now, and next.
+            </p>
+            <p className="mt-3 font-semibold">Share to save. Grow together.</p>
+            <Button asChild variant="host" size="lg" className="mt-7">
+              <Link to="/download-app">Join our green community <ArrowRight aria-hidden="true" /></Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -318,28 +346,6 @@ function Home() {
         </div>
       </Section>
 
-      {/* CORPORATE */}
-      <Section tone="surface" labelledBy="corp-title">
-        <Reveal className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-border bg-card p-8 shadow-card md:flex-row md:items-center md:p-12">
-          <div className="max-w-2xl">
-            <FlowChip flow="host">
-              <Building2 aria-hidden="true" className="size-3.5" /> Corporate Carpool
-            </FlowChip>
-            <h2 id="corp-title" className="mt-4 text-3xl font-bold md:text-4xl">
-              Free Corporate Carpool Program
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Built for HR, workplace experience, sustainability and facilities teams: verified
-              colleague carpools, live tracking for supported trips, and less parking pressure.
-            </p>
-          </div>
-          <Button asChild variant="host" size="lg" className="hover-lift">
-            <Link to="/corporate-carpool">Bring Duri to Your Office</Link>
-          </Button>
-        </Reveal>
-      </Section>
-
-      <AppPromo />
       <FaqSection faqs={homeFaqs} />
 
     </>

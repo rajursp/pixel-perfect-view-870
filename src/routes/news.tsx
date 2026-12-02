@@ -93,7 +93,7 @@ function NewsPage() {
         <SectionHeading
           id="act-title"
           title="What this means for your company"
-          description="Duri's free Corporate Carpool program helps employers launch carpooling among their own colleagues."
+          description="Duri's free* (Limited time only) Corporate Carpool program helps employers launch carpooling among their own colleagues."
         />
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild variant="guest">
