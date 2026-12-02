@@ -23,7 +23,7 @@ export const findRideFaqGroups: FaqGroup[] = [
       },
       {
         q: "Can I search for a ride by the Host's phone number?",
-        a: "Yes. If you already know your Host — a colleague, neighbour or someone you have travelled with before — use the \"I know my Rider\" option and enter their phone number. Duri shows the rides that Host has published so you can book a familiar ride in a couple of taps.",
+        a: "Yes. If you already know your Host — a colleague, neighbour or someone you have travelled with before — use the \"I know my Rider\" option in the Duri app and enter their phone number. Duri shows the rides that Host has published so you can book a familiar ride in a couple of taps.",
       },
       {
         q: "Someone shared a Ride ID with me. How do I open that exact ride?",

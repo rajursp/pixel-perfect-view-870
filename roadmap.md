@@ -64,4 +64,4 @@
 - [x] Remove the governing-law line from the footer
 - [x] Phone Find a Ride: icons before the From/To labels, no vertical path line
 - [x] Anniversary graph sits directly on the photo without a blurred panel
-- [ ] "Remove Rider" — waits on the user saying which Rider (search option, header meter or label)
+- [x] Remove the "I know my Rider" search option from the Find a Ride page (chosen after the question was skipped)

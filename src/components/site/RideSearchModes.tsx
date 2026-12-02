@@ -4,7 +4,6 @@ import {
   LocateFixed,
   Search,
   Sparkles,
-  Phone,
   Ticket,
   Smartphone,
   Minus,
@@ -32,7 +31,7 @@ import { useFindRidePlaceAutocomplete } from "@/v2/features/findride/hooks/useFi
 import { useFindRideSearch } from "@/v2/features/findride/hooks/useFindRideSearch";
 import { mapGeographyToPlaceEndpoint } from "@/v2/features/findride/utils/mapGeographyToPlaceEndpoint";
 
-type OtherMode = "ai" | "rider" | "rideId";
+type OtherMode = "ai" | "rideId";
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const today = () => iso(new Date());
@@ -59,16 +58,8 @@ const otherModes: {
     tag: "Mobile app only",
   },
   {
-    key: "rider",
-    n: "03",
-    label: "I know my Rider",
-    blurb: "See the upcoming rides published by a Host's phone number.",
-    icon: Phone,
-    tag: "Web & app",
-  },
-  {
     key: "rideId",
-    n: "04",
+    n: "03",
     label: "I have a Ride ID",
     blurb: "Open one exact ride instantly using its Ride ID.",
     icon: Ticket,
@@ -116,7 +107,6 @@ export function RideSearchModes({
   const [drop, setDrop] = useState(defaultDrop);
   const date = form.travelDate;
   const seats = form.seatsNeeded;
-  const [phone, setPhone] = useState("");
   const [rideId, setRideId] = useState("");
   const [resolving, setResolving] = useState<"pickup" | "drop" | null>(null);
 
@@ -426,7 +416,7 @@ export function RideSearchModes({
           Every way lands on the same results page — ranked by your companion and ride preferences.
         </p>
 
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
           {otherModes.map((m) => {
             const on = open === m.key;
             return (
@@ -499,40 +489,6 @@ export function RideSearchModes({
               </Button>
             </div>
           </div>
-        )}
-
-        {open === "rider" && (
-          <form
-            aria-label="Search by Host phone number"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void navigate({
-                to: "/rides",
-                search: { mode: "rider", phone, seats: String(seats) },
-              });
-            }}
-            className="mt-5 grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-[1fr_auto]"
-          >
-            <div>
-              <Label htmlFor="host-phone" className={labelClass}>
-                Host phone number
-              </Label>
-              <Input
-                id="host-phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98490 11223"
-                required
-                className={cn(fieldClass, "bg-card")}
-              />
-            </div>
-            <div className="flex items-end">
-              <Button type="submit" variant="guest" size="lg" className="h-12 w-full rounded-xl">
-                <Phone aria-hidden="true" /> Show their rides
-              </Button>
-            </div>
-          </form>
         )}
 
         {open === "rideId" && (
