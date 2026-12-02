@@ -54,3 +54,8 @@
 - [x] Remove Corporate Carpool and the Duri app promotion from Home.
 - [x] Add a concise first-anniversary community celebration with a meaningful image and join action.
 - [x] Qualify monetary free and zero-cost offers site-wide with an asterisk and a limited-time disclaimer; verify desktop and phone pages.
+
+# Home growth graphs and header meter
+- [x] Move the anniversary section above the FAQs and overlay first-year Community Growth and Ride Growth graphs.
+- [x] Enlarge the header logo; replace How Duri Works and Help in the header with a Community Riders speedometer.
+- [ ] Show the real Community Riders count in the header meter — waits on the figure (or a live source) from the Duri team.

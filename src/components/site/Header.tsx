@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Menu, X, Globe, Smartphone } from "lucide-react";
 import logo from "@/assets/duri-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
+import { CommunityRidersMeter } from "@/components/site/CommunityRidersMeter";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -12,8 +13,6 @@ const nav = [
   { label: "My Rides", to: "/my-rides" },
   { label: "Safety", to: "/safety" },
   { label: "Corporate", to: "/corporate-carpool" },
-  { label: "How Duri Works", to: "/how-duri-works" },
-  { label: "Help", to: "/help" },
 ];
 
 export function Header() {
@@ -23,7 +22,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
       <div className="container-duri flex h-16 items-center gap-6">
         <Link to="/" className="flex shrink-0 items-center" aria-label="Duri home">
-          <img src={logo.url} alt="Duri Ridesharing App" className="h-9 w-auto" />
+          <img src={logo.url} alt="Duri Ridesharing App" className="h-11 w-auto" />
         </Link>
 
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 xl:flex">
@@ -40,6 +39,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <CommunityRidersMeter className="mr-2 hidden md:flex" />
           <button
             type="button"
             className="hidden h-11 items-center gap-1.5 rounded-md px-3 text-sm text-muted-foreground hover:text-foreground lg:flex"
@@ -78,6 +78,7 @@ export function Header() {
         className={cn("border-t border-border bg-background xl:hidden", open ? "block" : "hidden")}
       >
         <nav aria-label="Mobile" className="container-duri flex flex-col py-3">
+          <CommunityRidersMeter className="mb-2 px-2 md:hidden" />
           {nav.map((item) => (
             <Link
               key={item.to}

@@ -16,6 +16,7 @@ import {
   Section,
   SectionHeading,
 } from "@/components/site/Bits";
+import { AnniversaryGrowthChart } from "@/components/site/AnniversaryGrowthChart";
 import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { homeFaqs, commuteCities } from "@/lib/duri-data";
@@ -137,35 +138,6 @@ function Home() {
           <Reveal delay={140}>
             <RideSearchForm layout="stack" />
           </Reveal>
-        </div>
-      </section>
-
-      <section aria-labelledby="anniversary-title" className="relative isolate overflow-hidden bg-footer">
-        <img
-          src={anniversaryPhoto.url}
-          alt="Hyderabad carpool commuters celebrating together beside their cars, holding a sapling"
-          width={1672}
-          height={941}
-          loading="lazy"
-          className="aspect-video w-full object-cover md:absolute md:inset-0 md:size-full md:aspect-auto"
-        />
-        <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-footer/80 via-footer/30 to-transparent md:block" />
-        <div className="container-duri relative flex items-center py-10 md:min-h-[30rem] md:py-16">
-          <div className="max-w-md text-footer-foreground">
-            <span className="inline-flex items-center gap-2 text-sm font-semibold">
-              <Leaf aria-hidden="true" className="size-5 text-host" /> Duri · 1st Anniversary
-            </span>
-            <h2 id="anniversary-title" className="mt-4 text-4xl font-bold md:text-5xl">
-              One year.<br />Countless shared journeys.
-            </h2>
-            <p className="mt-5 max-w-sm text-base leading-relaxed">
-              Proud of our Green Community Riders. Thank you for every journey shared — then, now, and next.
-            </p>
-            <p className="mt-3 font-semibold">Share to save. Grow together.</p>
-            <Button asChild variant="host" size="lg" className="mt-7">
-              <Link to="/download-app">Join our green community <ArrowRight aria-hidden="true" /></Link>
-            </Button>
-          </div>
         </div>
       </section>
 
@@ -345,6 +317,36 @@ function Home() {
           </Reveal>
         </div>
       </Section>
+
+      <section aria-labelledby="anniversary-title" className="relative isolate overflow-hidden bg-footer">
+        <img
+          src={anniversaryPhoto.url}
+          alt="Hyderabad carpool commuters celebrating together beside their cars, holding a sapling"
+          width={1672}
+          height={941}
+          loading="lazy"
+          className="aspect-video w-full object-cover md:absolute md:inset-0 md:size-full md:aspect-auto"
+        />
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-footer/80 via-footer/30 to-transparent md:block" />
+        <div className="container-duri relative grid gap-10 py-10 md:min-h-[30rem] md:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center">
+          <div className="max-w-md text-footer-foreground">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold">
+              <Leaf aria-hidden="true" className="size-5 text-host" /> Duri · 1st Anniversary
+            </span>
+            <h2 id="anniversary-title" className="mt-4 text-4xl font-bold md:text-5xl">
+              One year.<br />Countless shared journeys.
+            </h2>
+            <p className="mt-5 max-w-sm text-base leading-relaxed">
+              Proud of our Green Community Riders. Thank you for every journey shared — then, now, and next.
+            </p>
+            <p className="mt-3 font-semibold">Share to save. Grow together.</p>
+            <Button asChild variant="host" size="lg" className="mt-7">
+              <Link to="/download-app">Join our green community <ArrowRight aria-hidden="true" /></Link>
+            </Button>
+          </div>
+          <AnniversaryGrowthChart className="min-w-0" />
+        </div>
+      </section>
 
       <FaqSection faqs={homeFaqs} />
 

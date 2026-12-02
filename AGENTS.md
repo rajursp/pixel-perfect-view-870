@@ -27,3 +27,6 @@
 - Footer sections come from one list in the Footer component; the phone footer renders that same list as native collapsed disclosures, so desktop and phone links cannot drift.
 - Key phone footer disclosures by pathname so each new page starts with all sections collapsed, while taps toggle them normally.
 - Green Mobility topic pages (Partners, Rewards, Members, Admin) share one layout component and pass only their copy; this keeps the four pages visually identical.
+
+## Community figures
+- Community rider counts and the first-year growth trend come from one client-safe module in src/lib, read by the header meter and the anniversary chart; this keeps a later swap to a live count service to one file.
