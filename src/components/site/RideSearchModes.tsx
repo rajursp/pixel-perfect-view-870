@@ -207,13 +207,14 @@ export function RideSearchModes({
               <div className="relative flex items-start gap-3">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-13 left-[0.7rem] top-[3.9rem] border-l-2 border-dotted border-host/50"
+                  className="pointer-events-none absolute -bottom-13 left-[0.7rem] top-[3.9rem] hidden border-l-2 border-dotted border-host/50 md:block"
                 />
-                <span className="mt-9 grid size-6 shrink-0 place-items-center rounded-full bg-host/15 text-host">
+                <span className="mt-9 hidden size-6 shrink-0 place-items-center rounded-full bg-host/15 text-host md:grid">
                   <Circle aria-hidden="true" className="size-2.5 fill-current" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <Label htmlFor="pickup" className={labelClass}>
+                  <Label htmlFor="pickup" className={cn(labelClass, "flex items-center gap-1.5")}>
+                    <Circle aria-hidden="true" className="size-3 fill-current text-host md:hidden" />
                     Leaving from
                   </Label>
                   <LocationAutocompleteInput
@@ -263,11 +264,12 @@ export function RideSearchModes({
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="mt-9 grid size-6 shrink-0 place-items-center rounded-full bg-guest/20 text-guest-foreground">
+                <span className="mt-9 hidden size-6 shrink-0 place-items-center rounded-full bg-guest/20 text-guest-foreground md:grid">
                   <MapPin aria-hidden="true" className="size-3.5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <Label htmlFor="drop" className={labelClass}>
+                  <Label htmlFor="drop" className={cn(labelClass, "flex items-center gap-1.5")}>
+                    <MapPin aria-hidden="true" className="size-3.5 text-guest md:hidden" />
                     Going to
                   </Label>
                   <LocationAutocompleteInput

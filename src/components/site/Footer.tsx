@@ -309,7 +309,7 @@ export function Footer() {
             >
               HansAI Techno Soft Private Limited
             </a>
-            . All rights reserved. · Governed by the laws of India · Jurisdiction: Telangana
+            . All rights reserved.
           </p>
           <div className="flex items-center gap-3">
             <span>Follow us on</span>

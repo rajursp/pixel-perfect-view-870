@@ -59,3 +59,9 @@
 - [x] Move the anniversary section above the FAQs and overlay first-year Community Growth and Ride Growth graphs.
 - [x] Enlarge the header logo; replace How Duri Works and Help in the header with a Community Riders speedometer.
 - [ ] Show the real Community Riders count in the header meter — waits on the figure (or a live source) from the Duri team.
+
+## Footer line, phone From/To icons and anniversary graph
+- [x] Remove the governing-law line from the footer
+- [x] Phone Find a Ride: icons before the From/To labels, no vertical path line
+- [x] Anniversary graph sits directly on the photo without a blurred panel
+- [ ] "Remove Rider" — waits on the user saying which Rider (search option, header meter or label)

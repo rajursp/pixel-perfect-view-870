@@ -327,7 +327,7 @@ function Home() {
           loading="lazy"
           className="aspect-video w-full object-cover md:absolute md:inset-0 md:size-full md:aspect-auto"
         />
-        <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-footer/80 via-footer/30 to-transparent md:block" />
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-footer/85 via-footer/45 to-footer/30 md:block" />
         <div className="container-duri relative grid gap-10 py-10 md:min-h-[30rem] md:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center">
           <div className="max-w-md text-footer-foreground">
             <span className="inline-flex items-center gap-2 text-sm font-semibold">

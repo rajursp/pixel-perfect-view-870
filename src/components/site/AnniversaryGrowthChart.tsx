@@ -40,7 +40,7 @@ export function AnniversaryGrowthChart({ className }: { className?: string }) {
     <figure
       data-testid="anniversary-growth"
       className={cn(
-        "text-footer-foreground md:glass-panel-dark md:rounded-3xl md:p-6",
+        "text-footer-foreground md:drop-shadow-lg",
         className,
       )}
     >
