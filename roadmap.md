@@ -46,3 +46,6 @@
 
 # Home and footer cleanup
 - [x] Remove the home intercity routes and final journey callout; unify the brand, link sections and copyright in the lower footer; rename route lists and color marketplace and WhatsApp icons.
+
+# How Duri Works and footer headings
+- [x] Move Trust & Safety and Why Duri from Home to How Duri Works; add matching icons to every footer section heading and verify phone disclosures start collapsed.

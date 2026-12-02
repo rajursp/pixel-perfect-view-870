@@ -25,4 +25,5 @@
 
 ## Footer
 - Footer sections come from one list in the Footer component; the phone footer renders that same list as native collapsed disclosures, so desktop and phone links cannot drift.
+- Key phone footer disclosures by pathname so each new page starts with all sections collapsed, while taps toggle them normally.
 - Green Mobility topic pages (Partners, Rewards, Members, Admin) share one layout component and pass only their copy; this keeps the four pages visually identical.

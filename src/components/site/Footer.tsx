@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronDown, Mail, Phone, Clock } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { ChevronDown, Mail, Phone, Clock, Building2, Car, CalendarClock, Leaf, ShieldCheck, Headphones, Route, MapPinned, type LucideIcon } from "lucide-react";
 import logoDark from "@/assets/duri-logo-dark.png.asset.json";
 import { intercityRoutes, commuteCities } from "@/lib/duri-data";
 import { AppStoreIcon, GooglePlayIcon, WhatsAppIcon } from "@/components/site/StoreIcons";
@@ -60,9 +60,10 @@ type FooterPath =
 type FooterItem =
   { label: string; to: FooterPath; hash?: string } | { label: string; href: string };
 
-const sections: { title: string; items: FooterItem[] }[] = [
+const sections: { title: string; icon: LucideIcon; items: FooterItem[] }[] = [
   {
     title: "Company",
+    icon: Building2,
     items: [
       { label: "About Us", to: "/about" },
       { label: "News", to: "/news" },
@@ -72,6 +73,7 @@ const sections: { title: string; items: FooterItem[] }[] = [
   },
   {
     title: "Ride & Host",
+    icon: Car,
     items: [
       { label: "Find a Ride", to: "/find-a-ride" },
       { label: "Share a Ride", to: "/host" },
@@ -80,6 +82,7 @@ const sections: { title: string; items: FooterItem[] }[] = [
   },
   {
     title: "Commute",
+    icon: CalendarClock,
     items: [
       { label: "Daily Commute", to: "/daily-commute" },
       { label: "Corporate Carpool", to: "/corporate-carpool" },
@@ -89,6 +92,7 @@ const sections: { title: string; items: FooterItem[] }[] = [
   },
   {
     title: "Green Mobility",
+    icon: Leaf,
     items: [
       { label: "Partners", to: "/partners" },
       { label: "Rewards", to: "/rewards" },
@@ -98,6 +102,7 @@ const sections: { title: string; items: FooterItem[] }[] = [
   },
   {
     title: "Trust & Legal",
+    icon: ShieldCheck,
     items: [
       { label: "Terms and Conditions", to: "/legal/terms" },
       { label: "Privacy Policy", to: "/legal/privacy" },
@@ -109,6 +114,7 @@ const sections: { title: string; items: FooterItem[] }[] = [
   },
   {
     title: "Help & Support",
+    icon: Headphones,
     items: [
       { label: "Report an Issue", to: "/help", hash: "report-title" },
       { label: "My Support Tickets", to: "/help" },
@@ -139,12 +145,13 @@ function FooterLink({ item }: { item: FooterItem }) {
 }
 
 export function Footer() {
+  const pathname = useLocation({ select: (location) => location.pathname });
   return (
     <footer className="bg-footer text-footer-foreground">
       <div className="hidden border-b border-footer-border md:block" data-testid="routes-footer">
         <div className="container-duri grid gap-10 py-12 text-sm lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <nav aria-label="Popular Intercity Routes">
-            <h2 className="font-semibold">Popular Intercity Routes</h2>
+            <h2 className="flex items-center gap-2.5 font-semibold"><Route aria-hidden="true" className="size-5 shrink-0 text-guest" />Popular Intercity Routes</h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-footer-muted sm:grid-cols-2 md:grid-cols-3">
               {intercityRoutes.map((r) => (
                 <li key={r.slug}>
@@ -156,7 +163,7 @@ export function Footer() {
             </ul>
           </nav>
           <nav aria-label="Popular Intracity Commutes">
-            <h2 className="font-semibold">Popular Intracity Commutes</h2>
+            <h2 className="flex items-center gap-2.5 font-semibold"><MapPinned aria-hidden="true" className="size-5 shrink-0 text-host" />Popular Intracity Commutes</h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-footer-muted sm:grid-cols-2 lg:grid-cols-1">
               {commuteCities.map((c) => (
                 <li key={c.slug}>
@@ -244,13 +251,17 @@ export function Footer() {
           </div>
 
         <div
+          key={pathname}
           className="border-t border-footer-border text-sm md:hidden"
           data-testid="mobile-footer-sections"
         >
           {mobileSections.map((section) => (
             <details key={section.title} className="group border-b border-footer-border">
               <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {section.title}
+                <span className="flex items-center gap-3">
+                  <section.icon aria-hidden="true" className="size-5 shrink-0 text-host" />
+                  {section.title}
+                </span>
                 <ChevronDown
                   size={18}
                   aria-hidden="true"
@@ -271,7 +282,10 @@ export function Footer() {
         <div className="hidden gap-x-6 gap-y-10 text-sm md:grid md:grid-cols-3">
           {sections.map((section) => (
             <nav key={section.title} aria-label={section.title}>
-              <h2 className="font-semibold">{section.title}</h2>
+              <h2 className="flex items-center gap-2.5 font-semibold">
+                <section.icon aria-hidden="true" className="size-5 shrink-0 text-host" />
+                {section.title}
+              </h2>
               <ul className="mt-3 space-y-2 text-footer-muted">
                 {section.items.map((item) => (
                   <li key={item.label}>

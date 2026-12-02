@@ -3,12 +3,16 @@ import {
   AnswerBlock,
   AppPromo,
   Breadcrumbs,
+  Disclaimer,
   FaqSection,
   FlowChip,
   JsonLd,
   Section,
   SectionHeading,
 } from "@/components/site/Bits";
+import { BadgeCheck, MapPinned, ShieldCheck, Users } from "lucide-react";
+import { Reveal } from "@/components/site/Reveal";
+import safetyWheel from "@/assets/hyderabad-safe-drive.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { homeFaqs } from "@/lib/duri-data";
 import heroImage from "@/assets/commute-duo.jpg";
@@ -27,7 +31,7 @@ export const Route = createFileRoute("/how-duri-works")({
       { property: "og:title", content: "How Duri Works" },
       {
         property: "og:description",
-        content: "The Guest journey, the Host journey and what the Duri app adds.",
+        content: "Explore the Guest and Host journeys, trust and safety features, why Duri matters and what the app adds.",
       },
     ],
     links: [{ rel: "canonical", href: "/how-duri-works" }],
@@ -72,6 +76,29 @@ const comparison = [
     "Approvals, delay alerts, trip management",
   ],
   ["Money", "Contributes to travel cost", "Receives a share of travel cost"],
+];
+
+const trustItems = [
+  {
+    icon: BadgeCheck,
+    title: "Identity verification",
+    body: "Verification is required for applicable users, including phone verification.",
+  },
+  {
+    icon: MapPinned,
+    title: "Live tracking",
+    body: "Real-time tracking is available for supported trips and authorized participants.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "In-Route Emergency Calling",
+    body: "Call nearby police and hospitals during supported trips in the Duri app.",
+  },
+  {
+    icon: Users,
+    title: "Community conduct",
+    body: "User conduct rules, reporting and a grievance pathway apply to all members.",
+  },
 ];
 
 function HowItWorks() {
@@ -146,7 +173,7 @@ function HowItWorks() {
             <caption className="sr-only">Comparison of Guest and Host roles on Duri</caption>
             <thead>
               <tr className="border-b border-border text-left">
-                {comparison[0]!.map((h) => (
+                {comparison[0]?.map((h) => (
                   <th key={h} scope="col" className="px-5 py-3 font-semibold">
                     {h}
                   </th>
@@ -184,6 +211,114 @@ function HowItWorks() {
             present this as commercial fare.
           </AnswerBlock>
         </div>
+      </Section>
+
+      {/* TRUST — bento grid */}
+      <Section tone="surface" labelledBy="trust-title">
+        <Reveal>
+          <SectionHeading
+            id="trust-title"
+            eyebrow="Trust &amp; Safety"
+            title="Community mobility built on trust"
+            description="Duri describes what the platform supports — not performance promises."
+            flow="rides"
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:grid-rows-2">
+          <Reveal className="relative isolate overflow-hidden rounded-3xl bg-footer lg:row-span-2">
+            <img
+              src={safetyWheel.url}
+              alt="An office commuter driving along a tree-lined Hyderabad tech-district road"
+              loading="lazy"
+              width={1472}
+              height={1104}
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-footer/80 via-footer/15 to-transparent"
+            />
+            <div className="relative flex h-full min-h-[22rem] flex-col justify-end p-8">
+              <ShieldCheck aria-hidden="true" className="size-7 text-host" />
+              <h3 className="mt-4 text-2xl font-bold text-footer-foreground">
+                Designed around trust, not chance
+              </h3>
+              <p className="mt-2 text-sm text-footer-foreground">
+                Verification, tracking, in-route emergency calling and community conduct rules work together on
+                supported trips.
+              </p>
+              <Button
+                asChild
+                variant="ghost"
+                className="mt-6 w-fit border border-footer-border text-footer-foreground hover:bg-footer-foreground/10 hover:text-footer-foreground"
+              >
+                <Link to="/safety">See how Duri approaches safety</Link>
+              </Button>
+            </div>
+          </Reveal>
+
+          {trustItems.map((item, i) => (
+            <Reveal
+              key={item.title}
+              as="article"
+              delay={80 + i * 90}
+              className="hover-lift rounded-3xl border border-border bg-card p-7 shadow-card"
+            >
+              <item.icon aria-hidden="true" className="size-6 text-rides" />
+              <h3 className="mt-4 text-lg font-bold">{item.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* WHY DURI + direct answers */}
+      <Section labelledBy="why-title">
+        <Reveal>
+          <SectionHeading
+            id="why-title"
+            eyebrow="Why Duri"
+            title="Straight answers about the Duri network"
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {(
+            [
+              [
+                "What is Duri?",
+                "Duri is the community mobility network that unlocks unused transportation capacity by connecting trusted co-travellers.",
+              ],
+              [
+                "How do I find a ride on Duri?",
+                "Enter pickup, drop, date and seats on Find a Ride, then compare available rides and book a seat.",
+              ],
+              [
+                "How do I Share a Ride?",
+                "Complete one-time identity, vehicle and driving licence validation in the Duri app. Then select from and to, date, time and seats to share your journey.",
+              ],
+              [
+                "Can I use Duri without the app?",
+                "Yes — searching, ride details and web-supported bookings work in the browser. Share a Ride and Host verification are available only in the app, alongside alerts and live trip communication.",
+              ],
+              [
+                "Is Duri cheaper than travelling alone?",
+                "Guests contribute to travel costs instead of paying for a whole vehicle, and Hosts share the cost of a trip they were already making. Actual amounts vary by route.",
+              ],
+              [
+                "Does Duri support corporate commuting?",
+                "Yes. The Corporate Carpool program helps employers set up verified colleague carpools.",
+              ],
+            ] as [string, string][]
+          ).map(([q, a], i) => (
+            <Reveal key={q} delay={Math.min(i * 70, 350)} className="h-full">
+              <AnswerBlock question={q}>{a}</AnswerBlock>
+            </Reveal>
+          ))}
+        </div>
+        <Disclaimer>
+          Savings and cost figures shown anywhere on Duri are illustrative estimates. Actual results
+          vary by route distance, fuel price, vehicle mileage, tolls, occupancy and other factors.
+        </Disclaimer>
       </Section>
 
       <AppPromo />
