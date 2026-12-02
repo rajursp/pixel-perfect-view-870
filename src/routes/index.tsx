@@ -1,3 +1,4 @@
+import { SITE_URL, withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -26,7 +27,7 @@ import anniversaryPhoto from "@/assets/duri-anniversary.webp.asset.json";
 import commuteDuo from "@/assets/hyderabad-professionals.webp.asset.json";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: () => withSeo("/", {
     meta: [
       { title: "Duri — The Community Mobility Network | Share to Save" },
       {
@@ -40,13 +41,11 @@ export const Route = createFileRoute("/")({
         content:
           "Community mobility built on trust. Unlock empty seats on journeys already moving and share to save.",
       },
-      { property: "og:image", content: heroHighway.url },
-      { name: "twitter:image", content: heroHighway.url },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/" }],
-  }),
+  }, { image: heroHighway.url, imageAlt: "An Andhra Pradesh highway beside green hills, paddy fields and palm trees" }),
   component: Home,
 });
 
@@ -73,6 +72,13 @@ function Home() {
           "@type": "Organization",
           name: "Duri",
           alternateName: "DuriApp",
+          url: SITE_URL,
+          email: "contact@hansaitechnosoft.com",
+          telephone: "+91 76809 38741",
+          parentOrganization: {
+            "@type": "Organization",
+            name: "HansAI Techno Soft Private Limited",
+          },
           description:
             "Duri is the community mobility network that unlocks unused transportation capacity through trusted intercity ridesharing, intracity travel and recurring daily commutes.",
           areaServed: "IN",

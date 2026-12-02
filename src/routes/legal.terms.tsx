@@ -1,8 +1,9 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Breadcrumbs, Section } from "@/components/site/Bits";
 
 export const Route = createFileRoute("/legal/terms")({
-  head: () => ({
+  head: () => withSeo("/legal/terms", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/legal/terms")({
       {
         name: "description",
         content:
-          "The Terms & Conditions governing use of the Duri site and app, including Host and Guest roles, ride sharing as private cost contribution, accounts, and governing law.",
+          "The Terms & Conditions for the Duri site and app: Host and Guest roles, ride sharing as private cost contribution, accounts and governing law.",
       },
       { property: "og:title", content: "Duri Terms & Conditions" },
       { property: "og:description", content: "Conditions of use for the Duri site and app." },

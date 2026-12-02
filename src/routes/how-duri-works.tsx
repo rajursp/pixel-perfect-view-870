@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   AnswerBlock,
@@ -18,7 +19,7 @@ import { homeFaqs } from "@/lib/duri-data";
 import heroImage from "@/assets/commute-duo.jpg";
 
 export const Route = createFileRoute("/how-duri-works")({
-  head: () => ({
+  head: () => withSeo("/how-duri-works", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/how-duri-works")({
       },
     ],
     links: [{ rel: "canonical", href: "/how-duri-works" }],
-  }),
+  }, { image: safetyWheel.url }),
   component: HowItWorks,
 });
 

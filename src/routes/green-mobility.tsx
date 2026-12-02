@@ -1,10 +1,11 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Gift, Handshake, Settings2, Users, type LucideIcon } from "lucide-react";
 import { AppPromo, Breadcrumbs, FlowChip, Section } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/green-mobility")({
-  head: () => ({
+  head: () => withSeo("/green-mobility", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

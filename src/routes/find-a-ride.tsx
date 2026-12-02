@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Zap, PiggyBank } from "lucide-react";
 import {
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/find-a-ride")({
     date: str(search["date"], 20),
     seats: str(search["seats"], 2),
   }),
-  head: () => ({
+  head: () => withSeo("/find-a-ride", {
     meta: [
       { title: "Find a Community Ride & Share to Save | Duri" },
       {

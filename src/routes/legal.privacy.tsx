@@ -1,8 +1,9 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Breadcrumbs, Section } from "@/components/site/Bits";
 
 export const Route = createFileRoute("/legal/privacy")({
-  head: () => ({
+  head: () => withSeo("/legal/privacy", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -104,13 +105,13 @@ const hostBenefits = [
 ];
 
 export const Route = createFileRoute("/download-app")({
-  head: () => ({
+  head: () => withSeo("/download-app", {
     meta: [
       { title: "Download the Duri App — Share to Save, Together" },
       {
         name: "description",
         content:
-          "Download Duri for iPhone or Android. Get ride notifications, live tracking, daily commutes, future rides, QR onboarding and community tools for Guests and Hosts.",
+          "Download Duri for iPhone or Android: ride notifications, live tracking, daily commutes, future rides, QR onboarding and community tools for Guests and Hosts.",
       },
       { property: "og:title", content: "Duri App — Your Community Mobility Network" },
       {
@@ -122,6 +123,20 @@ export const Route = createFileRoute("/download-app")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/download-app" }],
+  }, {
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        name: "Duri",
+        operatingSystem: "iOS, Android",
+        applicationCategory: "TravelApplication",
+        description:
+          "Community ridesharing and daily commute app for Guests and Hosts, with ride notifications, live tracking and messaging.",
+        installUrl: [DURI_APP_STORES.ios, DURI_APP_STORES.android],
+        publisher: { "@type": "Organization", name: "HansAI Techno Soft Private Limited" },
+      },
+    ],
   }),
   component: DownloadApp,
 });

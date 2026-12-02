@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   BadgeCheck,
@@ -22,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/safety-wheel.jpg";
 
 export const Route = createFileRoute("/safety")({
-  head: () => ({
+  head: () => withSeo("/safety", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/safety")({
       {
         name: "description",
         content:
-          "How Duri approaches rideshare safety: verification, live tracking for supported trips, secure communication, in-route emergency calling to nearby police and hospitals, reporting and privacy controls.",
+          "Safety at Duri: verification, live tracking for supported trips, in-route emergency calling to nearby police and hospitals, reporting and privacy controls.",
       },
       { property: "og:title", content: "Safety at Duri" },
       {

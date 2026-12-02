@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
   Breadcrumbs,
@@ -21,14 +22,14 @@ export const Route = createFileRoute("/rideshare/$route")({
   head: ({ params }) => {
     const route = popularRoutes.find((r) => r.slug === params.route);
     const label = route ? `${route.from} to ${route.to}` : "Route";
-    return {
+    return withSeo(`/rideshare/${params.route}`, {
       meta: [
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
-        { title: `${label} Carpool & Ridesharing — Book a Seat | Duri` },
+        { title: `${label} Carpool & Ridesharing | Duri` },
         {
           name: "description",
-          content: `Share a Ride between ${label}. Compare Duri rides, Host verification status and per-seat cost contribution, or share your own ride in the app.`,
+          content: `Share a Ride between ${label}. Compare Duri rides, verified Hosts and per-seat cost contribution, or share your own in the app.`,
         },
         { property: "og:title", content: `${label} carpool on Duri` },
         {
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/rideshare/$route")({
         },
       ],
       links: [{ rel: "canonical", href: `/rideshare/${params.route}` }],
-    };
+    }, { noindex: !route });
   },
   component: RoutePage,
 });

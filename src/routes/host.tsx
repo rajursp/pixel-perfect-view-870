@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -22,13 +23,13 @@ import { HOST_ACTION_DESTINATIONS } from "@/lib/host-actions";
 import mark from "@/assets/duri-mark.png.asset.json";
 
 export const Route = createFileRoute("/host")({
-  head: () => ({
+  head: () => withSeo("/host", {
     meta: [
       { title: "Share a Ride — Get Verified & Share to Save | Duri" },
       {
         name: "description",
         content:
-          "Share a Ride in the Duri app. Complete one-time online identity, vehicle and driving licence validation in about two minutes, then add your route, date, time and seats.",
+          "Share a Ride in the Duri app. Complete one-time online identity, vehicle and licence validation in about two minutes, then add your route, date, time and seats.",
       },
       { property: "og:title", content: "Share a Ride with Duri — Built on Trust" },
       {

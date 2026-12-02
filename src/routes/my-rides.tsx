@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPinned, Receipt, LifeBuoy, ShieldAlert } from "lucide-react";
 import {
@@ -15,7 +16,7 @@ import { mockRides } from "@/lib/duri-data";
 import heroImage from "@/assets/city-night.jpg";
 
 export const Route = createFileRoute("/my-rides")({
-  head: () => ({
+  head: () => withSeo("/my-rides", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/my-rides")({
       },
     ],
     links: [{ rel: "canonical", href: "/my-rides" }],
-  }),
+  }, { noindex: true }),
   component: MyRides,
 });
 

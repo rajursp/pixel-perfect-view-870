@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Breadcrumbs, Disclaimer, FlowChip, Section } from "@/components/site/Bits";
@@ -7,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import heroImage from "@/assets/hero-highway.jpg";
 
 export const Route = createFileRoute("/commute-calculator")({
-  head: () => ({
+  head: () => withSeo("/commute-calculator", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/commute-calculator")({
       {
         name: "description",
         content:
-          "Estimate what a shared commute could cost. Hosts see a suggested per-seat cost contribution; Guests see potential savings versus travelling alone. Estimates only.",
+          "Estimate what a shared commute costs. Hosts see a suggested per-seat cost contribution; Guests see potential savings versus travelling alone. Estimates only.",
       },
       { property: "og:title", content: "Duri Commute Calculator" },
       {

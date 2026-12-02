@@ -1,10 +1,11 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs, Disclaimer, FlowChip, Section, SectionHeading } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/news")({
-  head: () => ({
+  head: () => withSeo("/news", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

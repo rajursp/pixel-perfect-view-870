@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -41,13 +42,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import heroPhoto from "@/assets/hyderabad-roads.webp.asset.json";
 
 export const Route = createFileRoute("/corporate-carpool")({
-  head: () => ({
+  head: () => withSeo("/corporate-carpool", {
     meta: [
-      { title: "Free* (Limited time only) Corporate Carpool Program for Employers | Duri" },
+      { title: "Free* Corporate Carpool Program (Limited time only) | Duri" },
       {
         name: "description",
         content:
-          "Smarter employee commutes at zero cost* to your company (Limited time only). Verified colleagues, live GPS tracking, less parking pressure and support for CSR and ESG goals.",
+          "Smarter employee commutes at zero cost* to your company (Limited time only). Verified colleagues, live GPS tracking and less parking pressure.",
       },
       { property: "og:title", content: "Free* (Limited time only) Corporate Carpool Program — Duri" },
       {
@@ -59,7 +60,7 @@ export const Route = createFileRoute("/corporate-carpool")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/corporate-carpool" }],
-  }),
+  }, { image: heroPhoto.url }),
   component: Corporate,
 });
 

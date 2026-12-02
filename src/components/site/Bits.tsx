@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Smartphone, Info } from "lucide-react";
 import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 import { cn } from "@/lib/utils";
+import { breadcrumbSchema } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
 import {
@@ -164,8 +165,10 @@ export function SectionHeading({
 }
 
 export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
+  const pathname = useLocation({ select: (location) => location.pathname });
   return (
     <nav aria-label="Breadcrumb" className="border-b border-border bg-surface">
+      <JsonLd data={breadcrumbSchema(items, pathname)} />
       <ol className="container-duri flex flex-wrap items-center gap-1 py-3 text-xs text-muted-foreground">
         <li>
           <Link to="/" className="hover:text-foreground">

@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Breadcrumbs, FlowChip, JsonLd, Section, SectionHeading } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
@@ -11,10 +12,10 @@ import { allFindRideFaqs, findRideFaqGroups } from "@/lib/find-ride-faqs";
 
 const title = "Find a Ride FAQs — Duri Ridesharing App Questions Answered";
 const description =
-  "Answers to every Find a Ride question on Duri: AI ride search, booking by phone or Ride ID, seat selection, verified Hosts, in-app payment, trip insurance, cancellation and daily commute rides.";
+  "Find a Ride answers on Duri: AI ride search, booking by Ride ID, seat selection, verified Hosts, in-app payment, trip insurance and cancellation.";
 
 export const Route = createFileRoute("/find-a-ride-faqs")({
-  head: () => ({
+  head: () => withSeo("/find-a-ride-faqs", {
     meta: [
       { title },
       { name: "description", content: description },

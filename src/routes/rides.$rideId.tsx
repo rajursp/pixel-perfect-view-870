@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { BadgeCheck, Car, Clock, MapPin, ShieldCheck, Ticket } from "lucide-react";
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/rides/$rideId")({
     if (!ride) throw notFound();
     return { ride };
   },
-  head: ({ params }) => ({
+  head: ({ params }) => withSeo(`/rides/${params.rideId}`, {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/rides/$rideId")({
         content: "Trust-first ride details: Host, vehicle, seats, cost contribution and safety.",
       },
     ],
-  }),
+  }, { noindex: true }),
   component: RideDetails,
 });
 

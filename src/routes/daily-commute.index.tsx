@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -33,7 +34,7 @@ import { Button } from "@/components/ui/button";
 import heroPhoto from "@/assets/hyderabad-professionals.webp.asset.json";
 
 export const Route = createFileRoute("/daily-commute/")({
-  head: () => ({
+  head: () => withSeo("/daily-commute", {
     meta: [
       { title: "Daily Commute Carpool — Shared & Stress-Free, in the App | Duri" },
       {
@@ -51,7 +52,7 @@ export const Route = createFileRoute("/daily-commute/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/daily-commute" }],
-  }),
+  }, { image: heroPhoto.url }),
   component: DailyCommute,
 });
 

@@ -76,3 +76,9 @@
 - [x] FAQ picture beside the questions on every page with FAQs, hidden on phones
 - [x] Whole FAQ section folds closed by default on every page
 - [x] App Store and Google Play buttons use the footer design everywhere
+
+## Search and AI optimisation
+- [x] Every page: own-address canonical and share tags, Twitter tags, share image where the page has a photo, descriptions within length
+- [x] Structured data: site, organisation, page trails, app listing; personal and placeholder ride pages kept out of search
+- [x] Sitemap index with separate pages and popular-routes files; crawler rules name the sitemap and AI assistants; AI summary file
+- [ ] Connect Google Search Console and submit the sitemap — waits on the owner's Google account and a publish.

@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Breadcrumbs, Disclaimer, Section } from "@/components/site/Bits";
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/rides/")({
   }),
 
 
-  head: () => ({
+  head: () => withSeo("/rides", {
     meta: [
       { title: "Available Rides — Shared Car Seats | Duri" },
       {

@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Breadcrumbs, Disclaimer, FaqSection, FlowChip, JsonLd, Section, SectionHeading } from "@/components/site/Bits";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/daily-commute/$city")({
   head: ({ params }) => {
     const city = commuteCities.find((c) => c.slug === params.city);
     const name = city?.name ?? "City";
-    return {
+    return withSeo(`/daily-commute/${params.city}`, {
       meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/daily-commute/$city")({
         },
       ],
       links: [{ rel: "canonical", href: `/daily-commute/${params.city}` }],
-    };
+    }, { noindex: !city });
   },
   component: CityCommute,
 });

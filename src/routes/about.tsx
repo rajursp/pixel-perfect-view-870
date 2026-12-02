@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, HandCoins, Leaf, Mail, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
 import {
@@ -11,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
+  head: () => withSeo("/about", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Duri is the community mobility network that unlocks unused transportation capacity through trusted ridesharing and daily commutes. Built by HansAI Techno Soft Private Limited.",
+          "Duri is the community mobility network for trusted ridesharing and daily commutes, unlocking empty seats. Built by HansAI Techno Soft Private Limited.",
       },
       { property: "og:title", content: "About Duri" },
       {

@@ -1,8 +1,9 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Breadcrumbs, Disclaimer, Section } from "@/components/site/Bits";
 
 export const Route = createFileRoute("/legal/cancellation")({
-  head: () => ({
+  head: () => withSeo("/legal/cancellation", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

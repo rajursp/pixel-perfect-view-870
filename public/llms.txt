@@ -1,0 +1,34 @@
+# Duri
+
+> Duri is a community mobility network for India: verified people share empty car seats on intercity journeys and daily office commutes, and split the travel cost. Guests find a ride, Hosts share one. Rides are booked and shared in the Duri app (iPhone and Android).
+
+Duri is built by HansAI Techno Soft Private Limited. Offers described as free or zero cost are for a limited time only. Ride listings shown on the website are illustrative; live availability is in the app.
+
+## Pages
+
+- [Home](https://pixel-perfect-view-870.lovable.app/): What Duri is and how sharing rides saves money.
+- [Find a Ride](https://pixel-perfect-view-870.lovable.app/find-a-ride): Search for a shared seat on your route as a Guest.
+- [Share a Ride](https://pixel-perfect-view-870.lovable.app/host): How Hosts get verified once and share rides in the app.
+- [Daily Commute](https://pixel-perfect-view-870.lovable.app/daily-commute): Recurring office carpooling, set up once in the app.
+- [Corporate Carpool](https://pixel-perfect-view-870.lovable.app/corporate-carpool): Employee carpool program for employers.
+- [How Duri Works](https://pixel-perfect-view-870.lovable.app/how-duri-works): Guest and Host journeys, trust and safety features.
+- [Safety](https://pixel-perfect-view-870.lovable.app/safety): Verification, live tracking and in-route emergency calling.
+- [Benefits](https://pixel-perfect-view-870.lovable.app/benefits): Benefits for Guests, Hosts, employers and the city.
+- [Commute Calculator](https://pixel-perfect-view-870.lovable.app/commute-calculator): Estimate shared commute costs and savings.
+- [Download the App](https://pixel-perfect-view-870.lovable.app/download-app): Get Duri for iPhone or Android.
+- [Find a Ride FAQs](https://pixel-perfect-view-870.lovable.app/find-a-ride-faqs): Answers to common questions about finding rides.
+- [Help & Support](https://pixel-perfect-view-870.lovable.app/help): Report an issue or raise a grievance.
+- [About](https://pixel-perfect-view-870.lovable.app/about): Who is behind Duri.
+
+## Popular routes
+
+- [Hyderabad to Vijayawada](https://pixel-perfect-view-870.lovable.app/rideshare/hyderabad-to-vijayawada): Intercity carpool route.
+- [Hyderabad to Bengaluru](https://pixel-perfect-view-870.lovable.app/rideshare/hyderabad-to-bengaluru): Intercity carpool route.
+- [Hyderabad daily commute](https://pixel-perfect-view-870.lovable.app/daily-commute/hyderabad): Office carpooling in Hyderabad.
+- [All routes](https://pixel-perfect-view-870.lovable.app/sitemap-routes.xml): Every popular intercity route and commute city.
+
+## Optional
+
+- [Green Mobility](https://pixel-perfect-view-870.lovable.app/green-mobility): Partners, rewards, members and program coordinators.
+- [News](https://pixel-perfect-view-870.lovable.app/news): Press coverage on carpooling.
+- [Legal & Compliance](https://pixel-perfect-view-870.lovable.app/legal): Terms, privacy and cancellation policies.

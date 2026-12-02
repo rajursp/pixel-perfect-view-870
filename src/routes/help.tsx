@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Breadcrumbs, FaqSection, FlowChip, Section, SectionHeading } from "@/components/site/Bits";
@@ -9,7 +10,7 @@ import { homeFaqs } from "@/lib/duri-data";
 import heroImage from "@/assets/safety-wheel.jpg";
 
 export const Route = createFileRoute("/help")({
-  head: () => ({
+  head: () => withSeo("/help", {
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/help")({
       {
         name: "description",
         content:
-          "Get help with a Duri ride, booking, account or verification. Report an issue with a ride ID, raise a grievance, or find answers to common ridesharing questions.",
+          "Get help with a Duri ride, booking, account or verification. Report an issue with a ride ID, raise a grievance, or find answers to common questions.",
       },
       { property: "og:title", content: "Duri Help & Support" },
       {
