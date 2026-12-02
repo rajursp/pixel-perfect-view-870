@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Mail, Phone, Clock, MessageCircle } from "lucide-react";
+import { ChevronDown, Mail, Phone, Clock } from "lucide-react";
 import logoDark from "@/assets/duri-logo-dark.png.asset.json";
 import { intercityRoutes, commuteCities } from "@/lib/duri-data";
-import { AppStoreIcon, GooglePlayIcon } from "@/components/site/StoreIcons";
+import { AppStoreIcon, GooglePlayIcon, WhatsAppIcon } from "@/components/site/StoreIcons";
 
 const socials = [
   {
@@ -125,7 +125,8 @@ const mobileSections = sections;
 function FooterLink({ item }: { item: FooterItem }) {
   if ("href" in item) {
     return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2`}>
+        {item.href === whatsappUrl && <WhatsAppIcon className="size-4 shrink-0" />}
         {item.label}
       </a>
     );
@@ -142,8 +143,8 @@ export function Footer() {
     <footer className="bg-footer text-footer-foreground">
       <div className="hidden border-b border-footer-border md:block" data-testid="routes-footer">
         <div className="container-duri grid gap-10 py-12 text-sm lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <nav aria-label="Popular routes">
-            <h2 className="font-semibold">Popular Routes</h2>
+          <nav aria-label="Popular Intercity Routes">
+            <h2 className="font-semibold">Popular Intercity Routes</h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-footer-muted sm:grid-cols-2 md:grid-cols-3">
               {intercityRoutes.map((r) => (
                 <li key={r.slug}>
@@ -154,8 +155,8 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <nav aria-label="Daily commutes">
-            <h2 className="font-semibold">Daily Commutes</h2>
+          <nav aria-label="Popular Intracity Commutes">
+            <h2 className="font-semibold">Popular Intracity Commutes</h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-footer-muted sm:grid-cols-2 lg:grid-cols-1">
               {commuteCities.map((c) => (
                 <li key={c.slug}>
@@ -170,7 +171,8 @@ export function Footer() {
       </div>
 
       <div className="container-duri py-10 md:py-14" data-testid="main-footer">
-        <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] md:items-start">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12">
+          <div className="space-y-6">
           <div>
             <img src={logoDark.url} alt="Duri Ridesharing App" className="h-20 w-auto" />
             <p className="mt-4 max-w-sm text-sm text-footer-muted">
@@ -206,12 +208,12 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center gap-2 rounded-md border border-footer-border px-3 py-2 text-sm font-medium hover:bg-footer-border"
               >
-                <MessageCircle size={16} aria-hidden="true" /> Share on WhatsApp
+                <WhatsAppIcon className="size-5" /> Share on WhatsApp
               </a>
             </li>
           </ul>
 
-          <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-stretch">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="https://play.google.com/store/apps/details?id=com.hst.duriapp"
               target="_blank"
@@ -239,10 +241,10 @@ export function Footer() {
               </span>
             </a>
           </div>
-        </div>
+          </div>
 
         <div
-          className="mt-8 border-t border-footer-border text-sm md:hidden"
+          className="border-t border-footer-border text-sm md:hidden"
           data-testid="mobile-footer-sections"
         >
           {mobileSections.map((section) => (
@@ -266,7 +268,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 hidden gap-x-6 gap-y-10 border-t border-footer-border pt-10 text-sm md:grid md:grid-cols-3 lg:grid-cols-6">
+        <div className="hidden gap-x-6 gap-y-10 text-sm md:grid md:grid-cols-3">
           {sections.map((section) => (
             <nav key={section.title} aria-label={section.title}>
               <h2 className="font-semibold">{section.title}</h2>
@@ -280,10 +282,9 @@ export function Footer() {
             </nav>
           ))}
         </div>
-      </div>
+        </div>
 
-      <div className="border-t border-footer-border">
-        <div className="container-duri flex flex-col gap-6 py-6 text-xs text-footer-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-6 text-xs text-footer-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             ©&nbsp;2026{" "}
             <a

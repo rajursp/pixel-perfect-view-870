@@ -65,6 +65,12 @@
   --color-footer-foreground: var(--footer-foreground);
   --color-footer-muted: var(--footer-muted);
   --color-footer-border: var(--footer-border);
+  --color-marketplace-blue: var(--marketplace-blue);
+  --color-marketplace-green: var(--marketplace-green);
+  --color-marketplace-red: var(--marketplace-red);
+  --color-marketplace-yellow: var(--marketplace-yellow);
+  --color-marketplace-foreground: var(--marketplace-foreground);
+  --color-whatsapp: var(--whatsapp);
   --color-info: var(--info);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -142,6 +148,12 @@
   --footer-foreground: oklch(0.98 0 0);
   --footer-muted: oklch(0.74 0.008 260);
   --footer-border: oklch(0.28 0.008 260);
+  --marketplace-blue: #1b9df5;
+  --marketplace-green: #34a853;
+  --marketplace-red: #ea4335;
+  --marketplace-yellow: #fbbc04;
+  --marketplace-foreground: #ffffff;
+  --whatsapp: #25d366;
 
   --info: oklch(0.55 0.15 250);
 

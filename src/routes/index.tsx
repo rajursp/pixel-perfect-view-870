@@ -25,7 +25,7 @@ import {
 } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
-import { homeFaqs, popularRoutes, commuteCities } from "@/lib/duri-data";
+import { homeFaqs, commuteCities } from "@/lib/duri-data";
 import heroHighway from "@/assets/andhra-highway.webp.asset.json";
 import cityNight from "@/assets/hyderabad-roads.webp.asset.json";
 import commuteDuo from "@/assets/hyderabad-professionals.webp.asset.json";
@@ -46,6 +46,8 @@ export const Route = createFileRoute("/")({
         content:
           "Community mobility built on trust. Unlock empty seats on journeys already moving and share to save.",
       },
+      { property: "og:image", content: heroHighway.url },
+      { name: "twitter:image", content: heroHighway.url },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -333,38 +335,6 @@ function Home() {
         </div>
       </Section>
 
-      {/* POPULAR ROUTES */}
-      <Section labelledBy="routes-title">
-        <Reveal>
-          <SectionHeading
-            id="routes-title"
-            eyebrow="Popular routes"
-            title="Intercity routes people share on Duri"
-            description="Ride availability is dynamic. Open a route to search live rides for your date."
-            flow="guest"
-          />
-        </Reveal>
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {popularRoutes.map((r, i) => (
-            <Reveal key={r.slug} as="li" delay={Math.min(i * 60, 360)}>
-              <Link
-                to="/rideshare/$route"
-                params={{ route: r.slug }}
-                className="group flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-5 text-sm font-semibold shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-guest-border hover:bg-guest-soft"
-              >
-                <span>
-                  {r.from} <span className="text-muted-foreground">→</span> {r.to}
-                </span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
-
       {/* DAILY COMMUTE */}
       <Section tone="surface" labelledBy="commute-title">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -509,33 +479,6 @@ function Home() {
       <AppPromo />
       <FaqSection faqs={homeFaqs} />
 
-      {/* FINAL CTA */}
-      <ImageBand
-        image={heroHighway.url}
-        alt="A shared journey through Andhra Pradesh's green highway landscape"
-        labelledBy="final-cta"
-      >
-        <Reveal>
-          <h2
-            id="final-cta"
-            className="text-4xl font-extrabold tracking-tight text-footer-foreground md:text-6xl"
-          >
-            Ready to unlock your next journey?
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-footer-muted">
-            Join a trusted ride as a Guest, or Share a Ride as a Host. Move together and share to
-            save.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="guest" size="lg" className="hover-lift">
-              <Link to="/find-a-ride">Join a Ride</Link>
-            </Button>
-            <Button asChild variant="host" size="lg" className="hover-lift">
-              <Link to="/host">Share a Ride</Link>
-            </Button>
-          </div>
-        </Reveal>
-      </ImageBand>
     </>
   );
 }

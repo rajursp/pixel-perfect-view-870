@@ -43,3 +43,6 @@
 
 # Find a Ride on phones
 - [x] Flatten the phone layout: no boxes inside boxes, easier controls.
+
+# Home and footer cleanup
+- [x] Remove the home intercity routes and final journey callout; unify the brand, link sections and copyright in the lower footer; rename route lists and color marketplace and WhatsApp icons.
