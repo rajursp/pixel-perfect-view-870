@@ -71,3 +71,8 @@
 - [x] Alternate plain and tinted section backgrounds on every page except home
 - [x] FAQs start closed on every page (already the case; verified on all pages)
 - [x] Phone check of every page: no sideways scrolling, tighter section spacing
+
+## Foldable FAQs and consistent store buttons
+- [x] FAQ picture beside the questions on every page with FAQs, hidden on phones
+- [x] Whole FAQ section folds closed by default on every page
+- [x] App Store and Google Play buttons use the footer design everywhere

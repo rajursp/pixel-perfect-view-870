@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Smartphone, Info } from "lucide-react";
+import { ChevronDown, ChevronRight, Smartphone, Info } from "lucide-react";
+import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
@@ -201,22 +202,71 @@ export function FaqSection({
   faqs,
   title = "Frequently asked questions",
   id = "faqs",
+  eyebrow = "Answers",
+  children,
 }: {
   faqs: { q: string; a: string }[];
   title?: string;
   id?: string;
+  eyebrow?: string;
+  /** Optional links shown under the questions, such as a link to more help. */
+  children?: ReactNode;
 }) {
   return (
-    <Section tone="surface" id={id} labelledBy={`${id}-title`}>
-      <SectionHeading id={`${id}-title`} title={title} eyebrow="Answers" />
-      <Accordion type="single" collapsible className="mt-8 max-w-3xl">
-        {faqs.map((f) => (
-          <AccordionItem key={f.q} value={f.q}>
-            <AccordionTrigger className="text-left text-base font-semibold">{f.q}</AccordionTrigger>
-            <AccordionContent className="text-sm text-muted-foreground">{f.a}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+    <Section
+      tone="surface"
+      id={id}
+      labelledBy={`${id}-title`}
+      reveal={false}
+      className="py-8! md:py-10!"
+    >
+      {/* The whole section starts closed to keep pages short; it opens on tap. */}
+      <details className="group" data-testid="faq-section">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+          <div className="min-w-0">
+            <FlowChip>{eyebrow}</FlowChip>
+            <h2
+              id={`${id}-title`}
+              className="mt-3 text-2xl font-extrabold tracking-tight md:text-4xl"
+            >
+              {title}
+            </h2>
+          </div>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card shadow-card">
+            <ChevronDown
+              aria-hidden="true"
+              className="size-5 transition-transform duration-300 group-open:rotate-180"
+            />
+          </span>
+        </summary>
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[1fr_0.7fr]">
+          <div className="min-w-0">
+            <Accordion type="single" collapsible>
+              {faqs.map((f) => (
+                <AccordionItem key={f.q} value={f.q}>
+                  <AccordionTrigger className="text-left text-base font-semibold">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+            {children ? <div className="mt-6">{children}</div> : null}
+          </div>
+          <img
+            src={faqHelpIllustration}
+            alt=""
+            aria-hidden="true"
+            width={1024}
+            height={1024}
+            loading="lazy"
+            data-testid="faq-image"
+            className="mx-auto hidden w-full max-w-xs rounded-2xl lg:block"
+          />
+        </div>
+      </details>
       <JsonLd
         data={{
           "@context": "https://schema.org",

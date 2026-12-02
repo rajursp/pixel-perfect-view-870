@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Mail, Phone, Clock, Building2, Car, CalendarClock, Leaf, ShieldCheck, Headphones, Route, MapPinned, type LucideIcon } from "lucide-react";
 import logoDark from "@/assets/duri-logo-dark.png.asset.json";
 import { intercityRoutes, commuteCities } from "@/lib/duri-data";
-import { AppStoreIcon, GooglePlayIcon, WhatsAppIcon } from "@/components/site/StoreIcons";
+import { StoreBadges, WhatsAppIcon } from "@/components/site/StoreIcons";
 
 const socials = [
   {
@@ -220,34 +220,7 @@ export function Footer() {
             </li>
           </ul>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://play.google.com/store/apps/details?id=com.hst.duriapp"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Get Duri on Google Play"
-              className="inline-flex items-center gap-2 rounded-md border border-footer-border px-3 py-2 hover:bg-footer-border"
-            >
-              <GooglePlayIcon />
-              <span className="text-xs leading-tight">
-                <span className="block text-footer-muted">Get it on</span>
-                <span className="block font-semibold">Google Play</span>
-              </span>
-            </a>
-            <a
-              href="https://apps.apple.com/in/app/duri/id6755706995"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download Duri on the App Store"
-              className="inline-flex items-center gap-2 rounded-md border border-footer-border px-3 py-2 hover:bg-footer-border"
-            >
-              <AppStoreIcon />
-              <span className="text-xs leading-tight">
-                <span className="block text-footer-muted">Download on the</span>
-                <span className="block font-semibold">App Store</span>
-              </span>
-            </a>
-          </div>
+          <StoreBadges tone="dark" />
           </div>
 
         <div

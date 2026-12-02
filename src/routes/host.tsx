@@ -14,19 +14,12 @@ import {
   Smartphone,
   Users,
 } from "lucide-react";
-import { Breadcrumbs, FlowChip, JsonLd, Section } from "@/components/site/Bits";
+import { Breadcrumbs, FaqSection, FlowChip, Section } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
 import { HostDemandToolbox } from "@/components/site/HostDemandToolbox";
 import { Button } from "@/components/ui/button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { HOST_ACTION_DESTINATIONS } from "@/lib/host-actions";
 import mark from "@/assets/duri-mark.png.asset.json";
-import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 
 export const Route = createFileRoute("/host")({
   head: () => ({
@@ -270,51 +263,13 @@ function HostPage() {
         </ul>
       </Section>
 
-      <Section labelledBy="host-faqs-title" className="!py-12 md:!py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.7fr]">
-          <div>
-            <h2 id="host-faqs-title" className="text-3xl tracking-normal">
-              Before your first shared ride
-            </h2>
-            <Accordion type="single" collapsible className="mt-6">
-              {faqs.map(({ q, a }) => (
-                <AccordionItem key={q} value={q}>
-                  <AccordionTrigger className="text-left text-base font-semibold">
-                    {q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                    {a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-            <Button asChild variant="link" className="mt-4 px-0">
-              <Link to="/help">
-                Visit the help centre <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-          <img
-            src={faqHelpIllustration}
-            alt="Duri help illustration with a phone, verification shield and chat bubbles"
-            width={1024}
-            height={1024}
-            loading="lazy"
-            className="mx-auto w-full max-w-xs rounded-lg"
-          />
-        </div>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map(({ q, a }) => ({
-              "@type": "Question",
-              name: q,
-              acceptedAnswer: { "@type": "Answer", text: a },
-            })),
-          }}
-        />
-      </Section>
+      <FaqSection faqs={faqs} title="Before your first shared ride" id="host-faqs">
+        <Button asChild variant="link" className="px-0">
+          <Link to="/help">
+            Visit the help centre <ArrowRight aria-hidden="true" />
+          </Link>
+        </Button>
+      </FaqSection>
     </>
   );
 }

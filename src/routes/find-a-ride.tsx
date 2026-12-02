@@ -3,8 +3,8 @@ import { ShieldCheck, Zap, PiggyBank } from "lucide-react";
 import {
   Breadcrumbs,
   Disclaimer,
+  FaqSection,
   FlowChip,
-  JsonLd,
   Section,
   SectionHeading,
 } from "@/components/site/Bits";
@@ -12,15 +12,8 @@ import { Reveal } from "@/components/site/Reveal";
 import { RideSearchModes } from "@/components/site/RideSearchModes";
 import { AppWalkthrough } from "@/components/site/AppWalkthrough";
 import { GreenMobilityAside } from "@/components/site/GreenMobilityAside";
-import faqHelpIllustration from "@/assets/faq-help-illustration.jpg";
 
 import { Button } from "@/components/ui/button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { topFindRideFaqs } from "@/lib/find-ride-faqs";
 
 type FindSearch = {
@@ -188,59 +181,16 @@ function FindARide() {
 
       <AppWalkthrough />
 
-      <Section labelledBy="find-faqs-title" id="find-faqs" className="border-t border-border">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.85fr]">
-          <div>
-            <SectionHeading
-              id="find-faqs-title"
-              eyebrow="Help centre"
-              title="Questions? We've got answers"
-            />
-            <Accordion type="single" collapsible className="mt-8">
-              {topFindRideFaqs.map((f) => (
-                <AccordionItem key={f.q} value={f.q}>
-                  <AccordionTrigger className="text-left text-base font-semibold">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-sm text-muted-foreground">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-            <Button asChild variant="guest" className="mt-8">
-              <Link to="/find-a-ride-faqs">View all Find a Ride FAQs</Link>
-            </Button>
-          </div>
-          <Reveal delay={120}>
-            <div className="mx-auto w-full max-w-md md:rounded-3xl md:border md:border-border md:bg-card md:p-4 md:shadow-card">
-              <img
-                src={faqHelpIllustration}
-                alt="Help and FAQs illustration showing a phone with questions, chat bubbles, a shield and a location pin"
-                width={1024}
-                height={1024}
-                loading="lazy"
-                className="rounded-2xl"
-              />
-            </div>
-            <p className="mt-4 text-center text-xs text-muted-foreground">
-              From searching and booking to safety, cancellations and commute rides — everything you
-              need to know is answered on the dedicated FAQs page.
-            </p>
-          </Reveal>
-        </div>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: topFindRideFaqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          }}
-        />
-      </Section>
+      <FaqSection
+        faqs={topFindRideFaqs}
+        title="Questions? We've got answers"
+        eyebrow="Help centre"
+        id="find-faqs"
+      >
+        <Button asChild variant="guest">
+          <Link to="/find-a-ride-faqs">View all Find a Ride FAQs</Link>
+        </Button>
+      </FaqSection>
     </>
   );
 }

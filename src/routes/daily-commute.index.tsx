@@ -28,9 +28,8 @@ import {
 } from "lucide-react";
 import { Breadcrumbs, FaqSection, FlowChip, Section } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
-import { AppStoreIcon, GooglePlayIcon } from "@/components/site/StoreIcons";
+import { StoreBadges } from "@/components/site/StoreIcons";
 import { Button } from "@/components/ui/button";
-import { DURI_APP_STORES } from "@/lib/app-stores";
 import heroPhoto from "@/assets/hyderabad-professionals.webp.asset.json";
 
 export const Route = createFileRoute("/daily-commute/")({
@@ -488,18 +487,7 @@ function DailyCommute() {
             Share your journey, split the costs, and meet great people along the way. Daily Commute
             setup takes one visit to the app.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" variant="secondary">
-              <a href={DURI_APP_STORES.ios}>
-                <AppStoreIcon /> App Store
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="host">
-              <a href={DURI_APP_STORES.android}>
-                <GooglePlayIcon /> Google Play
-              </a>
-            </Button>
-          </div>
+          <StoreBadges tone="dark" className="mt-7 justify-center" />
         </div>
       </section>
 
