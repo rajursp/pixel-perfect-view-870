@@ -21,7 +21,7 @@ import { AnniversaryGrowthChart } from "@/components/site/AnniversaryGrowthChart
 import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { homeFaqs, commuteCities } from "@/lib/duri-data";
-import heroHighway from "@/assets/andhra-highway.webp.asset.json";
+import heroCarpool from "@/assets/duri-carpool-hero.webp.asset.json";
 import cityNight from "@/assets/hyderabad-roads.webp.asset.json";
 import anniversaryPhoto from "@/assets/duri-anniversary.webp.asset.json";
 import commuteDuo from "@/assets/hyderabad-professionals.webp.asset.json";
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/" }],
-  }, { image: heroHighway.url, imageAlt: "An Andhra Pradesh highway beside green hills, paddy fields and palm trees" }),
+  }, { image: heroCarpool.url, imageAlt: "A passenger joining three co-travellers in a shared car on a city road" }),
   component: Home,
 });
 
@@ -88,8 +88,8 @@ function Home() {
       {/* HERO — cinematic contrast stage */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-footer">
         <img
-          src={heroHighway.url}
-          alt="An Andhra Pradesh highway beside green hills, paddy fields and palm trees"
+          src={heroCarpool.url}
+          alt="A passenger joining three co-travellers in a shared car on a city road"
           width={1792}
           height={1008}
           className="absolute inset-0 size-full object-cover slow-zoom"
