@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/" }],
-  }, { image: heroCarpool.url, imageAlt: "A passenger joining three co-travellers in a shared car on a city road" }),
+  }, { image: heroCarpool.url, imageAlt: "A passenger joining co-travellers in a shared car on a city road" }),
   component: Home,
 });
 
@@ -85,67 +85,128 @@ function Home() {
         }}
       />
 
-      {/* HERO — cinematic contrast stage */}
-      <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-footer">
-        <img
-          src={heroCarpool.url}
-          alt="A passenger joining three co-travellers in a shared car on a city road"
-          width={1792}
-          height={1008}
-          className="absolute inset-0 size-full object-cover slow-zoom"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-r from-footer/65 via-footer/25 to-footer/5"
-        />
-        <div className="container-duri relative grid gap-12 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      {/* HERO — spacious, product-led and unmistakably ridesharing */}
+      <section aria-labelledby="hero-title" className="overflow-hidden bg-background">
+        <div className="container-duri py-12 text-center md:py-20">
           <Reveal>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-host/40 bg-host/15 px-3 py-1 text-xs font-semibold text-footer-foreground backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-host-border bg-host-soft px-3 py-1 text-xs font-semibold text-host">
               <Leaf aria-hidden="true" className="size-3.5" /> Community mobility · Built on trust
             </span>
             <h1
               id="hero-title"
-              className="mt-6 text-5xl font-extrabold tracking-tight text-footer-foreground md:text-7xl"
+              className="mx-auto mt-6 max-w-5xl text-5xl leading-[1.02] font-extrabold tracking-[-0.045em] text-foreground sm:text-6xl md:text-7xl lg:text-8xl"
             >
               Unlock Every Seat.
-              <br />
-              Share to Save.
-              <br />
-              <span className="text-host">Move Together.</span>
+              <span className="block text-host">Share to Save. Move Together.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-footer-foreground md:text-xl">
-              Duri is the community mobility network that unlocks unused transportation capacity.
-              Join trusted co-travellers on routes already moving.
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-2xl">
+              Real people. Real journeys. One shared car. Duri connects trusted co-travellers
+              already going your way.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="guest" size="lg" className="hover-lift">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Button asChild variant="guest" size="lg" className="rounded-full px-7 hover-lift">
                 <Link to="/find-a-ride">
                   Join a Ride <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild variant="host" size="lg" className="hover-lift">
+              <Button asChild variant="host" size="lg" className="rounded-full px-7 hover-lift">
                 <Link to="/host">Share a Ride</Link>
               </Button>
               <Button
                 asChild
                 size="lg"
                 variant="ghost"
-                className="border border-footer-border text-footer-foreground hover:bg-footer-foreground/10 hover:text-footer-foreground"
+                className="rounded-full px-7 text-foreground hover:bg-muted hover:text-foreground"
               >
                 <Link to="/daily-commute">Plan My Daily Commute</Link>
               </Button>
             </div>
-            <p className="mt-6 text-sm text-footer-foreground">
-              Share to save through private cost sharing between trusted co-travellers — not
-              commercial hire.
+            <p className="mt-6 text-sm text-muted-foreground">
+              Private cost sharing between trusted co-travellers — not commercial hire.
             </p>
           </Reveal>
 
-          <Reveal delay={140}>
-            <RideSearchForm layout="stack" />
+          <Reveal delay={140} className="mt-10 md:mt-14">
+            <div className="overflow-hidden rounded-3xl bg-surface shadow-raised md:rounded-[2rem]">
+              <img
+                src={heroCarpool.url}
+                alt="A passenger joining co-travellers in a shared car on a city road"
+                width={1792}
+                height={1008}
+                className="aspect-[4/3] w-full object-cover object-[62%_center] sm:aspect-[16/9] lg:aspect-[2/1]"
+              />
+            </div>
+            <ul className="grid grid-cols-3 gap-2 py-5 text-left sm:gap-6 md:mx-auto md:max-w-3xl md:py-7">
+              {[
+                { icon: Users, label: "Ride together" },
+                { icon: Car, label: "One shared car" },
+                { icon: Leaf, label: "Fewer empty seats" },
+              ].map((item) => (
+                <li key={item.label} className="flex items-center gap-2 sm:justify-center sm:gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-host-soft text-host sm:size-11">
+                    <item.icon aria-hidden="true" className="size-4 sm:size-5" />
+                  </span>
+                  <span className="text-xs font-semibold text-foreground sm:text-sm md:text-base">
+                    {item.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>
+
+      {/* FIND A RIDE — the working search and a three-step visual explanation */}
+      <Section tone="surface" labelledBy="find-ride-title" className="bg-surface">
+        <Reveal>
+          <SectionHeading
+            id="find-ride-title"
+            eyebrow="Find a Ride"
+            title="Your next shared journey starts here."
+            description="Tell Duri where you want to go, choose a ride that fits, and travel together."
+            flow="guest"
+            align="center"
+          />
+        </Reveal>
+        <Reveal delay={100} className="mt-9 md:mt-12">
+          <RideSearchForm layout="row" />
+        </Reveal>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3 md:gap-6">
+          {[
+            {
+              icon: CalendarClock,
+              title: "Set your journey",
+              text: "Choose your pickup, destination, travel date and seats.",
+            },
+            {
+              icon: Users,
+              title: "Choose your co-travellers",
+              text: "Compare available rides, Hosts, vehicles and cost contributions.",
+            },
+            {
+              icon: Car,
+              title: "Book. Meet. Go together.",
+              text: "Reserve your seat, get your ride ID and enjoy the shared journey.",
+            },
+          ].map((step, index) => (
+            <Reveal
+              as="li"
+              key={step.title}
+              delay={160 + index * 80}
+              className="relative rounded-3xl border border-border bg-card p-6 shadow-card md:p-7"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-guest-soft text-guest-foreground">
+                  <step.icon aria-hidden="true" className="size-6" />
+                </span>
+                <span className="text-sm font-semibold text-muted-foreground">0{index + 1}</span>
+              </div>
+              <h3 className="mt-6 text-xl font-bold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </Section>
 
       {/* GUEST VS HOST */}
       <Section labelledBy="roles-title">
