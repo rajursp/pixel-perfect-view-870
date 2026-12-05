@@ -77,9 +77,10 @@
 - [x] Whole FAQ section folds closed by default on every page
 - [x] App Store and Google Play buttons use the footer design everywhere
 
-## Apple-style home hero and visual ride search
-- [x] Rebuild the home hero with spacious typography and an unobstructed ridesharing photo.
-- [x] Add a dedicated Find a Ride section with the working search and three visual steps.
+## Home hero and visual ride search
+- [x] Restore the cinematic home hero with its working search form.
+- [x] Add a prominent four-option strip for city-to-city, within-city, daily office and weekend rides.
+- [x] Keep the dedicated Find a Ride section with its working search and three visual steps.
 
 ## Search and AI optimisation
 - [x] Every page: own-address canonical and share tags, Twitter tags, share image where the page has a photo, descriptions within length
