@@ -126,14 +126,12 @@ function Home() {
               id="hero-title"
               className="mt-6 text-5xl font-extrabold tracking-tight text-footer-foreground md:text-7xl"
             >
-              Going the Same Way?
+              Share a Car Ride.
               <br />
-              <span className="text-host">Share a Ride.
-              <br />
-              Save Money.</span>
+              <span className="text-host">Split Travel Costs.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-footer-foreground md:text-xl">
-              Travelling somewhere? Find people going your way. Share your ride, split travel costs, and save together.
+              Driving? Offer your empty seats. Need a ride? Find a driver going your way. Travel together and share the cost.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="guest" size="lg" className="hover-lift">
