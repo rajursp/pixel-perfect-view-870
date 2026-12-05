@@ -115,7 +115,7 @@ function Home() {
               ].map(({ label, icon: Icon }) => (
                 <li
                   key={label}
-                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-footer-foreground/30 bg-footer/20 px-3 py-1.5 text-xs font-medium text-footer-foreground"
+                  className="hero-journey-tag relative flex shrink-0 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full border border-footer-foreground/30 bg-footer/20 px-3 py-1.5 text-xs font-medium text-footer-foreground"
                 >
                   <Icon aria-hidden="true" className="size-3.5 shrink-0" />
                   <span>{label}</span>

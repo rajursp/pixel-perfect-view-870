@@ -31,6 +31,9 @@
 ## Community figures
 - Community rider counts and the first-year growth trend come from one client-safe module in src/lib, read by the header meter and the anniversary chart; this keeps a later swap to a live count service to one file.
 
+## Hero motion
+- Keep the offering-tag journey trail CSS-only, dimension-stable and disabled for reduced motion; decorative motion must not shift the hero or require client timers.
+
 ## Section banding
 - Section tone is a `data-tone` attribute and alternate bands on every page except home are painted by position in src/styles.css (`main[data-banded]`); this keeps pages readable without each route choosing its own tints.
 - Page FAQs render only through FaqSection, which folds the whole section closed by default and shows its illustration from desktop width up; one-off FAQ markup in routes would drift from this.
