@@ -79,7 +79,7 @@
 
 ## Home hero and visual ride search
 - [x] Restore the cinematic home hero with its working search form.
-- [x] Add a prominent four-option strip for city-to-city, within-city, daily office and weekend rides.
+- [x] Restore the earlier highway hero and soften the four ride offerings into a compact, unboxed row (swipeable on phones).
 - [x] Keep the dedicated Find a Ride section with its working search and three visual steps.
 
 ## Search and AI optimisation

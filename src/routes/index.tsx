@@ -21,7 +21,7 @@ import { AnniversaryGrowthChart } from "@/components/site/AnniversaryGrowthChart
 import { Reveal } from "@/components/site/Reveal";
 import { RideSearchForm } from "@/components/site/RideSearchForm";
 import { homeFaqs, commuteCities } from "@/lib/duri-data";
-import heroCarpool from "@/assets/duri-carpool-hero.webp.asset.json";
+import heroHighway from "@/assets/andhra-highway.webp.asset.json";
 import cityNight from "@/assets/hyderabad-roads.webp.asset.json";
 import anniversaryPhoto from "@/assets/duri-anniversary.webp.asset.json";
 import commuteDuo from "@/assets/hyderabad-professionals.webp.asset.json";
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/" }],
-  }, { image: heroCarpool.url, imageAlt: "A passenger joining co-travellers in a shared car on a city road" }),
+  }, { image: heroHighway.url, imageAlt: "An Andhra Pradesh highway beside green hills, paddy fields and palm trees" }),
   component: Home,
 });
 
@@ -85,11 +85,11 @@ function Home() {
         }}
       />
 
-      {/* HERO — Duri's core ride options and the original cinematic search stage */}
+      {/* HERO — original highway backdrop with understated ride options */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-footer">
         <img
-          src={heroCarpool.url}
-          alt="A passenger joining three co-travellers in a shared car on a city road"
+          src={heroHighway.url}
+          alt="An Andhra Pradesh highway beside green hills, paddy fields and palm trees"
           width={1792}
           height={1008}
           className="absolute inset-0 size-full object-cover slow-zoom"
@@ -98,11 +98,11 @@ function Home() {
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-r from-footer/65 via-footer/25 to-footer/5"
         />
-        <div className="container-duri relative pt-6 md:pt-8">
+        <div className="container-duri relative pt-5 md:pt-7">
           <Reveal>
             <ul
               aria-label="Duri ride options"
-              className="grid grid-cols-2 overflow-hidden rounded-2xl bg-host text-host-foreground shadow-raised md:grid-cols-4"
+              className="flex items-center gap-5 overflow-x-auto border-b border-footer-foreground/20 pb-4 text-footer-foreground/90 md:justify-center md:gap-10"
             >
               {[
                 "City to City Rides",
@@ -112,16 +112,16 @@ function Home() {
               ].map((offering) => (
                 <li
                   key={offering}
-                  className="flex min-h-16 items-center justify-center gap-2 border-b border-host-foreground/20 px-3 py-4 text-center text-sm font-bold odd:border-r md:min-h-20 md:border-b-0 md:border-r md:px-4 md:text-base md:last:border-r-0 [&:nth-child(2)]:border-r-0 md:[&:nth-child(2)]:border-r [&:nth-child(3)]:border-b-0 [&:nth-child(4)]:border-b-0"
+                  className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium md:text-sm"
                 >
-                  <Car aria-hidden="true" className="size-5 shrink-0 md:size-6" />
+                  <Car aria-hidden="true" className="size-4 shrink-0" />
                   <span>{offering}</span>
                 </li>
               ))}
             </ul>
           </Reveal>
         </div>
-        <div className="container-duri relative grid gap-12 py-12 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div className="container-duri relative grid gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <Reveal>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-host/40 bg-host/15 px-3 py-1 text-xs font-semibold text-footer-foreground backdrop-blur-sm">
               <Leaf aria-hidden="true" className="size-3.5" /> Community mobility · Built on trust
