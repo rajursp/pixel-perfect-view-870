@@ -2,8 +2,11 @@ import { SITE_URL, withSeo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  BriefcaseBusiness,
+  Building2,
   CalendarClock,
   Car,
+  Compass,
   Leaf,
   Users,
   Wallet,
@@ -98,34 +101,27 @@ function Home() {
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-r from-footer/65 via-footer/25 to-footer/5"
         />
-        <div className="container-duri relative pt-5 md:pt-7">
-          <Reveal>
+        <div className="container-duri relative grid gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <Reveal className="min-w-0">
             <ul
               aria-label="Duri ride options"
-              className="flex items-center gap-5 overflow-x-auto border-b border-footer-foreground/20 pb-4 text-footer-foreground/90 md:justify-center md:gap-10"
+              className="flex max-w-full items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible"
             >
               {[
-                "City to City Rides",
-                "Within City Rides",
-                "Daily Office Rides",
-                "Weekend Trips",
-              ].map((offering) => (
+                { label: "City to City Rides", icon: Car },
+                { label: "Within City Rides", icon: Building2 },
+                { label: "Daily Office Rides", icon: BriefcaseBusiness },
+                { label: "Weekend Trips", icon: Compass },
+              ].map(({ label, icon: Icon }) => (
                 <li
-                  key={offering}
-                  className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium md:text-sm"
+                  key={label}
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-footer-foreground/30 bg-footer/20 px-3 py-1.5 text-xs font-medium text-footer-foreground"
                 >
-                  <Car aria-hidden="true" className="size-4 shrink-0" />
-                  <span>{offering}</span>
+                  <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+                  <span>{label}</span>
                 </li>
               ))}
             </ul>
-          </Reveal>
-        </div>
-        <div className="container-duri relative grid gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <Reveal>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-host/40 bg-host/15 px-3 py-1 text-xs font-semibold text-footer-foreground backdrop-blur-sm">
-              <Leaf aria-hidden="true" className="size-3.5" /> Community mobility · Built on trust
-            </span>
             <h1
               id="hero-title"
               className="mt-6 text-5xl font-extrabold tracking-tight text-footer-foreground md:text-7xl"

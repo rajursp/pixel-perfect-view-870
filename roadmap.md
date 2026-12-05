@@ -79,7 +79,7 @@
 
 ## Home hero and visual ride search
 - [x] Restore the cinematic home hero with its working search form.
-- [x] Restore the earlier highway hero and soften the four ride offerings into a compact, unboxed row (swipeable on phones).
+- [x] Restore the earlier highway hero; replace the community label with four understated, illustrated ride tags and remove the separate top strip (swipeable on phones).
 - [x] Keep the dedicated Find a Ride section with its working search and three visual steps.
 
 ## Search and AI optimisation
