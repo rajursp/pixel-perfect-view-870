@@ -126,15 +126,14 @@ function Home() {
               id="hero-title"
               className="mt-6 text-5xl font-extrabold tracking-tight text-footer-foreground md:text-7xl"
             >
-              Unlock Every Seat.
+              Going the Same Way?
               <br />
-              Share to Save.
+              <span className="text-host">Share a Ride.
               <br />
-              <span className="text-host">Move Together.</span>
+              Save Money.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-footer-foreground md:text-xl">
-              Duri is the community mobility network that unlocks unused transportation capacity.
-              Join trusted co-travellers on routes already moving.
+              Travelling somewhere? Find people going your way. Share your ride, split travel costs, and save together.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="guest" size="lg" className="hover-lift">
@@ -148,10 +147,10 @@ function Home() {
               <Button
                 asChild
                 size="lg"
-                variant="ghost"
-                className="border border-footer-border text-footer-foreground hover:bg-footer-foreground/10 hover:text-footer-foreground"
+                variant="commute"
+                className="hover-lift"
               >
-                <Link to="/daily-commute">Plan My Daily Commute</Link>
+                <Link to="/daily-commute">Plan Daily Commute</Link>
               </Button>
             </div>
             <p className="mt-6 text-sm text-footer-foreground">

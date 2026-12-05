@@ -81,6 +81,7 @@
 - [x] Restore the cinematic home hero with its working search form.
 - [x] Restore the earlier highway hero; replace the community label with four understated, illustrated ride tags and remove the separate top strip (swipeable on phones).
 - [x] Keep the dedicated Find a Ride section with its working search and three visual steps.
+- [x] Update the home headline and description, add the purple commute button, and propose a restrained animation for the four offerings.
 
 ## Search and AI optimisation
 - [x] Every page: own-address canonical and share tags, Twitter tags, share image where the page has a photo, descriptions within length
